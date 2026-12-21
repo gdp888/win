@@ -14,15 +14,13 @@ export const site = {
   locale: 'ru-RU',
   language: 'ru',
 
-  // Контакты — заглушки, заменишь на реальные
-  phone: '+7 (495) 000-00-00',
-  phoneHref: '+74950000000',
-  email: 'info@okna888.com',
+  // Контакты
+  phone: '+7 993 601-11-48',
+  phoneHref: '+79936011148',
   address: {
     locality: 'Москва',
-    region: 'Московская область',
-    street: 'ул. Примерная, 1',
-    postalCode: '000000',
+    region: 'Москва',
+    street: 'ул. Большая Тульская, 11',
     country: 'RU',
   },
   workHours: 'Пн–Пт 09:00–20:00 · Сб 10:00–18:00 · Вс — выходной',
