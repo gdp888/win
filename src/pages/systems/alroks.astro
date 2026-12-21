@@ -1,0 +1,331 @@
+---
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import CTA from '../../components/CTA.astro';
+import { site } from '../../lib/site';
+
+const series = [
+  {
+    name: 'АЛРОКС 45',
+    purpose: 'Холодная оконно-дверная: окна, двери, тамбуры, перегородки, витрины',
+    depth: '45 мм',
+    thermal: 'Без терморазрыва',
+    glazing: '4–24 мм',
+    features: 'Фурнитура под «европаз», двери внутрь и наружу',
+  },
+  {
+    name: 'АЛРОКС 65',
+    purpose: 'Тёплая оконно-дверная: окна, двери, входные группы',
+    depth: '65 мм',
+    thermal: '3 камеры, термовставка 27 мм (окно) / 20 мм (дверь)',
+    glazing: '24–44 мм',
+    features: 'Фурнитура V.01, вариант створки под ПВХ-фурнитуру',
+  },
+  {
+    name: 'АЛРОКС 72',
+    purpose: 'Тёплая оконно-дверная с повышенными теплотехническими характеристиками',
+    depth: '72 мм',
+    thermal: '3 камеры, термовставка 34 мм (окно) / 27 мм (дверь)',
+    glazing: '30–50 мм',
+    features: 'Вкладыши из вспененного полиэтилена в средней камере и зоне фальца',
+  },
+  {
+    name: 'АЛРОКС 83',
+    purpose: 'Тёплые окна и двери с повышенной теплотехникой',
+    depth: 'Рама 83 мм, створка 91 мм',
+    thermal: 'Термовставка 45 мм',
+    glazing: 'до 62 мм',
+    features: 'R прив. 1,0 м²·°С/Вт, R профиля > 0,8; воздухо- и водопроницаемость класс Б, звукоизоляция класс В. Статус: осваивается',
+  },
+  {
+    name: 'АЛРОКС 157',
+    purpose: 'Тёплая подъёмно-сдвижная дверная: террасы, лоджии, широкие проёмы',
+    depth: '157 мм (2 рельса) / 242 мм (3 рельса), створка 72 мм',
+    thermal: 'С терморазрывом',
+    glazing: '24–50 мм',
+    features: 'Створка до 300 кг, двойной контур уплотнения, работа при −30 °C (по данным производителя)',
+  },
+  {
+    name: 'АЛРОКС 500',
+    purpose: 'Фасадная стоечно-ригельная и ригель-ригельная, навесная и в проём',
+    depth: 'Не публикуется',
+    thermal: 'С терморазъёмом и без',
+    glazing: 'Стекло 5–6 мм; стеклопакет и сэндвич 24–44 мм',
+    features: 'Вариант 500 SG со структурным остеклением или его имитацией',
+  },
+  {
+    name: 'АЛРОКС 92',
+    purpose: 'Фасадная верхнеподвесная створка наружного открывания (в фасад 500)',
+    depth: 'Не публикуется',
+    thermal: '3 камеры, термовставка 20 мм',
+    glazing: '24, 32 мм',
+    features: 'Фурнитура Fapim, GIESSE или «Сатурн»',
+  },
+  {
+    name: 'АЛРОКС 640 (40 мм)',
+    purpose: 'Холодная балконная и оконно-дверная: балконы, лоджии, перегородки',
+    depth: '40 мм',
+    thermal: 'Без терморазрыва',
+    glazing: '3, 4, 5, 6, 18, 24 мм',
+    features: 'Фурнитурный паз Provedal, распашные и раздвижные створки',
+  },
+];
+
+const specialSeries = [
+  {
+    name: 'АЛРОКС 440',
+    text: 'Верхнеподвесные поворотно-сдвижные перегородки: высота проёма до 2800 мм, створка до 700 мм, проём до 3000 мм (односекционная парковка) или 6000 мм (двухсекционная). Заполнение — стекло 6 мм. Статус: осваивается.',
+  },
+  {
+    name: 'АЛРОКС 740',
+    text: 'Офисные перегородки с одинарным или двойным остеклением и интеграцией распашных дверей. Стойка с видимой частью 40 мм, стыковка под 90° или произвольный угол. Статус: осваивается.',
+  },
+  {
+    name: 'АЛРОКС 40ФБ',
+    text: 'Французские балконы и ограждения. Есть технический каталог и протокол испытаний на статические и динамические нагрузки.',
+  },
+  {
+    name: 'АЛРОКС 640П',
+    text: 'Серия для перегородочных конструкций: в разделе документов производителя опубликован технический каталог 640П.',
+  },
+];
+
+const stats = [
+  { value: '2011', label: 'год запуска завода РИАК' },
+  { value: '2015', label: 'год старта бренда АЛРОКС' },
+  { value: '11 000 т', label: 'экструзии алюминия в год' },
+  { value: '2 300+', label: 'освоенных матриц' },
+];
+
+const advantages = [
+  {
+    title: 'Российское производство полного цикла',
+    text: 'Профиль выпускает завод РИАК (Российская инновационная алюминиевая компания) в Республике Ингушетия: литьё, прессование, окраска и упаковка на одной площадке 12 000 м².',
+  },
+  {
+    title: 'Полиамидный терморазрыв',
+    text: 'Наружный и внутренний профили соединяются термовставками из стеклонаполненного полиамида ПА 6.6. Ширина термовставки — от 20 до 45 мм в зависимости от серии.',
+  },
+  {
+    title: 'Продуманное утепление серий 72 и 83',
+    text: 'Средняя камера и зона фальца заполняются вкладышами из вспененного полиэтилена, что снижает теплопотери и исключает конденсат.',
+  },
+  {
+    title: 'Надёжные уплотнители и фурнитура',
+    text: 'Уплотнители из ТЭП по ГОСТ 30778-2001, трёхуровневая система уплотнения окон. Фурнитура V.01 под «европаз», опция установки ПВХ-фурнитуры, замки STUBLINA и петли «Сатурн»/WDP.',
+  },
+  {
+    title: 'Стойкость к погоде и цвет',
+    text: 'Порошково-полимерное покрытие толщиной не менее 60 мкм, окраска по каталогу RAL и в спеццвета, декорирование под дерево и камень.',
+  },
+  {
+    title: 'Подтверждённое качество',
+    text: 'Сертификат соответствия профилей ГОСТ 22233-2025 и ГОСТ 8617-2025, СМК ГОСТ Р ИСО 9001:2015, пожарный сертификат, сейсмостойкость, протоколы испытаний профилей и конструкций.',
+  },
+];
+
+const applications = [
+  { title: 'Окна и двери', text: 'Тёплые серии 65, 72 и 83 для квартир, домов и офисов; холодные 45 и 640 — для неотапливаемых помещений.' },
+  { title: 'Витражи и фасады', text: 'Стоечно-ригельная система 500, структурный вариант 500 SG и встраиваемые створки 92 для коммерческих зданий.' },
+  { title: 'Балконы и лоджии', text: 'Холодная серия 640 (40 мм), французские балконы 40ФБ и тёплая подъёмно-сдвижная 157 для выхода на террасу.' },
+  { title: 'Широкие проёмы', text: 'Подъёмно-сдвижная серия 157 с створками до 300 кг и глубиной до 242 мм в трёхрельсовом исполнении.' },
+  { title: 'Перегородки', text: 'Поворотно-сдвижные 440, офисные 740 и перегородочные решения на базе 45 и 640.' },
+  { title: 'Коммерческие объекты', text: 'Входные группы, витрины, торговые центры, школы и гостиницы: система рассчитана на высокие нагрузки и большие объёмы остекления.' },
+];
+
+const faq = [
+  {
+    q: 'Что такое АЛРОКС?',
+    a: 'АЛРОКС (ALROX) — российская архитектурная профильная система из алюминия для светопрозрачных конструкций: окон, дверей, витражей, фасадов и перегородок. Разработчик и системодержатель — ООО «Алрокс», профиль производит завод РИАК в Республике Ингушетия с 2011 года, бренд АЛРОКС развивается с 2015 года.',
+  },
+  {
+    q: 'Какие серии АЛРОКС подходят для тёплых окон?',
+    a: 'Для тёплого остекления предназначены серии 65, 72 и 83. В них используется полиамидный терморазрыв шириной 20–45 мм; серия 83 рассчитана на стеклопакет до 62 мм и заявленное приведённое сопротивление теплопередаче 1,0 м²·°С/Вт.',
+  },
+  {
+    q: 'Чем отличается АЛРОКС 65 от АЛРОКС 72?',
+    a: 'Обе серии трёхкамерные, но 72-я глубже (72 мм против 65 мм), с более широкой термовставкой (34/27 мм против 27/20 мм), заполнением до 50 мм и вкладышами из вспененного полиэтилена в средней камере и зоне фальца.',
+  },
+  {
+    q: 'Есть ли у АЛРОКС холодные системы?',
+    a: 'Да. Серия 45 глубиной 45 мм и серия 640 глубиной 40 мм выпускаются без терморазрыва — для балконов, лоджий, террас, перегородок и неотапливаемых помещений.',
+  },
+  {
+    q: 'Где производят профиль АЛРОКС?',
+    a: 'Производство находится в Республике Ингушетия (завод РИАК, город Магас). Мощности завода — 12 000 м² площадей, 11 000 тонн экструзии алюминия в год, более 2 300 матриц и три автоматизированные пресс-линии.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Профильная система АЛРОКС', item: `${site.url}/systems/alroks/` },
+  ],
+};
+---
+
+<Base
+  path="/systems/alroks/"
+  title="Профильная система АЛРОКС — алюминиевые окна, двери и фасады"
+  description="Алюминиевая профильная система АЛРОКС (ALROX): серии 45, 65, 72, 83, 157, 500, 640, терморазрыв, характеристики и преимущества. Российское производство, монтаж в Москве и Московской области."
+  schema={[breadcrumbSchema, faqSchema]}
+>
+  <Section variant="paper" padding="lg">
+    <p class="eyebrow">Профильные системы · АЛРОКС</p>
+    <h1 class="mt-3 max-w-4xl text-4xl font-semibold tracking-tight md:text-5xl">
+      Профильная система АЛРОКС
+    </h1>
+    <p class="mt-5 max-w-2xl text-graphite">
+      Российская архитектурная система алюминиевых профилей для окон, дверей, витражей, фасадов
+      и перегородок. Проектируем и монтируем конструкции из АЛРОКС в Москве и Московской области.
+    </p>
+    <div class="mt-7 flex flex-wrap gap-3">
+      <Button href="/contacts/#form" size="lg">Рассчитать стоимость</Button>
+      <Button href="/services/" variant="secondary" size="lg">Все направления</Button>
+    </div>
+    <div class="mt-12 grid grid-cols-2 gap-px border border-mist bg-mist md:grid-cols-4">
+      {stats.map((item) => (
+        <div class="bg-paper p-5">
+          <div class="text-2xl font-semibold text-anthracite md:text-3xl">{item.value}</div>
+          <div class="mt-1 text-xs uppercase tracking-widest text-graphite-soft">{item.label}</div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="eyebrow">О системе</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          Российский алюминий для светопрозрачных конструкций
+        </h2>
+      </div>
+      <div class="space-y-4 text-sm leading-relaxed text-graphite md:col-span-7">
+        <p>
+          АЛРОКС (ALROX) разрабатывает и продвигает инжиниринговая компания ООО «Алрокс», а профиль
+          выпускает завод РИАК (Российская инновационная алюминиевая компания) в Республике Ингушетия.
+          Производственный комплекс работает с 2011 года, бренд АЛРОКС компания развивает с 2015 года.
+        </p>
+        <p>
+          Завод выполняет полный цикл — от литья и прессования до порошковой окраски и упаковки.
+          Площадь производства — 12 000 м², мощность — 11 000 тонн экструдированного алюминия в год,
+          освоено более 2 300 матриц.
+        </p>
+        <p>
+          Линейка АЛРОКС закрывает почти все задачи остекления: холодные системы 45 и 640, тёплые
+          оконно-дверные 65 и 72, усиленная 83, фасадные 500 и 92, подъёмно-сдвижная 157, а также
+          перегородки и французские балконы.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Линейка</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Серии и характеристики АЛРОКС</h2>
+    <p class="mt-4 max-w-2xl text-sm text-graphite">
+      Основные параметры по данным производителя alrox.ru. Если значение не опубликовано, оно
+      уточняется в протоколах испытаний и техническом каталоге при подборе системы.
+    </p>
+
+    <div class="mt-8 overflow-x-auto rounded-md border border-mist">
+      <table class="w-full min-w-[900px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Серия</th>
+            <th class="px-4 py-3 font-semibold">Назначение</th>
+            <th class="px-4 py-3 font-semibold">Глубина</th>
+            <th class="px-4 py-3 font-semibold">Терморазрыв</th>
+            <th class="px-4 py-3 font-semibold">Заполнение</th>
+            <th class="px-4 py-3 font-semibold">Особенности</th>
+          </tr>
+        </thead>
+        <tbody>
+          {series.map((row) => (
+            <tr class="border-t border-mist align-top">
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">{row.name}</td>
+              <td class="px-4 py-3 text-graphite">{row.purpose}</td>
+              <td class="px-4 py-3 text-graphite">{row.depth}</td>
+              <td class="px-4 py-3 text-graphite">{row.thermal}</td>
+              <td class="px-4 py-3 text-graphite">{row.glazing}</td>
+              <td class="px-4 py-3 text-graphite">{row.features}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="mt-10 text-xl font-semibold tracking-tight">Специализированные серии</h3>
+    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {specialSeries.map((item) => (
+        <div class="rounded-md border border-mist bg-cream p-5">
+          <h4 class="text-base font-semibold text-anthracite">{item.name}</h4>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Преимущества</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Почему выбирают АЛРОКС</h2>
+    <div class="mt-8 grid grid-cols-1 gap-px bg-mist md:grid-cols-2 lg:grid-cols-3">
+      {advantages.map((item) => (
+        <div class="bg-paper p-6">
+          <h3 class="text-base font-semibold text-anthracite">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Применение</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Где используют профиль АЛРОКС</h2>
+    <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {applications.map((item) => (
+        <div class="border-t border-mist pt-4">
+          <h3 class="text-base font-semibold text-anthracite">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Вопрос-ответ</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Частые вопросы об АЛРОКС</h2>
+    <div class="mt-8 divide-y divide-mist border-y border-mist">
+      {faq.map((item) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-medium text-anthracite">
+            {item.q}
+            <span class="mt-0.5 text-bronze transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 max-w-3xl text-sm leading-relaxed text-graphite">{item.a}</p>
+        </details>
+      ))}
+    </div>
+    <p class="mt-6 max-w-3xl text-xs leading-relaxed text-graphite-soft">
+      Характеристики приведены по официальным материалам производителя. Теплотехнические показатели
+      конкретной конструкции зависят от стеклопакета, фурнитуры и монтажа — уточняем их на этапе
+      расчёта и фиксируем в договоре.
+    </p>
+  </Section>
+
+  <CTA />
+</Base>

@@ -12,6 +12,7 @@ interface Props {
   /** Для статей/услуг можно задать тип */
   type?: 'website' | 'article' | 'product';
   noindex?: boolean;
+  schema?: Record<string, unknown>[];
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   path = Astro.url.pathname,
   type = 'website',
   noindex = false,
+  schema = [],
 } = Astro.props;
 
 const fullTitle = title ? `${title} — ${site.brand}` : `${site.brand} — ${site.tagline}`;
@@ -97,6 +99,9 @@ const localBusinessSchema = {
 
     <!-- Schema.org -->
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    {schema.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
   </head>
   <body class="min-h-screen bg-paper text-anthracite antialiased">
     <a
