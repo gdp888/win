@@ -8,7 +8,7 @@ import { site } from '../lib/site';
 <Base
   path="/contacts/"
   title="Контакты"
-  description="Свяжитесь с нами: телефон и адрес в Москве. Бесплатный выезд замерщика по Москве и МО."
+  description="Свяжитесь с нами: телефон и форма заявки. Бесплатный выезд замерщика по Москве и МО."
 >
   <Section variant="paper" padding="lg">
     <p class="eyebrow">Контакты</p>
@@ -32,21 +32,11 @@ import { site } from '../lib/site';
         <p class="mt-1 text-xs text-graphite-soft">{site.workHours}</p>
       </div>
       <div class="bg-paper p-6">
-        <h2 class="text-xs font-semibold uppercase tracking-widest text-graphite-soft">Адрес</h2>
+        <h2 class="text-xs font-semibold uppercase tracking-widest text-graphite-soft">Зона работы</h2>
         <p class="mt-3 text-xl font-medium text-anthracite">
-          {site.address.locality}
+          Москва и Московская область
         </p>
-        <p class="mt-1 text-sm text-graphite">{site.address.street}</p>
-      </div>
-    </div>
-
-    <!-- Карта-плейсхолдер -->
-    <div class="mt-8 grid aspect-[16/9] w-full place-items-center rounded-md border border-mist bg-cream text-center">
-      <div>
-        <p class="text-sm font-medium text-graphite">Мы находимся здесь</p>
-        <p class="mt-1 text-xs text-graphite-soft">
-          {site.address.locality}, {site.address.street}
-        </p>
+        <p class="mt-1 text-sm text-graphite">Выезд замерщика — бесплатно</p>
       </div>
     </div>
   </Section>

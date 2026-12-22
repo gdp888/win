@@ -38,13 +38,6 @@ const localBusinessSchema = {
   telephone: site.phoneHref,
   image: ogImage,
   areaServed: ['Москва', 'Московская область'],
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: site.address.locality,
-    addressRegion: site.address.region,
-    streetAddress: site.address.street,
-    addressCountry: site.address.country,
-  },
   openingHours: 'Mo-Fr 09:00-20:00, Sa 10:00-18:00',
   knowsAbout: [
     'Алюминиевые окна',
