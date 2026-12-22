@@ -3,6 +3,9 @@ import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
 import Button from '../../components/Button.astro';
 import CTA from '../../components/CTA.astro';
+import ProfileCut from '../../components/ProfileCut.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { site } from '../../lib/site';
 
 const series = [
@@ -88,6 +91,68 @@ const specialSeries = [
   {
     name: 'АЛРОКС 640П',
     text: 'Серия для перегородочных конструкций: в разделе документов производителя опубликован технический каталог 640П.',
+  },
+];
+
+/* ----- Сечения серий для наглядного сравнения (единый масштаб) -----
+ * ФОТО РЕАЛЬНЫХ КОНСТРУКЦИЙ (когда появятся):
+ *   1. Положите файлы в src/assets/systems/alroks/ (jpg/webp, ~1600 px по ширине).
+ *   2. Импортируйте: import alroks72 from '../../assets/systems/alroks/alroks-72.jpg';
+ *   3. Добавьте поле в объект серии: image: alroks72
+ * В карточке фото автоматически заменит схему: astro:assets сам сгенерирует
+ * WebP, проставит width/height и загрузит картинку лениво (loading="lazy").
+ */
+type Cut = {
+  name: string;
+  depth: number;
+  chambers?: number;
+  insert?: number;
+  variant?: 'framed' | 'sliding';
+  note: string;
+  wide?: boolean;
+  image?: ImageMetadata;
+};
+
+const cuts: Cut[] = [
+  {
+    name: 'АЛРОКС 640',
+    depth: 40,
+    chambers: 2,
+    note: 'Холодная: балконы и лоджии, заполнение 3–24 мм, фурнитурный паз Provedal.',
+  },
+  {
+    name: 'АЛРОКС 45',
+    depth: 45,
+    chambers: 2,
+    note: 'Холодная: окна, двери, тамбуры, перегородки, витрины; заполнение 4–24 мм.',
+  },
+  {
+    name: 'АЛРОКС 65',
+    depth: 65,
+    chambers: 3,
+    insert: 27,
+    note: 'Тёплая: термовставка 27 мм, заполнение 24–44 мм, фурнитура V.01.',
+  },
+  {
+    name: 'АЛРОКС 72',
+    depth: 72,
+    chambers: 3,
+    insert: 34,
+    note: 'Тёплая: термовставка 34 мм, вкладыши из вспененного полиэтилена, заполнение 30–50 мм.',
+  },
+  {
+    name: 'АЛРОКС 83',
+    depth: 83,
+    chambers: 3,
+    insert: 45,
+    note: 'Тёплая: термовставка 45 мм, стеклопакет до 62 мм, R прив. 1,0 м²·°С/Вт.',
+  },
+  {
+    name: 'АЛРОКС 157',
+    depth: 157,
+    variant: 'sliding',
+    wide: true,
+    note: 'Подъёмно-сдвижная: створка до 300 кг, двойной контур уплотнения, работа при −30 °C.',
   },
 ];
 
@@ -278,6 +343,48 @@ const breadcrumbSchema = {
         </div>
       ))}
     </div>
+
+    <h3 class="mt-12 text-xl font-semibold tracking-tight">Сечения профилей — сравнение серий</h3>
+    <p class="mt-3 max-w-2xl text-sm text-graphite">
+      Схемы отрисованы в едином масштабе: видно, как от холодных серий к тёплым растёт глубина
+      профиля, число камер и ширина терморазрыва. Бронзовая полоса — термовставка из полиамида,
+      которая разрывает «мостик холода» между наружной и внутренней частями профиля.
+    </p>
+    <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {cuts.map((item) => (
+        <article
+          class:list={[
+            'rounded-md border border-mist bg-paper p-5 shadow-card',
+            item.wide && 'sm:col-span-2',
+          ]}
+        >
+          {item.image ? (
+            <Image
+              src={item.image}
+              alt={`${item.name} — фото готовой конструкции`}
+              width={800}
+              format="webp"
+              class="h-auto w-full rounded-md border border-mist"
+            />
+          ) : (
+            <ProfileCut
+              name={item.name}
+              depth={item.depth}
+              chambers={item.chambers}
+              insert={item.insert}
+              variant={item.variant}
+            />
+          )}
+          <h4 class="mt-4 text-base font-semibold text-anthracite">{item.name}</h4>
+          <p class="mt-1.5 text-sm leading-relaxed text-graphite">{item.note}</p>
+        </article>
+      ))}
+    </div>
+    <p class="mt-6 max-w-3xl text-xs leading-relaxed text-graphite-soft">
+      Сечения — упрощённые схемы в ознакомительных целях и не копируют чертежи производителя;
+      точная геометрия приведена в технических каталогах АЛРОКС. Фотографии готовых конструкций
+      добавим в карточки по мере реализации объектов.
+    </p>
   </Section>
 
   <Section variant="cream" padding="md">

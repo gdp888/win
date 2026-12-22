@@ -1,0 +1,200 @@
+---
+/**
+ * Упрощённое сечение алюминиевого профиля — чертёж-схема (инлайновый SVG).
+ *
+ * Почему схема, а не «фото»: технические изображения из каталогов
+ * производителей защищены авторским правом, а собственная схема в фирменном
+ * стиле (антрацит + бронза) и честнее, и информативнее для сравнения серий.
+ * Все серии рисуются в едином масштабе 2.8 px/мм — глубины профилей
+ * в карточках сравнимы между собой без искажений.
+ *
+ * Когда появятся фотографии реальных объектов — замените схему на
+ * astro:assets `<Image />` (пример подключения — в pages/systems/alroks.astro).
+ */
+
+interface Props {
+  /** Название серии — попадает в подпись схемы */
+  name: string;
+  /** Монтажная глубина профиля, мм */
+  depth: number;
+  /** Число камер профиля (для рамного сечения) */
+  chambers?: number;
+  /** Ширина полиамидной термовставки, мм; 0 — «холодный» профиль без терморазрыва */
+  insert?: number;
+  /** framed — рама/створка; sliding — подъёмно-сдвижная база со створкой */
+  variant?: 'framed' | 'sliding';
+}
+
+const { name, depth, chambers = 2, insert = 0, variant = 'framed' } = Astro.props;
+
+/* Геометрия считается в миллиметрах; S — единый масштаб всех серий */
+const S = 2.8;
+const mm = (v: number) => +(v * S).toFixed(1);
+
+const H = 60;                        // высота сечения рамы, мм
+const X0 = variant === 'framed' ? 30 : 6; // отступ до профиля (слева стеклопакет)
+const viewW = X0 + depth + 6;        // ширина схемы, мм
+const viewH = 96;                    // высота схемы: от −10 до 86
+
+/* Палитра сайта */
+const fillAlu = '#0e0e10';
+const fillSlot = '#ffffff';
+const fillInsert = '#b8865b';
+const fillGlass = '#dfe9ee';
+const strokeGlass = '#b9c7cd';
+const dimColor = '#8a8780';
+const labelColor = '#5c5a55';
+const fillRoller = '#d6d4cd';
+
+/* Размерная линия (глубина серии) */
+const dim = { ext1: 61, ext2: 70, y: 68, labelY: 80 };
+
+/* Рамное сечение: камеры и терморазрыв */
+type Slot = { x: number; w: number };
+const slots: Slot[] = [];
+const inserts: Slot[] = [];
+
+if (variant === 'framed') {
+  const WALL = 3;
+  const SEPT = 2;
+  const separators = chambers - 1 + (insert > 0 ? 1 : 0);
+  const w = (depth - 2 * WALL - insert - separators * SEPT) / chambers;
+  let x = X0 + WALL;
+  slots.push({ x, w });
+  x += w + SEPT;
+  if (insert > 0) {
+    inserts.push({ x, w: insert });
+    x += insert + SEPT;
+  }
+  for (let i = 1; i < chambers; i++) {
+    slots.push({ x, w });
+    x += w + SEPT;
+  }
+}
+
+/* Подъёмно-сдвижная: направляющая база + подвешенная створка на роликах */
+const slide =
+  variant === 'sliding'
+    ? {
+        base: { x: X0, y: 38, w: depth, h: 22 },
+        sash: { x: X0 + 10, y: 4, w: 72, h: 26 },
+        chamber: { x: X0 + 13, y: 10, w: 36, h: 14 },
+        sashInsert: { x: X0 + 51, y: 6, w: 6, h: 20 },
+        grooves: [
+          { x: X0 + 22, y: 44, w: 12, h: 10 },
+          { x: X0 + depth - 36, y: 44, w: 12, h: 10 },
+        ],
+        rollers: [
+          { cx: X0 + 26, cy: 34 },
+          { cx: X0 + 66, cy: 34 },
+        ],
+      }
+    : null;
+
+const ariaLabel = `Сечение профиля ${name}: глубина ${depth} мм${
+  insert > 0 ? `, термовставка ${insert} мм` : ', без терморазрыва'
+}`;
+---
+
+<svg
+  role="img"
+  aria-label={ariaLabel}
+  width={mm(viewW)}
+  height={mm(viewH)}
+  viewBox={`0 -10 ${mm(viewW)} ${mm(viewH)}`}
+  style="max-width: 100%"
+  class="mx-auto block h-auto"
+>
+  <title>{ariaLabel}</title>
+
+  {variant === 'framed' && (
+    <g>
+      {/* стеклопакет */}
+      <rect
+        x={mm(6)}
+        y={mm(-8)}
+        width={mm(20)}
+        height={mm(76)}
+        rx={2}
+        fill={fillGlass}
+        stroke={strokeGlass}
+        stroke-width="1"
+      />
+      {/* профиль */}
+      <rect x={mm(X0)} y={mm(0)} width={mm(depth)} height={mm(H)} rx={mm(1)} fill={fillAlu} />
+      {/* камеры */}
+      {slots.map((s) => (
+        <rect x={mm(s.x)} y={mm(10)} width={mm(s.w)} height={mm(40)} rx={1.5} fill={fillSlot} />
+      ))}
+      {/* терморазрыв */}
+      {inserts.map((s) => (
+        <rect x={mm(s.x)} y={mm(6)} width={mm(s.w)} height={mm(48)} rx={1.5} fill={fillInsert} />
+      ))}
+    </g>
+  )}
+
+  {slide && (
+    <g>
+      {/* створка */}
+      <rect
+        x={mm(slide.sash.x)}
+        y={mm(slide.sash.y)}
+        width={mm(slide.sash.w)}
+        height={mm(slide.sash.h)}
+        rx={mm(1)}
+        fill={fillAlu}
+      />
+      <rect
+        x={mm(slide.chamber.x)}
+        y={mm(slide.chamber.y)}
+        width={mm(slide.chamber.w)}
+        height={mm(slide.chamber.h)}
+        rx={1.5}
+        fill={fillSlot}
+      />
+      <rect
+        x={mm(slide.sashInsert.x)}
+        y={mm(slide.sashInsert.y)}
+        width={mm(slide.sashInsert.w)}
+        height={mm(slide.sashInsert.h)}
+        rx={1}
+        fill={fillInsert}
+      />
+      {/* ролики */}
+      {slide.rollers.map((r) => (
+        <circle cx={mm(r.cx)} cy={mm(r.cy)} r={mm(3)} fill={fillRoller} />
+      ))}
+      {/* направляющая база */}
+      <rect
+        x={mm(slide.base.x)}
+        y={mm(slide.base.y)}
+        width={mm(slide.base.w)}
+        height={mm(slide.base.h)}
+        rx={mm(1)}
+        fill={fillAlu}
+      />
+      {slide.grooves.map((g) => (
+        <rect x={mm(g.x)} y={mm(g.y)} width={mm(g.w)} height={mm(g.h)} rx={1.5} fill={fillSlot} />
+      ))}
+    </g>
+  )}
+
+  {/* размерная линия: монтажная глубина серии */}
+  <g stroke={dimColor} stroke-width="1">
+    <line x1={mm(X0)} y1={mm(dim.ext1)} x2={mm(X0)} y2={mm(dim.ext2)} />
+    <line x1={mm(X0 + depth)} y1={mm(dim.ext1)} x2={mm(X0 + depth)} y2={mm(dim.ext2)} />
+    <line x1={mm(X0)} y1={mm(dim.y)} x2={mm(X0 + depth)} y2={mm(dim.y)} />
+    <line x1={mm(X0)} y1={mm(dim.y - 4)} x2={mm(X0)} y2={mm(dim.y + 4)} />
+    <line x1={mm(X0 + depth)} y1={mm(dim.y - 4)} x2={mm(X0 + depth)} y2={mm(dim.y + 4)} />
+  </g>
+  <text
+    x={mm(X0 + depth / 2)}
+    y={mm(dim.labelY)}
+    text-anchor="middle"
+    font-size="11"
+    font-weight="600"
+    fill={labelColor}
+  >
+    {depth} мм
+  </text>
+</svg>
