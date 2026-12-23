@@ -1,12 +1,21 @@
 ---
 import { site } from '../lib/site';
+
+interface Props {
+  variant?: 'light' | 'dark';
+}
+
+const { variant = 'light' } = Astro.props;
+const labelClass = variant === 'dark' ? 'text-paper/60' : 'text-graphite';
+const itemClass = variant === 'dark' ? 'text-paper' : 'text-anthracite';
+const dotClass = variant === 'dark' ? 'bg-bronze-light' : 'bg-bronze';
 ---
 
-<div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs uppercase tracking-widest text-graphite-soft">
-  <span class="text-graphite">Профильные системы</span>
+<div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs uppercase tracking-widest">
+  <span class={labelClass}>Профильные системы</span>
   {site.profileSystems.map((name) => (
-    <span class="inline-flex items-center gap-1.5 font-medium text-anthracite">
-      <span class="h-1 w-1 rounded-full bg-bronze" aria-hidden="true"></span>
+    <span class:list={['inline-flex items-center gap-1.5 font-medium', itemClass]}>
+      <span class:list={['h-1 w-1 rounded-full', dotClass]} aria-hidden="true"></span>
       {name}
     </span>
   ))}

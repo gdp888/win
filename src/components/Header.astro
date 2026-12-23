@@ -70,9 +70,9 @@ const isActive = (href: string) => {
   </div>
 
   <!-- Мобильное меню — раскрывается через <details> для no-JS -->
-  <details class="hidden border-t border-mist md:hidden" data-mobile-menu>
+  <details class="md:hidden" data-mobile-menu>
     <summary class="sr-only">Открыть меню</summary>
-    <nav class="container-page flex flex-col gap-1 py-4" aria-label="Мобильная навигация">
+    <nav class="container-page flex flex-col gap-1 border-t border-mist py-4" aria-label="Мобильная навигация">
       {nav.map((item) => (
         <a
           href={item.href}
@@ -104,5 +104,12 @@ const isActive = (href: string) => {
       menu?.setAttribute('open', '');
       btn.setAttribute('aria-expanded', 'true');
     }
+  });
+
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      menu?.removeAttribute('open');
+      btn?.setAttribute('aria-expanded', 'false');
+    });
   });
 </script>
