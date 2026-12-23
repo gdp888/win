@@ -9,9 +9,21 @@ import ProfileBadges from './ProfileBadges.astro';
      Изображение-плейсхолдер через CSS-градиент + сетка.
      ============================================================ -->
 <section class="relative overflow-hidden bg-anthracite text-paper grain">
-  <!-- Фоновая сетка-плейсхолдер вместо картинки -->
+  <div class="absolute inset-0" aria-hidden="true">
+    <img
+      src="/images/hero-facade.jpg"
+      alt=""
+      class="h-full w-full object-cover object-center"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-anthracite via-anthracite/90 to-anthracite/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-anthracite via-transparent to-anthracite/30"></div>
+  </div>
+  <!-- Фоновая сетка -->
   <div
-    class="absolute inset-0 opacity-[0.15]"
+    class="absolute inset-0 opacity-[0.08]"
     style="background-image: linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px); background-size: 80px 80px;"
     aria-hidden="true"
   >

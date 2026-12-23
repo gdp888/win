@@ -10,6 +10,7 @@ const services = [
     slug: 'windows',
     title: 'Алюминиевые окна',
     intro: 'Тёплые и холодные алюминиевые окна для квартир, частных домов и коммерческих помещений.',
+    image: '/images/service-windows.jpg',
     points: [
       'Тёплые системы с терморазрывом (Алютех WS-160, Алюмарк ALT-62, Татпроф 450-1)',
       'Холодные системы для неотапливаемых помещений (балконы, лоджии, террасы)',
@@ -22,6 +23,7 @@ const services = [
     slug: 'doors',
     title: 'Алюминиевые двери',
     intro: 'Входные и межкомнатные двери из алюминиевого профиля для жилых и общественных зданий.',
+    image: '/images/service-doors.jpg',
     points: [
       'Входные двери с терморазрывом (Алютех KT-60, Алюмарк ALT-72)',
       'Балконные и межкомнатные двери',
@@ -34,6 +36,7 @@ const services = [
     slug: 'sliding',
     title: 'Раздвижные системы',
     intro: 'Sliding, lift&slide и складные системы для террас, лоджий и больших проёмов.',
+    image: '/images/service-sliding.jpg',
     points: [
       'Sliding-системы (Алютех SL-160, Татпроф 500-2)',
       'Lift & Slide с подъёмно-сдвижной фурнитурой (до 200 кг створка)',
@@ -46,6 +49,7 @@ const services = [
     slug: 'facades',
     title: 'Фасадное остекление',
     intro: 'Структурные и полуструктурные фасады для коммерческих и общественных зданий.',
+    image: '/images/service-facades.jpg',
     points: [
       'Структурный фасад (Structural Glazing)',
       'Полуструктурный фасад',
@@ -58,6 +62,7 @@ const services = [
     slug: 'pergolas',
     title: 'Перголы и навесы',
     intro: 'Биоклиматические перголы с регулируемыми ламелями и навесы для любых задач.',
+    image: '/images/service-pergolas.jpg',
     points: [
       'Биоклиматические перголы с поворотными ламелями (0–135°)',
       'Перголы с раздвижной тканевой крышей',
@@ -70,6 +75,7 @@ const services = [
     slug: 'partitions',
     title: 'Перегородки',
     intro: 'Алюминиевые перегородки для офисов, торговых залов и квартир.',
+    image: '/images/service-partitions.jpg',
     points: [
       'Стационарные и раздвижные перегородки',
       'Цельностеклянные перегородки (12 мм закалка)',
@@ -107,6 +113,13 @@ const services = [
           <header class="md:col-span-5">
             <h2 class="text-2xl font-semibold tracking-tight">{s.title}</h2>
             <p class="mt-3 text-sm leading-relaxed text-graphite">{s.intro}</p>
+            <img
+              src={s.image}
+              alt={s.title}
+              class="mt-5 aspect-[16/10] w-full rounded-md object-cover"
+              loading="lazy"
+              decoding="async"
+            />
           </header>
           <ul class="md:col-span-7 space-y-2.5">
             {s.points.map((point) => (
