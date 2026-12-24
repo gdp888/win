@@ -97,10 +97,10 @@ import { site } from '../lib/site';
               type="tel"
               name="phone"
               required
-              inputmode="tel"
+              inputmode="numeric"
               autocomplete="tel"
               class="mt-1.5 w-full rounded-md border border-mist bg-paper px-3.5 py-2.5 text-sm text-anthracite transition-colors placeholder:text-graphite-soft focus:border-bronze focus:outline-none"
-              placeholder="Ваш телефон"
+              placeholder="Например, 89991234567"
             />
           </label>
         </div>
@@ -159,6 +159,11 @@ import { site } from '../lib/site';
     const messageInput = form.querySelector<HTMLTextAreaElement>('[name="message"]');
     let isSubmitting = false;
 
+    phoneInput?.addEventListener('input', () => {
+      const digits = phoneInput.value.replace(/\D/g, '');
+      if (phoneInput.value !== digits) phoneInput.value = digits;
+    });
+
     const showStatus = (message: string, state: 'success' | 'error' | 'pending') => {
       if (!(status instanceof HTMLElement)) return;
       status.hidden = false;
@@ -175,9 +180,10 @@ import { site } from '../lib/site';
       event.preventDefault();
       if (isSubmitting) return;
 
-      const phone = phoneInput?.value.trim() ?? '';
-      if (!phone) {
-        showStatus('Пожалуйста, укажите телефон — без него мы не сможем перезвонить.', 'error');
+      const phone = (phoneInput?.value ?? '').replace(/\D/g, '');
+      if (phoneInput && phoneInput.value !== phone) phoneInput.value = phone;
+      if (phone.length < 10) {
+        showStatus('Укажите номер телефона полностью — только цифры, например 89991234567.', 'error');
         phoneInput?.focus();
         return;
       }
@@ -185,6 +191,11 @@ import { site } from '../lib/site';
       const params = {
         name: nameInput?.value.trim() || 'Не указано',
         phone,
+        tel: phone,
+        contact: phone,
+        contacts: phone,
+        phone_number: phone,
+        phoneNumber: phone,
         service: 'Заявка с сайта',
         message: messageInput?.value.trim() || 'Не указано',
       };
