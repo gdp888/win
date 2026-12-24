@@ -75,12 +75,7 @@ import { site } from '../lib/site';
         </ul>
       </div>
 
-      <form
-        class="md:col-span-7 space-y-5"
-        method="POST"
-        action="https://qform.ru/your-form-id"
-        data-form
-      >
+      <form class="md:col-span-7 space-y-5" data-form>
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <label class="block">
             <span class="text-sm font-medium text-graphite">Имя</span>
@@ -112,13 +107,13 @@ import { site } from '../lib/site';
             name="service"
             class="mt-1.5 w-full rounded-md border border-mist bg-paper px-3.5 py-2.5 text-sm text-anthracite transition-colors focus:border-bronze focus:outline-none"
           >
-            <option value="windows">Алюминиевые окна</option>
-            <option value="doors">Алюминиевые двери</option>
-            <option value="sliding">Раздвижные системы</option>
-            <option value="facades">Фасадное остекление</option>
-            <option value="pergolas">Перголы и навесы</option>
-            <option value="partitions">Перегородки</option>
-            <option value="other">Другое / консультация</option>
+            <option value="Алюминиевые окна">Алюминиевые окна</option>
+            <option value="Алюминиевые двери">Алюминиевые двери</option>
+            <option value="Раздвижные системы">Раздвижные системы</option>
+            <option value="Фасадное остекление">Фасадное остекление</option>
+            <option value="Перголы и навесы">Перголы и навесы</option>
+            <option value="Перегородки">Перегородки</option>
+            <option value="Другое / консультация">Другое / консультация</option>
           </select>
         </label>
 
@@ -149,13 +144,66 @@ import { site } from '../lib/site';
           </span>
         </div>
 
-        <p class="text-xs text-graphite-soft">
-          <span aria-hidden="true">⚠</span>
-          Заглушка: в <code class="rounded bg-cream px-1">action</code> формы сейчас стоит
-          <code class="rounded bg-cream px-1">https://qform.ru/your-form-id</code>. Перед продакшеном
-          подключить реальный аккаунт qform.ru / Formspree / Cloudflare Worker → Telegram.
-        </p>
+        <p data-form-status role="status" aria-live="polite" hidden class="rounded-md border px-4 py-3 text-sm"></p>
       </form>
     </div>
   </Section>
 </Base>
+
+<script>
+  import emailjs from '@emailjs/browser';
+
+  const SERVICE_ID = 'service_3nl3gwj';
+  const TEMPLATE_ID = 'template_yc6hsqg';
+  const PUBLIC_KEY = 'HGVCgbFkAgBQjQBPs';
+
+  const form = document.querySelector('[data-form]');
+
+  if (form instanceof HTMLFormElement) {
+    const submitButton = form.querySelector('button[type="submit"]');
+    const status = document.querySelector('[data-form-status]');
+    let isSubmitting = false;
+
+    const showStatus = (message: string, state: 'success' | 'error' | 'pending') => {
+      if (!(status instanceof HTMLElement)) return;
+      status.hidden = false;
+      status.textContent = message;
+      status.className =
+        state === 'success'
+          ? 'rounded-md border border-success/30 bg-success/10 px-4 py-3 text-sm text-success'
+          : state === 'error'
+            ? 'rounded-md border border-error/30 bg-error/10 px-4 py-3 text-sm text-error'
+            : 'rounded-md border border-mist bg-cream px-4 py-3 text-sm text-graphite';
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (isSubmitting) return;
+
+      isSubmitting = true;
+      if (submitButton instanceof HTMLButtonElement) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'Отправляем…';
+      }
+      showStatus('Отправляем заявку…', 'pending');
+
+      try {
+        await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form, { publicKey: PUBLIC_KEY });
+        form.reset();
+        showStatus('Спасибо! Заявка отправлена. Мы свяжемся с вами в ближайшее время.', 'success');
+      } catch (error) {
+        console.error('EmailJS send error:', error);
+        showStatus(
+          'Не удалось отправить заявку. Позвоните нам: +7 993 601-11-48 или попробуйте ещё раз.',
+          'error',
+        );
+      } finally {
+        isSubmitting = false;
+        if (submitButton instanceof HTMLButtonElement) {
+          submitButton.disabled = false;
+          submitButton.textContent = 'Отправить заявку';
+        }
+      }
+    });
+  }
+</script>
