@@ -78,60 +78,52 @@ import { site } from '../lib/site';
       <form class="md:col-span-7 space-y-5" data-form>
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <label class="block">
-            <span class="text-sm font-medium text-graphite">Имя</span>
+            <span class="text-sm font-medium text-graphite">
+              Имя <span class="font-normal text-graphite-soft">(необязательно)</span>
+            </span>
             <input
               type="text"
               name="name"
-              required
               autocomplete="name"
               class="mt-1.5 w-full rounded-md border border-mist bg-paper px-3.5 py-2.5 text-sm text-anthracite transition-colors placeholder:text-graphite-soft focus:border-bronze focus:outline-none"
               placeholder="Как к вам обращаться"
             />
           </label>
           <label class="block">
-            <span class="text-sm font-medium text-graphite">Телефон</span>
+            <span class="text-sm font-medium text-graphite">
+              Телефон <span class="text-bronze">*</span>
+            </span>
             <input
               type="tel"
               name="phone"
               required
+              inputmode="tel"
               autocomplete="tel"
               class="mt-1.5 w-full rounded-md border border-mist bg-paper px-3.5 py-2.5 text-sm text-anthracite transition-colors placeholder:text-graphite-soft focus:border-bronze focus:outline-none"
-              placeholder="+7 (___) ___-__-__"
+              placeholder="Ваш телефон"
             />
           </label>
         </div>
 
         <label class="block">
-          <span class="text-sm font-medium text-graphite">Что вас интересует</span>
-          <select
-            name="service"
-            class="mt-1.5 w-full rounded-md border border-mist bg-paper px-3.5 py-2.5 text-sm text-anthracite transition-colors focus:border-bronze focus:outline-none"
-          >
-            <option value="Алюминиевые окна">Алюминиевые окна</option>
-            <option value="Алюминиевые двери">Алюминиевые двери</option>
-            <option value="Раздвижные системы">Раздвижные системы</option>
-            <option value="Фасадное остекление">Фасадное остекление</option>
-            <option value="Перголы и навесы">Перголы и навесы</option>
-            <option value="Перегородки">Перегородки</option>
-            <option value="Другое / консультация">Другое / консультация</option>
-          </select>
-        </label>
-
-        <label class="block">
-          <span class="text-sm font-medium text-graphite">Комментарий</span>
+          <span class="text-sm font-medium text-graphite">
+            Комментарий <span class="font-normal text-graphite-soft">(необязательно)</span>
+          </span>
           <textarea
             name="message"
             rows="4"
             class="mt-1.5 w-full rounded-md border border-mist bg-paper px-3.5 py-2.5 text-sm text-anthracite transition-colors placeholder:text-graphite-soft focus:border-bronze focus:outline-none"
-            placeholder="Адрес объекта, размеры проёма, сроки, особенности..."
+            placeholder="Удобное время для звонка, адрес объекта, размеры проёма и другие детали"
           ></textarea>
         </label>
+
+        <input type="hidden" name="service" value="Заявка с сайта" />
 
         <label class="flex items-start gap-3 text-xs text-graphite-soft">
           <input type="checkbox" name="consent" required class="mt-0.5 h-4 w-4 rounded border-mist text-bronze focus:ring-bronze" />
           <span>
             Согласен с <a href="/privacy/" class="text-bronze underline">политикой обработки персональных данных</a>
-            в соответствии с 152-ФЗ.
+            в соответствии с 152-ФЗ. <span class="text-bronze">*</span>
           </span>
         </label>
 
@@ -162,6 +154,9 @@ import { site } from '../lib/site';
   if (form instanceof HTMLFormElement) {
     const submitButton = form.querySelector('button[type="submit"]');
     const status = document.querySelector('[data-form-status]');
+    const nameInput = form.querySelector<HTMLInputElement>('[name="name"]');
+    const phoneInput = form.querySelector<HTMLInputElement>('[name="phone"]');
+    const messageInput = form.querySelector<HTMLTextAreaElement>('[name="message"]');
     let isSubmitting = false;
 
     const showStatus = (message: string, state: 'success' | 'error' | 'pending') => {
@@ -180,6 +175,20 @@ import { site } from '../lib/site';
       event.preventDefault();
       if (isSubmitting) return;
 
+      const phone = phoneInput?.value.trim() ?? '';
+      if (!phone) {
+        showStatus('Пожалуйста, укажите телефон — без него мы не сможем перезвонить.', 'error');
+        phoneInput?.focus();
+        return;
+      }
+
+      const params = {
+        name: nameInput?.value.trim() || 'Не указано',
+        phone,
+        service: 'Заявка с сайта',
+        message: messageInput?.value.trim() || 'Не указано',
+      };
+
       isSubmitting = true;
       if (submitButton instanceof HTMLButtonElement) {
         submitButton.disabled = true;
@@ -188,7 +197,7 @@ import { site } from '../lib/site';
       showStatus('Отправляем заявку…', 'pending');
 
       try {
-        await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form, { publicKey: PUBLIC_KEY });
+        await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY });
         form.reset();
         showStatus('Спасибо! Заявка отправлена. Мы свяжемся с вами в ближайшее время.', 'success');
       } catch (error) {
