@@ -46,6 +46,7 @@ const updatedAt = '24.12.2026';
         <ul class="mt-3 space-y-1.5">
           <li>— Адрес: {site.address.locality}, {site.address.street};</li>
           <li>— Телефон: <a href={`tel:${site.phoneHref}`} class="text-bronze underline">{site.phone}</a>;</li>
+          <li>— E-mail: <a href={`mailto:${site.email}`} class="break-all text-bronze underline">{site.email}</a>;</li>
           <li>— Сайт: okna888.com.</li>
         </ul>
       </section>
@@ -183,7 +184,8 @@ const updatedAt = '24.12.2026';
         <p class="mt-3">
           {site.brand}<br />
           Адрес: {site.address.locality}, {site.address.street}<br />
-          Телефон: <a href={`tel:${site.phoneHref}`} class="text-bronze underline">{site.phone}</a>
+          Телефон: <a href={`tel:${site.phoneHref}`} class="text-bronze underline">{site.phone}</a><br />
+          E-mail: <a href={`mailto:${site.email}`} class="break-all text-bronze underline">{site.email}</a>
         </p>
         <p class="mt-4 text-sm">
           <a href="/consent/" class="text-bronze underline">Согласие на обработку персональных данных →</a>

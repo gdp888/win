@@ -17,6 +17,7 @@ export const site = {
   // Контакты
   phone: '+7 993 601-11-48',
   phoneHref: '+79936011148',
+  email: 'okna888.com@mail.ru',
   address: {
     locality: 'Москва',
     region: 'Москва',

@@ -27,7 +27,8 @@ const updatedAt = '24.12.2026';
         через указанные на сайте контакты, действуя свободно, своей волей и в своём интересе, даю
         согласие компании «{site.brand}» (далее — Оператор; адрес: {site.address.locality},
         {site.address.street}; телефон:
-        <a href={`tel:${site.phoneHref}`} class="text-bronze underline">{site.phone}</a>; сайт: okna888.com)
+        <a href={`tel:${site.phoneHref}`} class="text-bronze underline">{site.phone}</a>; e-mail:
+        <a href={`mailto:${site.email}`} class="break-all text-bronze underline">{site.email}</a>; сайт: okna888.com)
         на обработку моих персональных данных на условиях, изложенных ниже.
       </p>
 
@@ -68,8 +69,9 @@ const updatedAt = '24.12.2026';
         <h2 class="text-base font-semibold text-anthracite">4. Срок действия согласия и порядок отзыва</h2>
         <p class="mt-3">
           Согласие действует до достижения целей обработки персональных данных либо до момента его
-          отзыва. Согласие может быть отозвано в любой момент путём направления обращения Оператору
-          по телефону <a href={`tel:${site.phoneHref}`} class="text-bronze underline">{site.phone}</a>
+          отзыва.           Согласие может быть отозвано в любой момент путём направления обращения Оператору
+          по телефону <a href={`tel:${site.phoneHref}`} class="text-bronze underline">{site.phone}</a>,
+          по e-mail <a href={`mailto:${site.email}`} class="break-all text-bronze underline">{site.email}</a>
           или по адресу: {site.address.locality}, {site.address.street}.
         </p>
         <p class="mt-3">

@@ -45,6 +45,11 @@ const year = new Date().getFullYear();
               {site.phone}
             </a>
           </li>
+          <li>
+            <a href={`mailto:${site.email}`} class="break-all text-graphite hover:text-bronze">
+              {site.email}
+            </a>
+          </li>
           <li class="text-graphite">
             {site.address.locality}, {site.address.street}
           </li>
