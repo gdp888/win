@@ -26,13 +26,19 @@ const stats = [
     <img
       src="/images/hero-facade.jpg"
       alt=""
-      class="h-full w-full object-cover object-center"
+      class="h-full w-full object-cover object-center brightness-115 contrast-105 saturate-110"
       loading="eager"
       fetchpriority="high"
       decoding="async"
     />
-    <div class="absolute inset-0 bg-gradient-to-r from-anthracite via-anthracite/65 to-anthracite/5"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-anthracite/90 via-transparent to-transparent"></div>
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(90deg, #0e0e10 0%, rgba(14, 14, 16, 0.85) 28%, rgba(14, 14, 16, 0.42) 55%, rgba(14, 14, 16, 0.06) 80%, rgba(14, 14, 16, 0) 100%);"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-anthracite/55 via-transparent to-transparent" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-anthracite/35 md:hidden" aria-hidden="true"></div>
   </div>
   <!-- Фоновая сетка -->
   <div
