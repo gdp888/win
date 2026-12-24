@@ -1,13 +1,9 @@
 ---
-import Section from './Section.astro';
 import Button from './Button.astro';
 import ProfileBadges from './ProfileBadges.astro';
 ---
 
-<!-- ============================================================
-     HERO — главная, уровень каркаса.
-     Изображение-плейсхолдер через CSS-градиент + сетка.
-     ============================================================ -->
+<!-- HERO — главная страница -->
 <section class="relative overflow-hidden bg-anthracite text-paper grain">
   <div class="absolute inset-0" aria-hidden="true">
     <img
@@ -68,30 +64,3 @@ import ProfileBadges from './ProfileBadges.astro';
     </div>
   </div>
 </section>
-
-<!-- ============================================================
-     TRUST STRIP — мини-блок с цифрами/фактами
-     ============================================================ -->
-<Section variant="paper" padding="md">
-  <dl class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
-    <div>
-      <dt class="text-xs uppercase tracking-widest text-graphite-soft">Опыт</dt>
-      <dd class="mt-2 text-2xl font-semibold text-anthracite">12+ лет</dd>
-    </div>
-    <div>
-      <dt class="text-xs uppercase tracking-widest text-graphite-soft">Объектов сдано</dt>
-      <dd class="mt-2 text-2xl font-semibold text-anthracite">500+</dd>
-    </div>
-    <div>
-      <dt class="text-xs uppercase tracking-widest text-graphite-soft">Профильные системы</dt>
-      <dd class="mt-2 text-2xl font-semibold text-anthracite">3 бренда</dd>
-    </div>
-    <div>
-      <dt class="text-xs uppercase tracking-widest text-graphite-soft">Гарантия</dt>
-      <dd class="mt-2 text-2xl font-semibold text-anthracite">5 лет</dd>
-    </div>
-  </dl>
-  <p class="mt-6 text-xs text-graphite-soft">
-    *Данные приведены для каркаса MVP — заменить на боевые показатели перед продакшеном.
-  </p>
-</Section>
