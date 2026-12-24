@@ -29,12 +29,13 @@ export const site = {
   // Профильные системы, с которыми работаем
   profileSystems: ['АЛРОКС', 'Краус', 'Виднал'],
 
-  // Соцсети — заглушки
-  social: {
-    telegram: 'https://t.me/',
-    whatsapp: 'https://wa.me/',
-    youtube: '',
-  },
+  // Соцсети и мессенджеры временно не подключены:
+  // ссылки Telegram/WhatsApp добавим после выбора аккаунтов и номеров.
+  // social: {
+  //   telegram: '',
+  //   whatsapp: '',
+  //   youtube: '',
+  // },
 } as const;
 
 export type Site = typeof site;
