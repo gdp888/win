@@ -65,8 +65,10 @@ const year = new Date().getFullYear();
 
     <div class="mt-12 flex flex-col gap-3 border-t border-mist pt-6 text-xs text-graphite-soft sm:flex-row sm:items-center sm:justify-between">
       <p>© {year} {site.brand}. Все права защищены.</p>
-      <div class="flex gap-4">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <a href="/privacy/" class="hover:text-bronze">Политика конфиденциальности</a>
+        <span aria-hidden="true">·</span>
+        <a href="/consent/" class="hover:text-bronze">Согласие на обработку персональных данных</a>
         <span aria-hidden="true">·</span>
         <span>Москва и Московская область</span>
       </div>
