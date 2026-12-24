@@ -1,6 +1,23 @@
 ---
+import Section from './Section.astro';
 import Button from './Button.astro';
 import ProfileBadges from './ProfileBadges.astro';
+
+const yearsInIndustry = new Date().getFullYear() - 2009;
+const yearsWord = (() => {
+  const mod10 = yearsInIndustry % 10;
+  const mod100 = yearsInIndustry % 100;
+  if (mod10 === 1 && mod100 !== 11) return 'год';
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'года';
+  return 'лет';
+})();
+
+const stats = [
+  { label: 'Опыт в отрасли', value: `${yearsInIndustry} ${yearsWord}`, note: 'с 2009 года' },
+  { label: 'Объектов сдано', value: '500+', note: 'за время работы' },
+  { label: 'Профильные системы', value: '3 бренда', note: 'АЛРОКС · Краус · Виднал' },
+  { label: 'Гарантия', value: '5 лет', note: 'на конструкции и монтаж' },
+];
 ---
 
 <!-- HERO — главная страница -->
@@ -43,7 +60,7 @@ import ProfileBadges from './ProfileBadges.astro';
       <p class="mt-6 max-w-xl text-base leading-relaxed text-paper/80 md:text-lg">
         Проектируем, производим и монтируем светопрозрачные алюминиевые системы:
         окна, двери, раздвижные конструкции, фасады, перголы.
-        Сертифицированные профильные системы Алюмарк, Алютех, Татпроф.
+        Сертифицированные профильные системы АЛРОКС, Краус и Виднал.
       </p>
 
       <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -64,3 +81,15 @@ import ProfileBadges from './ProfileBadges.astro';
     </div>
   </div>
 </section>
+
+<Section variant="paper" padding="md">
+  <dl class="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+    {stats.map((item) => (
+      <div>
+        <dt class="text-xs uppercase tracking-widest text-graphite-soft">{item.label}</dt>
+        <dd class="mt-2 text-2xl font-semibold text-anthracite">{item.value}</dd>
+        <dd class="mt-1 text-xs text-graphite-soft">{item.note}</dd>
+      </div>
+    ))}
+  </dl>
+</Section>
