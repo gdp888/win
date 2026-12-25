@@ -1,0 +1,290 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Section from '../../../components/Section.astro';
+import Button from '../../../components/Button.astro';
+import CTA from '../../../components/CTA.astro';
+import { Image } from 'astro:assets';
+import { site } from '../../../lib/site';
+import { alroksSeries, alroksReviewDate, type AlroksSeries } from '../../../lib/alroks-series';
+
+interface Props {
+  item: AlroksSeries;
+}
+
+export function getStaticPaths() {
+  return alroksSeries.map((item) => ({
+    params: { series: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const path = `/systems/alroks/${item.slug}/`;
+const others = alroksSeries.filter((entry) => entry.slug !== item.slug);
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Профильная система АЛРОКС',
+      item: `${site.url}/systems/alroks/`,
+    },
+    { '@type': 'ListItem', position: 3, name: item.name, item: `${site.url}${path}` },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: item.faq.map((entry) => ({
+    '@type': 'Question',
+    name: entry.q,
+    acceptedAnswer: { '@type': 'Answer', text: entry.a },
+  })),
+};
+---
+
+<Base
+  path={path}
+  title={item.title}
+  description={item.description}
+  schema={[breadcrumbSchema, faqSchema]}
+>
+  <Section variant="paper" padding="md">
+    <nav aria-label="Хлебные крошки" class="mb-8 flex flex-wrap items-center gap-2 text-xs text-graphite-soft">
+      <a href="/" class="hover:text-bronze">Главная</a>
+      <span aria-hidden="true">/</span>
+      <a href="/systems/alroks/" class="hover:text-bronze">АЛРОКС</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-anthracite">{item.name}</span>
+    </nav>
+
+    <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+      <div class="md:col-span-7">
+        <div class="flex flex-wrap items-center gap-3">
+          <p class="eyebrow">Обзор серии · {item.category}</p>
+          {item.status && (
+            <span class="rounded-full bg-cream px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-graphite">
+              {item.status}
+            </span>
+          )}
+        </div>
+        <h1 class="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">{item.name}</h1>
+        <p class="mt-4 text-lg font-medium text-anthracite">{item.short}</p>
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-graphite">{item.summary}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <Button href="/contacts/#form" size="lg">Рассчитать стоимость</Button>
+          <a
+            href={item.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-md border border-anthracite/15 px-5 py-2.5 text-sm font-medium text-anthracite transition-all hover:border-bronze hover:text-bronze"
+          >
+            Карточка на alrox.ru ↗
+          </a>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <div class="flex items-center justify-center overflow-hidden rounded-md border border-mist bg-cream p-4">
+          <Image
+            src={item.cover}
+            alt={item.coverAlt}
+            width={560}
+            format="webp"
+            class="h-auto max-h-[520px] w-auto object-contain"
+            loading="eager"
+          />
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Характеристики</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      {item.name}: основные параметры
+    </h2>
+    <p class="mt-4 max-w-2xl text-sm text-graphite">
+      Данные приведены по официальной карточке серии на <a class="text-bronze-dark underline underline-offset-2" href={item.officialUrl} target="_blank" rel="noopener noreferrer">alrox.ru</a>
+      и сверены с техническим брифингом. Актуальность сведений — {alroksReviewDate}.
+    </p>
+    <dl class="mt-8 grid grid-cols-1 gap-px border border-mist bg-mist sm:grid-cols-2 lg:grid-cols-3">
+      {item.specs.map((spec) => (
+        <div class="bg-paper p-5">
+          <dt class="text-[11px] uppercase tracking-wider text-graphite-soft">{spec.label}</dt>
+          <dd class="mt-1.5 text-sm font-medium leading-relaxed text-anthracite">{spec.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div class="md:col-span-6">
+        <p class="eyebrow">Конструкция</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          Как устроена серия
+        </h2>
+        <ul class="mt-6 space-y-3">
+          {item.construction.map((point) => (
+            <li class="flex items-start gap-3 text-sm leading-relaxed text-graphite">
+              <span class="mt-2 h-1 w-1 flex-none rounded-full bg-bronze" aria-hidden="true"></span>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="md:col-span-6">
+        <p class="eyebrow">Иллюстрации производителя</p>
+        <h3 class="mt-3 text-xl font-semibold tracking-tight">Схемы и характеристики серии</h3>
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          {item.diagrams.map((diagram, index) => (
+            <div class="overflow-hidden rounded-md border border-mist bg-cream">
+              <Image
+                src={diagram}
+                alt={`${item.name} — схема ${index + 1} с официального сайта АЛРОКС`}
+                width={600}
+                format="webp"
+                class="h-auto w-full object-contain"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-graphite-soft">
+          Изображения опубликованы на официальном сайте <a class="underline underline-offset-2" href={item.officialUrl} target="_blank" rel="noopener noreferrer">alrox.ru</a> и используются с разрешения производителя.
+          Точная геометрия профилей и узлов приведена в техническом каталоге АЛРОКС.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Живой разбор</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Плюсы и ограничения {item.name}
+    </h2>
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div class="rounded-md border border-mist bg-paper p-6">
+        <h3 class="text-lg font-semibold text-anthracite">Сильные стороны</h3>
+        <ul class="mt-4 space-y-3">
+          {item.pros.map((point) => (
+            <li class="flex items-start gap-2.5 text-sm leading-relaxed text-graphite">
+              <span class="mt-2 h-1 w-1 flex-none rounded-full bg-success" aria-hidden="true"></span>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-md border border-mist bg-paper p-6">
+        <h3 class="text-lg font-semibold text-anthracite">На что обратить внимание</h3>
+        <ul class="mt-4 space-y-4">
+          {item.limits.map((limit) => (
+            <li class="text-sm leading-relaxed text-graphite">
+              {limit.text}
+              {limit.source && (
+                <span class="mt-1 block text-xs text-graphite-soft">Источник: {limit.source}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Что говорят люди</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Реальные отзывы со ссылками и датами
+    </h2>
+    <p class="mt-4 max-w-3xl text-sm leading-relaxed text-graphite">
+      Цитаты приведены дословно из открытых источников и относятся к бренду АЛРОКС,
+      московскому представительству или конкретным дилерам — не к заводу и не к одной отдельной серии.
+      Выборка и проверка источников — {alroksReviewDate}. Отзывы не придуманы.
+    </p>
+    <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+      {item.reviews.map((review) => (
+        <figure class="flex flex-col rounded-md border border-mist bg-cream p-5">
+          <blockquote class="text-sm leading-relaxed text-anthracite">«{review.text}»</blockquote>
+          <figcaption class="mt-4 border-t border-mist pt-3 text-xs text-graphite-soft">
+            <div class="font-semibold text-graphite">
+              {review.author} · {review.date}
+            </div>
+            <div class="mt-1">{review.about}</div>
+            <a
+              class="mt-1 inline-block text-bronze-dark underline underline-offset-2 hover:text-bronze"
+              href={review.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {review.source} ↗
+            </a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mt-5 max-w-3xl text-xs leading-relaxed text-graphite-soft">
+      Сроки изготовления, гарантия и цена в отзывах или на сайтах переработчиков — это условия
+      конкретных компаний, а не характеристики профильной системы производителя.
+    </p>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Перед заказом</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Чек-лист проверки у переработчика
+    </h2>
+    <ol class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {item.checklist.map((step, index) => (
+        <li class="flex gap-4 rounded-md border border-mist bg-paper p-5 text-sm leading-relaxed text-graphite">
+          <span class="font-semibold text-bronze">{String(index + 1).padStart(2, '0')}</span>
+          <span>{step}</span>
+        </li>
+      ))}
+    </ol>
+    <div class="mt-8 rounded-md border border-mist bg-paper p-6">
+      <h3 class="text-base font-semibold text-anthracite">Если задача немного другая</h3>
+      <p class="mt-2 text-sm leading-relaxed text-graphite">{item.compare}</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        {others.map((entry) => (
+          <a
+            href={`/systems/alroks/${entry.slug}/`}
+            class="rounded-md border border-mist px-3 py-1.5 text-xs font-medium text-anthracite transition-colors hover:border-bronze hover:text-bronze"
+          >
+            {entry.name} →
+          </a>
+        ))}
+        <a
+          href="/systems/alroks/"
+          class="rounded-md border border-mist px-3 py-1.5 text-xs font-medium text-anthracite transition-colors hover:border-bronze hover:text-bronze"
+        >
+          Все серии АЛРОКС →
+        </a>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Вопрос-ответ</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Частые вопросы о {item.name}
+    </h2>
+    <div class="mt-8 divide-y divide-mist border-y border-mist">
+      {item.faq.map((entry) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-medium text-anthracite">
+            {entry.q}
+            <span class="mt-0.5 text-bronze transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 max-w-3xl text-sm leading-relaxed text-graphite">{entry.a}</p>
+        </details>
+      ))}
+    </div>
+  </Section>
+
+  <CTA />
+</Base>

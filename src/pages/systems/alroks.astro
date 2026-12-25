@@ -7,6 +7,7 @@ import ProfileCut from '../../components/ProfileCut.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { site } from '../../lib/site';
+import { alroksSeries, alroksReviewDate } from '../../lib/alroks-series';
 
 const series = [
   {
@@ -74,6 +75,15 @@ const series = [
     features: 'Фурнитурный паз Provedal, распашные и раздвижные створки',
   },
 ];
+
+const overviewSlugs: Record<string, string> = {
+  'АЛРОКС 45': '45',
+  'АЛРОКС 65': '65',
+  'АЛРОКС 72': '72',
+  'АЛРОКС 157': '157',
+  'АЛРОКС 500': '500',
+  'АЛРОКС 640 (40 мм)': '640',
+};
 
 const specialSeries = [
   {
@@ -481,6 +491,35 @@ const breadcrumbSchema = {
   </Section>
 
   <Section variant="cream" padding="md">
+    <p class="eyebrow">Живые обзоры</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Подробно о популярных сериях: ТТХ, плюсы, минусы и отзывы
+    </h2>
+    <p class="mt-4 max-w-2xl text-sm text-graphite">
+      Отдельные страницы по востребованным сериям: характеристики по alrox.ru, конструктивный разбор,
+      реальные отзывы со ссылками и датами, чек-лист перед заказом. Актуальность сведений — {alroksReviewDate}.
+    </p>
+    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {alroksSeries.map((entry) => (
+        <a
+          href={`/systems/alroks/${entry.slug}/`}
+          class="group flex flex-col justify-between rounded-md border border-mist bg-paper p-5 shadow-card transition-colors hover:border-bronze"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-graphite-soft">{entry.category}</span>
+              <span class="text-xs text-bronze">{String(entry.order).padStart(2, '0')}</span>
+            </div>
+            <h3 class="mt-3 text-lg font-semibold text-anthracite group-hover:text-bronze-dark">{entry.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-graphite">{entry.short}</p>
+          </div>
+          <span class="mt-4 text-xs font-semibold text-bronze">Читать обзор →</span>
+        </a>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
       <div class="md:col-span-5">
         <p class="eyebrow">О системе</p>
@@ -636,6 +675,14 @@ const breadcrumbSchema = {
               </li>
             ))}
           </ul>
+          {overviewSlugs[item.name] && (
+            <a
+              href={`/systems/alroks/${overviewSlugs[item.name]}/`}
+              class="mt-5 inline-flex text-xs font-semibold text-bronze hover:text-bronze-dark"
+            >
+              Живой обзор серии, отзывы и чек-лист →
+            </a>
+          )}
         </article>
       ))}
     </div>
