@@ -1,0 +1,329 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Section from '../../../components/Section.astro';
+import Button from '../../../components/Button.astro';
+import CTA from '../../../components/CTA.astro';
+import { Image } from 'astro:assets';
+import { site } from '../../../lib/site';
+import { alroksBySlug, alroksReviewDate } from '../../../lib/alroks-series';
+
+const warm65 = alroksBySlug['65'];
+const warm72 = alroksBySlug['72'];
+
+const rows = [
+  { param: 'Глубина профиля', a: '65 мм', b: '72 мм', note: 'У 72-й рама на 7 мм глубже' },
+  { param: 'Камерность', a: '3 камеры', b: '3 камеры', note: 'Одинаковая структура профиля' },
+  { param: 'Термовставка, окно', a: '27 мм', b: '34 мм', note: 'Разница +7 мм по ширине полиамидного моста' },
+  { param: 'Термовставка, дверь', a: '20 мм', b: '27 мм', note: 'Разница +7 мм' },
+  { param: 'Вспененные вкладыши', a: 'Не заявлены в карточке серии', b: 'Средняя камера и зона фальца', note: 'Уменьшают конвективные теплопотери в 72-й' },
+  { param: 'Заполнение', a: '24–44 мм', b: '30–50 мм', note: 'У 72-й можно поставить более толстый стеклопакет' },
+  { param: 'Типоразмеры рамы и импоста', a: '3 типоразмера', b: '2 типоразмера', note: 'У 65-й больше выбора сечений под нагрузку' },
+  { param: 'Усиленные стойки', a: '3 типоразмера', b: '3 типоразмера', note: 'Одинаково' },
+  { param: 'Фурнитура', a: 'V.01 под «европаз»; створка под ПВХ-фурнитуру', b: 'V.01 под «европаз»', note: 'Опция ПВХ-паза указана в карточке 65-й' },
+  { param: 'Монтаж', a: 'В проём, в стоечно-ригельный витраж, во входную группу', b: 'В проём, в стоечно-ригельный и ригель-ригельный витраж; ленточные конструкции', note: 'У 72-й есть стыковочный профиль' },
+  { param: 'Стыковка с раздвижной 157', a: 'В карточке не заявлена', b: 'Створки 72 интегрируются в 157', note: 'Важно для террасы с раздвижной дверью' },
+];
+
+const practical = [
+  {
+    title: 'Тепло',
+    text: 'У 72-й шире полиамидный терморазрыв (34/27 против 27/20 мм) и добавлены вкладыши из вспененного полиэтилена в средней камере и зоне фальца. Это снижает конвективную составляющую теплопотерь. При этом точное сопротивление теплопередаче окна зависит ещё от стеклопакета и монтажа — в открытых карточках серий 65 и 72 готовых значений R не опубликовано.',
+  },
+  {
+    title: 'Шум и стеклопакет',
+    text: '72-я принимает стеклопакет 30–50 мм, 65-я — 24–44 мм. Если по расчёту нужен более толстый двухкамерный или шумоизоляционный пакет, выбор часто падает на 72-ю. Шаг толщины в обеих сериях — 2 мм.',
+  },
+  {
+    title: 'Вес и фурнитура',
+    text: 'Более глубокая рама и толстый пакет делают створку тяжелее. По замечанию переработчика oknaspb.ru (06.11.2024), при фурнитуре «впритык» створка может провиснуть за пару сезонов — для 72-й расчёт веса и запас по петлям особенно важны.',
+  },
+  {
+    title: 'Гибкость сборки',
+    text: 'У 65-й три типоразмера рамы и импоста и опция створки под ПВХ-фурнитуру; у 72-й — стыковочный профиль для ленточных конструкций и интеграция створок в подъёмно-раздвижную серию 157.',
+  },
+];
+
+const choose65 = [
+  'Стандартные тёплые окна и двери в квартире, доме или офисе без повышенных требований к тепло- и шумоизоляции.',
+  'Входная группа или витраж, где важны три типоразмера рамы и импоста под разные нагрузки.',
+  'Нужна опция створки под ПВХ-фурнитуру или более бюджетная базовая тёплая система.',
+  'Стеклопакет укладывается в 24–44 мм.',
+];
+
+const choose72 = [
+  'Окна в холодную сторону, а также задачи, где важны тепло и тишина: более широкий терморазрыв и вспененные вкладыши.',
+  'Требуется стеклопакет толще 44 мм — до 50 мм.',
+  'Ленточное остекление (специальный стыковочный профиль) или витраж в системе «ригель-ригель».',
+  'Планируется подъёмно-раздвижная дверь АЛРОКС 157 с интегрированными поворотными створками.',
+];
+
+const checklist = [
+  'Не сравнивайте «65 и 72» только по глубине: запросите расчёт конструкции с конкретным стеклопакетом и типом помещения.',
+  'Уточните вес створки и запас прочности фурнитуры — особенно для 72-й с толстым пакетом.',
+  'Проверьте, что в смете указаны именно вкладыши из вспененного полиэтилена в средней камере и зоне фальца (для 72-й).',
+  'Сравните полную комплектацию у двух подрядчиков на одинаковом стеклопакете, фурнитуре и монтаже.',
+  'Проверьте документы на систему и зафиксируйте сроки изготовления и монтажа в договоре.',
+];
+
+const faq = [
+  {
+    q: 'АЛРОКС 65 или 72 — что теплее?',
+    a: 'По конструкции теплее 72-я: термовставка 34 мм для окна и 27 мм для двери против 27/20 мм у 65-й, плюс вкладыши из вспененного полиэтилена в средней камере и зоне фальца. Итоговое тепло окна дополнительно зависит от стеклопакета и качества монтажа.',
+  },
+  {
+    q: 'Можно ли поставить одинаковый стеклопакет в 65 и 72?',
+    a: 'Да, в диапазоне 24–44 мм оба профиля принимают одинаковый пакет. Разница появляется выше 44 мм: 72-я допускает до 50 мм, 65-я — нет.',
+  },
+  {
+    q: 'Какая серия дешевле?',
+    a: 'Цены на профиль и готовые конструкции публикуются переработчиками, а не производителем, и зависят от комплектации и региона. В открытых отзывах систему называют «максимально бюджетной» в сравнении с другими системами СПК, но прямого прайса «65 против 72» в проверенных источниках нет — сравните коммерческие предложения на одинаковой комплектации.',
+  },
+  {
+    q: 'Есть ли ещё более тёплая серия?',
+    a: 'В линейке заявлена АЛРОКС 83 (рама 83 мм, термомост 45 мм, стеклопакет до 62 мм, R прив. 1,0 м²·°С/Вт), но на 25.12.2026 на сайте производителя она помечена как «Осваивается, будет доступен к заказу позже».',
+  },
+  {
+    q: 'Чем 65 и 72 отличаются по фурнитуре?',
+    a: 'В обеих сериях окна комплектуются фурнитурой V.01 под «европаз», двери — стандартным рядом фурнитуры с замками до оси цилиндра 25 мм. В карточке 65-й дополнительно указана возможность створки с пазом под ПВХ-фурнитуру.',
+  },
+];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Профильная система АЛРОКС', item: `${site.url}/systems/alroks/` },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Сравнение АЛРОКС 65 и 72',
+      item: `${site.url}/systems/alroks/65-vs-72/`,
+    },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((entry) => ({
+    '@type': 'Question',
+    name: entry.q,
+    acceptedAnswer: { '@type': 'Answer', text: entry.a },
+  })),
+};
+---
+
+<Base
+  path="/systems/alroks/65-vs-72/"
+  title="АЛРОКС 65 vs 72 — сравнение характеристик, плюсов и минусов"
+  description="Подробное сравнение тёплых алюминиевых серий АЛРОКС 65 и 72: глубина, терморазрыв, вкладыши, стеклопакет, фурнитура, вес створки, кому какая серия подходит, отзывы и чек-лист выбора."
+  schema={[breadcrumbSchema, faqSchema]}
+>
+  <Section variant="paper" padding="md">
+    <nav aria-label="Хлебные крошки" class="mb-8 flex flex-wrap items-center gap-2 text-xs text-graphite-soft">
+      <a href="/" class="hover:text-bronze">Главная</a>
+      <span aria-hidden="true">/</span>
+      <a href="/systems/alroks/" class="hover:text-bronze">АЛРОКС</a>
+      <span aria-hidden="true">/</span>
+      <span class="text-anthracite">Сравнение 65 и 72</span>
+    </nav>
+
+    <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+      <div class="md:col-span-7">
+        <p class="eyebrow">Сравнение серий · Тёплый контур</p>
+        <h1 class="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
+          АЛРОКС 65 против АЛРОКС 72
+        </h1>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-graphite">
+          <strong class="font-semibold text-anthracite">Короткий ответ:</strong> обе серии — тёплые,
+          трёхкамерные и с полиамидным терморазрывом. <strong class="font-semibold text-anthracite">65</strong> —
+          базовый выбор для стандартных окон, дверей и входных групп.
+          <strong class="font-semibold text-anthracite">72</strong> — утеплённая версия: термовставка шире на
+          7 мм, добавлены вкладыши из вспененного полиэтилена и можно поставить стеклопакет до 50 мм.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <Button href="/contacts/#form" size="lg">Подобрать серию под объект</Button>
+          <Button href="/systems/alroks/" variant="secondary" size="lg">Все серии АЛРОКС</Button>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-4 text-xs font-medium">
+          <a href="/systems/alroks/65/" class="text-bronze-dark underline underline-offset-2 hover:text-bronze">
+            Обзор АЛРОКС 65 →
+          </a>
+          <a href="/systems/alroks/72/" class="text-bronze-dark underline underline-offset-2 hover:text-bronze">
+            Обзор АЛРОКС 72 →
+          </a>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 md:col-span-5">
+        <div class="rounded-md border border-mist bg-cream p-3">
+          <Image src={warm65.cover} alt="АЛРОКС 65 — официальное изображение" width={360} format="webp" class="h-72 w-full object-contain" loading="eager" />
+          <div class="mt-2 text-center text-sm font-semibold">АЛРОКС 65</div>
+        </div>
+        <div class="rounded-md border border-mist bg-cream p-3">
+          <Image src={warm72.cover} alt="АЛРОКС 72 — официальное изображение" width={360} format="webp" class="h-72 w-full object-contain" loading="eager" />
+          <div class="mt-2 text-center text-sm font-semibold">АЛРОКС 72</div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Цифры</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Отличия АЛРОКС 65 и АЛРОКС 72 в таблице
+    </h2>
+    <p class="mt-4 max-w-2xl text-sm text-graphite">
+      По официальным карточкам <a class="text-bronze-dark underline underline-offset-2" href="https://alrox.ru/alrox_65" target="_blank" rel="noopener noreferrer">alrox.ru/alrox_65</a>
+      и <a class="text-bronze-dark underline underline-offset-2" href="https://alrox.ru/alrox_72" target="_blank" rel="noopener noreferrer">alrox.ru/alrox_72</a>;
+      актуальность — {alroksReviewDate}. «Не заявлено» означает, что параметр не приведён в карточке серии,
+      а не то, что его запрещено применять.
+    </p>
+    <div class="mt-8 overflow-x-auto rounded-md border border-mist bg-paper">
+      <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Параметр</th>
+            <th class="px-4 py-3 font-semibold">АЛРОКС 65</th>
+            <th class="px-4 py-3 font-semibold">АЛРОКС 72</th>
+            <th class="px-4 py-3 font-semibold">Комментарий</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr class="border-t border-mist align-top">
+              <td class="px-4 py-3 font-medium text-anthracite">{row.param}</td>
+              <td class="px-4 py-3 text-graphite">{row.a}</td>
+              <td class="px-4 py-3 text-graphite">{row.b}</td>
+              <td class="px-4 py-3 text-xs text-graphite-soft">{row.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Что это значит на практике</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Не только цифры: разница в поведении окна
+    </h2>
+    <div class="mt-8 grid grid-cols-1 gap-px bg-mist md:grid-cols-2">
+      {practical.map((item) => (
+        <div class="bg-paper p-6">
+          <h3 class="text-base font-semibold text-anthracite">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.text}</p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 max-w-3xl text-xs leading-relaxed text-graphite-soft">
+      Утверждения о «более тёплой» 72-й основаны на конструктивных отличиях (ширина терморазрыва и вкладыши).
+      Проверенного независимого замера R у готовых окон 65 и 72 на одинаковом стеклопакете в открытых источниках не найдено.
+    </p>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Выбор</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Кому подходит 65, а кому — 72
+    </h2>
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <article class="rounded-md border border-mist bg-paper p-6 shadow-card">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xl font-semibold text-anthracite">Выберите АЛРОКС 65</h3>
+          <a href="/systems/alroks/65/" class="text-xs font-semibold text-bronze hover:text-bronze-dark">Обзор →</a>
+        </div>
+        <p class="mt-2 text-sm text-graphite-soft">Тёплая база: 65 мм, термовставка 27/20 мм, пакет 24–44 мм</p>
+        <ul class="mt-5 space-y-3">
+          {choose65.map((point) => (
+            <li class="flex items-start gap-2.5 text-sm leading-relaxed text-graphite">
+              <span class="mt-2 h-1 w-1 flex-none rounded-full bg-success" aria-hidden="true"></span>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </article>
+      <article class="rounded-md border border-mist bg-paper p-6 shadow-card">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xl font-semibold text-anthracite">Выберите АЛРОКС 72</h3>
+          <a href="/systems/alroks/72/" class="text-xs font-semibold text-bronze hover:text-bronze-dark">Обзор →</a>
+        </div>
+        <p class="mt-2 text-sm text-graphite-soft">Утеплённая: 72 мм, термовставка 34/27 мм, вкладыши, пакет 30–50 мм</p>
+        <ul class="mt-5 space-y-3">
+          {choose72.map((point) => (
+            <li class="flex items-start gap-2.5 text-sm leading-relaxed text-graphite">
+              <span class="mt-2 h-1 w-1 flex-none rounded-full bg-success" aria-hidden="true"></span>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </article>
+    </div>
+    <p class="mt-6 max-w-3xl text-sm leading-relaxed text-graphite">
+      Обе серии не подходят для неотапливаемых помещений: там используют холодные
+      <a class="text-bronze-dark underline underline-offset-2" href="/systems/alroks/640/"> АЛРОКС 640</a> или
+      <a class="text-bronze-dark underline underline-offset-2" href="/systems/alroks/45/"> АЛРОКС 45</a>.
+      Если нужен максимум теплотехники, в линейке заявлена серия 83, но на {alroksReviewDate} она ещё «осваивается».
+    </p>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Что говорят люди</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Отзывы, относящиеся к выбору тёплой серии
+    </h2>
+    <div class="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+      {warm65.reviews.slice(0, 3).map((review) => (
+        <figure class="rounded-md border border-mist bg-cream p-5">
+          <blockquote class="text-sm leading-relaxed text-anthracite">«{review.text}»</blockquote>
+          <figcaption class="mt-4 border-t border-mist pt-3 text-xs text-graphite-soft">
+            <div class="font-semibold text-graphite">{review.author} · {review.date}</div>
+            <div class="mt-1">{review.about}</div>
+            <a class="mt-1 inline-block text-bronze-dark underline underline-offset-2" href={review.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {review.source} ↗
+            </a>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mt-5 max-w-3xl text-xs leading-relaxed text-graphite-soft">
+      Отзывы приведены дословно со ссылками и датами; они относятся к бренду и московскому представительству,
+      а не к отдельной серии 65 или 72. Цена-качество и замечания к срокам — повторяющиеся темы в выборке на {alroksReviewDate}.
+    </p>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Перед заказом</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Чек-лист: как не ошибиться между 65 и 72
+    </h2>
+    <ol class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {checklist.map((step, index) => (
+        <li class="flex gap-4 rounded-md border border-mist bg-paper p-5 text-sm leading-relaxed text-graphite">
+          <span class="font-semibold text-bronze">{String(index + 1).padStart(2, '0')}</span>
+          <span>{step}</span>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Вопрос-ответ</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Частые вопросы при сравнении 65 и 72
+    </h2>
+    <div class="mt-8 divide-y divide-mist border-y border-mist">
+      {faq.map((entry) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-medium text-anthracite">
+            {entry.q}
+            <span class="mt-0.5 text-bronze transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 max-w-3xl text-sm leading-relaxed text-graphite">{entry.a}</p>
+        </details>
+      ))}
+    </div>
+  </Section>
+
+  <CTA />
+</Base>
