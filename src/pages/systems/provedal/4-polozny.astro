@@ -1,0 +1,224 @@
+---
+import LandingLayout from '../../../components/LandingLayout.astro';
+import Section from '../../../components/Section.astro';
+import Button from '../../../components/Button.astro';
+import { provedalModels } from '../../../lib/provedal';
+
+const facts = [
+  { value: '4', label: 'направляющие' },
+  { value: '4+', label: 'створок' },
+  { value: 'Provedal', label: 'база профилей' },
+  { value: 'после замера', label: 'точная спецификация' },
+];
+
+const highlights = [
+  '4 полозья',
+  '4 и более створок',
+  'Широкие проёмы',
+  'Индивидуальный расчёт',
+];
+
+const faq = [
+  {
+    q: 'Есть ли официальная 4-полозная серия Provedal?',
+    a: 'В официальном каталоге Provedal базовые системы — Standart C640 (2 полозья) и Extra C960 (3 полозья), а также распашная UNIVERSAL P400. Отдельной серии с четырьмя полозьями в официальном каталоге нет. Четырёхполозные конструкции на базе профилей Provedal собираются по индивидуальной спецификации; в продаже их называют «4-полозный Provedal», «C960-4» или «4-полозная C640». Мы честно говорим об этом и фиксируем конструкцию в договоре.',
+  },
+  {
+    q: 'Сколько створок можно сделать в 4-полозной конструкции?',
+    a: 'Обычно от четырёх створок и больше — точное количество зависит от ширины проёма, высоты, ветровой нагрузки и веса каждой створки. После замера мы делаем расчёт и предлагаем схему, которая удобна в эксплуатации и безопасна для конструкции.',
+  },
+  {
+    q: 'Можно ли сделать 4 створки на 2 или 3 полозьях?',
+    a: 'Да. В системах C640 и C960 по каталогу и дилерским данным допускается до 6 створок, поэтому четыре створки можно выполнить и на двух, и на трёх полозьях. Количество полозьев влияет на удобство открывания и ширину проёма: чем больше створок и шире балкон, тем чаще имеет смысл переходить на 3 или 4 направляющие. Мы сравним варианты после замера.',
+  },
+  {
+    q: 'Это точно Provedal?',
+    a: 'Да, четырёхполозная конструкция собирается на базе профилей и комплектующих Provedal. При этом мы не выдаём её за официальную четырёхполозную серию производителя: в договоре и спецификации указываем конкретные профили, комплектующие, схему и размеры. Это позволяет избежать путаницы при монтаже и обслуживании.',
+  },
+  {
+    q: 'Подходит ли 4-полозный Provedal для утеплённого балкона?',
+    a: 'Нет, как и все системы Provedal, это холодное остекление без терморазрыва. Оно защищает от ветра, осадков и пыли, но не удерживает тепло. Если балкон утепляется, присоединяется к комнате или используется круглый год, нужна тёплая система с терморазрывом: АЛРОКС 65 / 72, KRAUSS KRWD-64 / 71 или VIDNAL V60 W / V72 W.',
+  },
+  {
+    q: 'Какие размеры и заполнение возможны в 4-полозной схеме?',
+    a: 'В качестве заполнения используется стекло 4–6 мм или однокамерный стеклопакет толщиной до 16 мм. Габариты зависят от ветровой нагрузки, высоты балкона, ширины створок и выбранных комплектующих. Универсальных размеров нет: мы делаем замер и проверяем конструкцию по ветровому расчёту, после чего фиксируем спецификацию.',
+  },
+  {
+    q: 'Сколько стоит 4-полозное остекление и какая гарантия?',
+    a: 'Стоимость зависит от размеров проёма, количества створок, заполнения, цвета и дополнительных работ. Замер по Москве и Московской области бесплатный, расчёт готовим в течение 1 рабочего дня. На конструкции и монтаж даём гарантию 5 лет.',
+  },
+];
+---
+
+<LandingLayout
+  path="/systems/provedal/4-polozny/"
+  title="Четырёхполозное остекление на базе Provedal — заказать в Москве и МО"
+  description="Четырёхполозное холодное остекление на базе профилей Provedal для широких балконов, лоджий и террас: 4 направляющие, 4 и более створок. Индивидуальная спецификация после замера, монтаж под ключ, гарантия 5 лет."
+  eyebrow="Provedal · 4 полозья · индивидуальная спецификация"
+  h1="Четырёхполозное остекление на базе Provedal для широких проёмов"
+  lead="Четырёхполозная схема на базе профилей Provedal — решение для широких балконов, лоджий и террас, где двух- и трёхполозного остекления уже недостаточно. Больше направляющих — больше створок и света. Изготавливаем такие конструкции по индивидуальной спецификации после замера и ветрового расчёта."
+  image="/images/hero-terrace.jpg"
+  imageAlt="Широкий проём с четырёхполозным остеклением на базе профилей Provedal"
+  breadcrumbLabel="4-полозный Provedal"
+  highlights={highlights}
+  facts={facts}
+  faq={faq}
+  faqTitle="Частые вопросы о 4-полозном Provedal"
+  serviceName="Четырёхполозное остекление на базе Provedal"
+>
+  <Section variant="cream" padding="md">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+      <div class="md:col-span-7">
+        <p class="eyebrow">Без маркетинговых мифов</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          Что такое 4-полозный Provedal
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-graphite">
+          В официальном каталоге Provedal две раздвижные системы — <strong class="font-medium text-anthracite">Standart C640</strong>
+          с двумя полозьями и <strong class="font-medium text-anthracite">Extra C960</strong> с тремя, а также
+          распашная UNIVERSAL P400. Отдельной четырёхполозной серии в каталоге производителя нет.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-graphite">
+          Четырёхполозное остекление на базе профилей Provedal собирается по индивидуальной
+          спецификации: к базовым профилям и комплектующим добавляется четвёртая направляющая,
+          подбираются ролики и схема размещения створок. На рынке такие конструкции называют
+          «4-полозный Provedal», «C960-4» или «4-полозная C640». Это не официальное название серии,
+          а исполнение под конкретный широкий проём.
+        </p>
+        <div class="mt-5 rounded-md border border-bronze/30 bg-bronze-pale/50 p-5 text-sm leading-relaxed text-graphite">
+          <strong class="font-medium text-anthracite">Наша позиция:</strong> мы не продаём
+          «официальную серию C1240», которой нет в каталоге. Мы проектируем четырёхполозную
+          конструкцию на профилях Provedal, проверяем ветровую нагрузку и фиксируем в договоре
+          профили, комплектующие, размеры и схему открывания.
+        </div>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href="/contacts/#form" size="lg">Рассчитать 4-полозный вариант</Button>
+          <Button href="/systems/provedal/" variant="secondary">Все системы Provedal →</Button>
+        </div>
+      </div>
+
+      <aside class="rounded-md border border-mist bg-paper p-6 md:col-span-5">
+        <p class="eyebrow">Когда это нужно</p>
+        <h3 class="mt-2 text-xl font-semibold tracking-tight">Широкий проём и много створок</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-graphite">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Балкон или лоджия большой ширины, где 2–3 направляющих не хватает для удобной схемы открывания</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Терраса, веранда или большой холодный проём</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Желание получить 4 и более створок и максимум открытого пространства без распашных дверей</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Готовность к холодному остеклению: Provedal не утепляет помещение</span></li>
+        </ul>
+        <p class="mt-4 text-xs leading-relaxed text-graphite-soft">
+          Если проём не очень широкий, мы честно предложим более простую и выгодную схему —
+          C640 или C960. Четыре полозья нужны не всегда.
+        </p>
+      </aside>
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Сравнение схем</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      2, 3 или 4 полозья: в чём разница
+    </h2>
+    <div class="mt-6 overflow-x-auto rounded-md border border-mist">
+      <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Схема</th>
+            <th class="px-4 py-3 font-semibold">Полозья</th>
+            <th class="px-4 py-3 font-semibold">Глубина рамы</th>
+            <th class="px-4 py-3 font-semibold">Створки</th>
+            <th class="px-4 py-3 font-semibold">Когда выбирать</th>
+          </tr>
+        </thead>
+        <tbody>
+          {provedalModels.map((model) => (
+            <tr class:list={['border-t border-mist align-top', model.slug === '4-polozny' ? 'bg-bronze-pale/30' : '']}>
+              <td class="px-4 py-3 font-medium text-anthracite">
+                <a href={`/systems/provedal/${model.slug}/`} class="text-bronze underline">{model.name}</a>
+                <div class="mt-1 text-xs font-normal text-graphite-soft">{model.series}</div>
+              </td>
+              <td class="px-4 py-3">{model.rails}</td>
+              <td class="px-4 py-3">{model.frameDepth}</td>
+              <td class="px-4 py-3">{model.sashes}</td>
+              <td class="px-4 py-3">{model.bestFor}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-xs leading-relaxed text-graphite-soft">
+      Заполнение для всех схем — стекло 4–6 мм или однокамерный стеклопакет до 16 мм. Глубина рамы
+      C640 / C960 — по каталогу Provedal; для 4-полозного исполнения параметры определяются
+      спецификацией после замера. Допустимые размеры створок — по ветровому расчёту.
+    </p>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div class="rounded-md border border-mist bg-paper p-6">
+        <h2 class="text-xl font-semibold text-anthracite">Что учитываем в проекте</h2>
+        <ul class="mt-4 space-y-2.5 text-sm text-graphite">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Ветровую нагрузку.</strong> Чем выше балкон и шире створка, тем важнее расчёт по графику производителя и жёсткость рамы.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Вес створок и ролики.</strong> Для тяжёлых и широких створок подбираем подходящие ролики и проверяем лёгкость хода.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Герметизацию и дренаж.</strong> Продумаем примыкания, отливы и отвод воды, чтобы конструкция служила долго.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Удобство открывания.</strong> Подбираем схему, при которой створки не мешают друг другу и удобно моются.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Честное назначение.</strong> Это холодное остекление для неотапливаемых помещений. Для тёплого балкона предложим систему с терморазрывом.</span></li>
+        </ul>
+      </div>
+      <div class="rounded-md border border-mist bg-paper p-6">
+        <h2 class="text-xl font-semibold text-anthracite">Плюсы и ограничения</h2>
+        <p class="mt-4 text-sm font-medium text-anthracite">Плюсы</p>
+        <ul class="mt-2 space-y-2 text-sm text-graphite">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Широкий световой проём и много створок</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Раздвижное открывание экономит место</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Доступная альтернатива тёплым порталам для холодных террас</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Лёгкий и ремонтопригодный алюминиевый профиль</span></li>
+        </ul>
+        <p class="mt-4 text-sm font-medium text-anthracite">Ограничения</p>
+        <ul class="mt-2 space-y-2 text-sm text-graphite">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Холодная система без терморазрыва</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Щёточный уплотнитель: возможны продувание и шум</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Нужны замер, ветровой расчёт и аккуратный монтаж</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Требует периодического ухода за полозьями и роликами</span></li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+      <div class="md:col-span-6">
+        <p class="eyebrow">Цена и заказ</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          Как рассчитать 4-полозную конструкцию
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-graphite">
+          Четырёхполозное остекление — индивидуальный проект, поэтому точная цена появляется только
+          после замера. Мы приезжаем бесплатно по Москве и Московской области, проверяем основание,
+          измеряем проём и готовим расчёт в течение 1 рабочего дня.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-graphite">
+          На стоимость влияют ширина и высота проёма, количество створок, заполнение (стекло 4–6 мм
+          или стеклопакет до 16 мм), цвет, демонтаж старого остекления, отливы, отделка и аксессуары.
+          На конструкции и монтаж даём гарантию 5 лет.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href="/contacts/#form" size="lg">Получить расчёт</Button>
+          <Button href={`tel:+79936011148`} variant="secondary" size="lg">Позвонить: +7 993 601-11-48</Button>
+        </div>
+      </div>
+      <div class="md:col-span-6">
+        <div class="rounded-md border border-mist bg-cream p-6">
+          <p class="eyebrow">Порядок работы</p>
+          <h3 class="mt-2 text-lg font-semibold text-anthracite">От замера до монтажа</h3>
+          <ol class="mt-4 space-y-4 text-sm text-graphite">
+            <li class="flex items-start gap-3"><span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-bronze text-xs font-semibold text-paper">1</span><span>Замер и обсуждение задачи: сколько створок нужно, как они должны открываться, какое заполнение подходит.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-bronze text-xs font-semibold text-paper">2</span><span>Расчёт и спецификация: подбираем профили, направляющие, ролики и фиксируем размеры с учётом ветровой нагрузки.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-bronze text-xs font-semibold text-paper">3</span><span>Изготовление и доставка конструкции.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-bronze text-xs font-semibold text-paper">4</span><span>Монтаж, герметизация примыканий, регулировка створок и приёмка работ. Гарантия 5 лет.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </Section>
+</LandingLayout>

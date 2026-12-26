@@ -1,0 +1,287 @@
+---
+import LandingLayout from '../../../components/LandingLayout.astro';
+import Section from '../../../components/Section.astro';
+import Button from '../../../components/Button.astro';
+import { provedalModels } from '../../../lib/provedal';
+
+const facts = [
+  { value: '60 / 90 мм', label: 'глубина рамы C640 / C960' },
+  { value: '2–6', label: 'створок в системе C640' },
+  { value: '4–16 мм', label: 'стекло или стеклопакет' },
+  { value: '5 лет', label: 'гарантия на конструкции и монтаж' },
+];
+
+const highlights = [
+  'Холодное остекление',
+  '2, 3 и 4 полозья',
+  'Замер и монтаж под ключ',
+  'Москва и Московская область',
+];
+
+const faq = [
+  {
+    q: 'Что такое Provedal?',
+    a: 'Provedal (Провидал) — алюминиевая профильная система для холодного остекления балконов, лоджий, террас и веранд. Разработка испанской Provedal S.A. (Барселона, 1987 год), в России система известна с конца 1990-х. В актуальном каталоге Provedal — раздвижные системы Standart C640 (2 полозья) и Extra C960 (3 полозья) и распашная UNIVERSAL P400. Профиль не имеет терморазрыва, поэтому подходит для неотапливаемых помещений.',
+  },
+  {
+    q: 'Можно ли ставить Provedal в отапливаемую комнату или на утеплённый балкон?',
+    a: 'Нет. Provedal — холодная система без терморазрыва. Она защищает от ветра, осадков и пыли, но не удерживает тепло: зимой возможны конденсат, продувание и обледенение полозьев. Если балкон утепляется, присоединяется к комнате или используется круглый год, нужна тёплая система с терморазрывом — например, АЛРОКС 65 / 72, KRAUSS KRWD-64 / 71 или VIDNAL V60 W / V72 W. Мы работаем и с тёплыми, и с холодными системами и подскажем, что нужно именно вам.',
+  },
+  {
+    q: 'Чем отличаются 2-, 3- и 4-полозные системы Provedal?',
+    a: 'Двухполозная Provedal Standart C640 имеет раму глубиной 60 мм, 2 направляющие и рассчитана на 2–6 створок — это базовое решение для стандартных балконов и лоджий. Трёхполозная Provedal Extra C960 — рама 90 мм, 3 направляющие, до 6 створок; её выбирают для более широких проёмов. Четырёхполозная схема — исполнение на базе профилей Provedal с 4 направляющими и 4 и более створками для широких проёмов; точные габариты определяются после замера и ветрового расчёта.',
+  },
+  {
+    q: 'Существует ли официальная 4-полозная серия Provedal?',
+    a: 'В официальном каталоге Provedal базовыми сериями являются C640 (2 полозья) и C960 (3 полозья). Четырёхполозные конструкции на рынке называют Provedal C960-4, 4-полозная C640 или 4-полозный Provedal — это исполнение на базе профилей Provedal, собираемое по индивидуальной спецификации. Мы изготавливаем такие конструкции после замера и расчёта; если вы сомневаетесь, нужны ли 4 полозья, предложим оптимальную схему.',
+  },
+  {
+    q: 'Сколько стоит остекление балкона Provedal?',
+    a: 'Стоимость зависит от размеров балкона или лоджии, количества и типа створок, выбранной системы (2, 3 или 4 полозья), заполнения (стекло 4–6 мм или однокамерный стеклопакет до 16 мм), цвета и дополнительных работ: демонтажа старого остекления, отливов, отделки. Мы не называем шаблонную цену «за метр» — после бесплатного замера готовим точный расчёт в течение 1 рабочего дня.',
+  },
+  {
+    q: 'Какое заполнение можно использовать в Provedal?',
+    a: 'По каталогу системы в Provedal C640 и C960 применяется стекло толщиной 4–6 мм или однокамерный стеклопакет толщиной до 16 мм. Конкретный вариант зависит от задачи: для балкона важны прочность, безопасность и вес створки. Мы подберём заполнение после замера и объясним разницу по цене и характеристикам.',
+  },
+  {
+    q: 'Почему в Provedal бывает прохладно и слышно улицу?',
+    a: 'Provedal — холодная система без терморазрыва, а раздвижные створки C640 и C960 имеют щёточный (фетровый) уплотнитель. Он обеспечивает мягкое скольжение, но не даёт полной герметичности: при сильном ветре возможно продувание, при косом дожде — капли, а звукоизоляция остаётся невысокой (ориентировочно 10–12 дБ по данным дилерских каталогов). Это нормальное поведение холодного остекления; если нужна тишина и тепло, стоит рассматривать тёплые системы.',
+  },
+  {
+    q: 'Работаете ли вы по Москве и Московской области и какая гарантия?',
+    a: 'Да, мы принимаем заказы по Москве и Московской области, выполняем бесплатный выезд замерщика и расчёт в течение 1 рабочего дня. На конструкции и монтажные работы даём гарантию 5 лет. Производство и монтаж выполняем сами — монтажники в штате.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Заявка и замер',
+    text: 'Приезжаем на объект, измеряем проём, проверяем парапет и основание, уточняем задачу и пожелания по открыванию.',
+  },
+  {
+    title: 'Расчёт и схема',
+    text: 'Подбираем 2-, 3- или 4-полозную схему, заполнение и цвет. Готовим смету в течение 1 рабочего дня.',
+  },
+  {
+    title: 'Изготовление',
+    text: 'Изготавливаем конструкции на производстве, проверяем размеры, комплектацию и фурнитуру.',
+  },
+  {
+    title: 'Монтаж и приёмка',
+    text: 'Доставляем и монтируем под ключ, герметизируем примыкания, проверяем ход створок и роликов.',
+  },
+];
+---
+
+<LandingLayout
+  path="/systems/provedal/"
+  title="Остекление балконов Provedal под ключ в Москве и МО"
+  description="Холодное остекление балконов и лоджий алюминиевым профилем Provedal: 2-полозные C640, 3-полозные C960 и 4-полозные исполнения. Бесплатный замер, производство и монтаж под ключ, гарантия 5 лет."
+  eyebrow="Профильная система · Provedal"
+  h1="Остекление балконов и лоджий Provedal под ключ в Москве и МО"
+  lead="Provedal — проверенная временем холодная алюминиевая система для балконов, лоджий, террас и веранд. Мы продаём, изготавливаем и монтируем остекление Provedal: подбираем схему 2, 3 или 4 полозья под ваш проём, делаем замер, рассчитываем стоимость и устанавливаем под ключ."
+  image="/images/service-sliding.jpg"
+  imageAlt="Холодное остекление балкона алюминиевым профилем Provedal"
+  breadcrumbLabel="Provedal"
+  highlights={highlights}
+  facts={facts}
+  faq={faq}
+  faqTitle="Частые вопросы об остеклении Provedal"
+  serviceName="Остекление балконов и лоджий Provedal"
+>
+  <Section variant="cream" padding="md">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+      <div class="md:col-span-7">
+        <p class="eyebrow">Что такое Provedal</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          Лёгкое, доступное и практичное остекление для неотапливаемых балконов
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-graphite">
+          Provedal — алюминиевая профильная система, разработанная испанской компанией Provedal S.A.
+          в конце 1980-х. В России она известна с конца 1990-х и заслужила репутацию одного из самых
+          доступных решений для холодного балконного остекления. Профиль лёгкий, не ржавеет, не боится
+          влаги и перепадов температур, а раздвижные створки не требуют места для распахивания.
+        </p>
+        <ul class="mt-5 space-y-2.5 text-sm text-graphite">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Экономия на конструкции.</strong> Холодный профиль без терморазрыва обходится дешевле тёплых систем, а малый вес снижает нагрузку на плиту и парапет.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Тонкие рамы и больше света.</strong> Профиль аккуратный и узкий, поэтому балкон выглядит легче, а света проходит больше.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Практичность и ремонтопригодность.</strong> Конструкция собрана на понятных комплектующих: при износе меняются ролики, фетровый уплотнитель и другая фурнитура.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Быстрый монтаж.</strong> Лёгкие конструкции удобно поднимать и устанавливать, а стандартные схемы позволяют изготовить их в короткие сроки.</span></li>
+        </ul>
+      </div>
+
+      <aside class="rounded-md border border-mist bg-paper p-6 md:col-span-5 md:p-7">
+        <p class="eyebrow">Важно понимать</p>
+        <h3 class="mt-2 text-xl font-semibold tracking-tight">Provedal — холодная система</h3>
+        <p class="mt-3 text-sm leading-relaxed text-graphite">
+          У профиля нет терморазрыва, а раздвижные створки C640 / C960 используют щёточный уплотнитель.
+          Такое остекление защищает балкон от ветра, дождя, снега и пыли, но не утепляет его: зимой
+          возможны конденсат, продувание и обледенение полозьев.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-graphite">
+          Если балкон утепляется, присоединяется к комнате или используется круглый год, нужна тёплая
+          система с терморазрывом. Мы работаем с АЛРОКС, KRAUSS, VIDNAL и Provedal — подберём
+          подходящий вариант под задачу.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <Button href="/blog/osteklenie-balkona-alyuminiem/" variant="secondary">Холодный или тёплый балкон?</Button>
+        </div>
+      </aside>
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Схемы остекления</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Выберите количество полозьев: 2, 3 или 4
+    </h2>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-graphite">
+      Количество полозьев определяет, сколько створок поместится в раме и насколько широкий проём
+      можно перекрыть. Точную схему подбираем после замера — она зависит от ширины балкона, высоты
+      и ветровой нагрузки.
+    </p>
+
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {provedalModels.map((model) => (
+        <article class="flex flex-col rounded-md border border-mist bg-cream p-6">
+          <p class="text-xs font-semibold uppercase tracking-widest text-bronze">{model.rails} полозья</p>
+          <h3 class="mt-2 text-xl font-semibold tracking-tight text-anthracite">{model.name} Provedal</h3>
+          <p class="mt-1 text-sm font-medium text-graphite">{model.series}</p>
+          <p class="mt-3 text-sm leading-relaxed text-graphite">{model.short}</p>
+          <dl class="mt-5 space-y-1.5 text-xs text-graphite-soft">
+            <div class="flex justify-between gap-3"><dt>Глубина рамы</dt><dd class="text-right font-medium text-anthracite">{model.frameDepth}</dd></div>
+            <div class="flex justify-between gap-3"><dt>Створки</dt><dd class="text-right font-medium text-anthracite">{model.sashes}</dd></div>
+            <div class="flex justify-between gap-3"><dt>Заполнение</dt><dd class="text-right font-medium text-anthracite">до 16 мм</dd></div>
+          </dl>
+          <div class="mt-6 pt-2">
+            <Button href={`/systems/provedal/${model.slug}/`} variant="primary">Подробнее о {model.name} →</Button>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <p class="mt-5 text-xs leading-relaxed text-graphite-soft">
+      Также в линейке Provedal есть распашная система UNIVERSAL P400 (рама 40 мм, створка 47 мм,
+      стекло 4–7 мм, двойной EPDM-уплотнитель) — подходит для распашных створок, дверей и перегородок.
+      Если вам нужен распашной вариант, уточните это при заявке — подберём решение индивидуально.
+    </p>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Сравнение</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      2, 3 и 4 полозья: что выбрать
+    </h2>
+    <div class="mt-6 overflow-x-auto rounded-md border border-mist bg-paper">
+      <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Параметр</th>
+            <th class="px-4 py-3 font-semibold">2-полозный</th>
+            <th class="px-4 py-3 font-semibold">3-полозный</th>
+            <th class="px-4 py-3 font-semibold">4-полозный</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Серия / исполнение</td>
+            <td class="px-4 py-3">Standart C640</td>
+            <td class="px-4 py-3">Extra C960</td>
+            <td class="px-4 py-3">на базе профилей Provedal</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Полозья</td>
+            <td class="px-4 py-3">2</td>
+            <td class="px-4 py-3">3</td>
+            <td class="px-4 py-3">4</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Глубина рамы</td>
+            <td class="px-4 py-3">60 мм</td>
+            <td class="px-4 py-3">90 мм</td>
+            <td class="px-4 py-3">по спецификации</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Створки</td>
+            <td class="px-4 py-3">2–6</td>
+            <td class="px-4 py-3">до 6</td>
+            <td class="px-4 py-3">4 и более</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Заполнение</td>
+            <td class="px-4 py-3" colspan="3">стекло 4–6 мм или однокамерный стеклопакет до 16 мм</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Когда выбирать</td>
+            <td class="px-4 py-3">Стандартный балкон или лоджия, минимальный бюджет</td>
+            <td class="px-4 py-3">Широкий балкон, больше створок, удобное открывание</td>
+            <td class="px-4 py-3">Очень широкий проём, терраса, максимум света</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4 text-xs leading-relaxed text-graphite-soft">
+      Глубина рамы и заполнение — по каталогу Provedal C640 / C960 / P400 (ver. 2.0, 2022).
+      Количество створок и допустимые размеры уточняются после замера и по графику ветровой нагрузки.
+    </p>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+      <div class="md:col-span-5">
+        <p class="eyebrow">Цена и сроки</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          Что влияет на стоимость остекления Provedal
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-graphite">
+          Точную стоимость считаем после бесплатного замера — она зависит от размеров балкона,
+          выбранной схемы, заполнения, цвета и объёма монтажных работ.
+        </p>
+        <ul class="mt-5 space-y-2.5 text-sm text-graphite">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Размеры и конфигурация балкона или лоджии</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Количество полозьев и створок</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Стекло 4–6 мм или однокамерный стеклопакет до 16 мм</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Цвет: стандартный белый RAL 9016 или окраска по RAL</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Демонтаж старых рам, отливы, отделка, москитные сетки и аксессуары</span></li>
+        </ul>
+        <p class="mt-5 text-xs leading-relaxed text-graphite-soft">
+          Этапы работы: замер и консультация — бесплатно, расчёт — в течение 1 рабочего дня,
+          гарантия на конструкции и монтаж — 5 лет.
+        </p>
+      </div>
+
+      <div class="md:col-span-7">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {steps.map((step, index) => (
+            <div class="rounded-md border border-mist bg-cream p-5">
+              <p class="text-xs font-semibold uppercase tracking-widest text-bronze">Шаг {index + 1}</p>
+              <h3 class="mt-2 text-lg font-semibold text-anthracite">{step.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-graphite">{step.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <div class="rounded-md border border-mist bg-paper p-6 md:p-8">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-12 md:items-center">
+        <div class="md:col-span-8">
+          <p class="eyebrow">Почему мы</p>
+          <h2 class="mt-2 text-2xl font-semibold tracking-tight">
+            «Алюминиевые конструкции» — производство и монтаж с 2009 года
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-graphite">
+            500+ сданных объектов в Москве и Московской области, собственное производство,
+            монтажники в штате и гарантия 5 лет. Работаем с АЛРОКС, KRAUSS, VIDNAL и Provedal —
+            поэтому честно скажем, если для вашего балкона лучше подойдёт другая система.
+          </p>
+        </div>
+        <div class="md:col-span-4 md:text-right">
+          <Button href="/contacts/#form" size="lg">Получить расчёт</Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+</LandingLayout>

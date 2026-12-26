@@ -1,0 +1,239 @@
+---
+import LandingLayout from '../../../components/LandingLayout.astro';
+import Section from '../../../components/Section.astro';
+import Button from '../../../components/Button.astro';
+
+const facts = [
+  { value: '90 мм', label: 'монтажная глубина рамы' },
+  { value: '22 мм', label: 'глубина створки' },
+  { value: 'до 6', label: 'створок в раме' },
+  { value: '4–16 мм', label: 'стекло или стеклопакет' },
+];
+
+const highlights = [
+  '3 полозья',
+  'Рама 90 мм',
+  'До 6 створок',
+  'Для широких балконов',
+];
+
+const faq = [
+  {
+    q: 'Что такое Provedal C960?',
+    a: 'Provedal Extra C960 — трёхполозная раздвижная система холодного остекления балконов, лоджий, террас и веранд. По каталогу Provedal монтажная глубина рамы составляет 90 мм, глубина створки — 22 мм, заполнение — стекло 4–6 мм или однокамерный стеклопакет до 16 мм. Три направляющие позволяют разместить до 6 створок и перекрывать более широкие проёмы.',
+  },
+  {
+    q: 'Чем C960 отличается от C640?',
+    a: 'C640 — двухполозная система с рамой глубиной 60 мм и 2–6 створками; это базовое решение для стандартных балконов. C960 — трёхполозная система с рамой 90 мм и тремя направляющими: она шире по конструкции, позволяет удобнее разнести створки и подходит для более широких проёмов. Обе системы холодные, без терморазрыва, и используют стекло 4–6 мм или стеклопакет до 16 мм.',
+  },
+  {
+    q: 'Сколько створок можно сделать в Provedal C960?',
+    a: 'По данным дилерских каталогов, в C960 размещают до 6 створок. Конкретное количество зависит от ширины проёма, желаемого светового проёма и схемы открывания. После замера мы предложим оптимальный вариант — иногда достаточно 3–4 створок, а иногда имеет смысл перейти на 4-полозную схему.',
+  },
+  {
+    q: 'Можно ли сделать четырёхполозное остекление на базе Provedal?',
+    a: 'Да, мы изготавливаем 4-полозные конструкции на базе профилей Provedal по индивидуальной спецификации. В официальном каталоге Provedal базовые системы — C640 (2 полозья) и C960 (3 полозья); четырёхполозные решения на рынке называют C960-4 или 4-полозная C640. Подробнее — на странице четырёхполозного остекления.',
+  },
+  {
+    q: 'Подходит ли C960 для утеплённого балкона?',
+    a: 'Нет, C960 — холодная система без терморазрыва. Она защищает от ветра, осадков и пыли, но не удерживает тепло. Если балкон утепляется или присоединяется к комнате, нужна тёплая система: АЛРОКС 65 / 72, KRAUSS KRWD-64 / 71, VIDNAL V60 W / V72 W. Мы работаем со всеми этими системами и подберём подходящую.',
+  },
+  {
+    q: 'Какие ограничения по размерам створок у C960?',
+    a: 'Предельные размеры створок зависят от ветровой нагрузки, высоты балкона и выбранного заполнения. Универсальной цифры «до скольких метров» нет — производитель приводит график допустимых размеров. Поэтому мы всегда делаем замер и проверяем конструкцию по ветровому расчёту, а не обещаем размеры наугад.',
+  },
+  {
+    q: 'Сколько стоит трёхполозное остекление Provedal?',
+    a: 'Цена зависит от размеров проёма, числа створок, заполнения, цвета и дополнительных работ. Бесплатный замер по Москве и Московской области, расчёт в течение 1 рабочего дня, гарантия 5 лет на конструкции и монтаж. Точную смету называем после осмотра балкона.',
+  },
+];
+
+const comparison = [
+  { label: 'Полозья', c640: '2', c960: '3' },
+  { label: 'Глубина рамы', c640: '60 мм', c960: '90 мм' },
+  { label: 'Глубина створки', c640: '22 мм', c960: '22 мм' },
+  { label: 'Створки', c640: '2–6', c960: 'до 6' },
+  { label: 'Заполнение', c640: 'стекло 4–6 мм / стеклопакет до 16 мм', c960: 'стекло 4–6 мм / стеклопакет до 16 мм' },
+  { label: 'Когда выбирают', c640: 'Стандартный балкон, минимальный бюджет', c960: 'Широкий балкон или лоджия, больше створок' },
+];
+---
+
+<LandingLayout
+  path="/systems/provedal/3-polozny/"
+  title="Трёхполозное остекление Provedal C960 — заказать в Москве и МО"
+  description="Холодное трёхполозное остекление балкона Provedal Extra C960: рама 90 мм, 3 направляющие, до 6 створок, стекло 4–6 мм или стеклопакет до 16 мм. Бесплатный замер, монтаж под ключ, гарантия 5 лет."
+  eyebrow="Provedal · 3 полозья · Extra C960"
+  h1="Трёхполозное остекление Provedal C960 для широких балконов и лоджий"
+  lead="Provedal Extra C960 — трёхполозная холодная система для широких балконов, лоджий и проёмов. Три направляющие увеличивают полезную ширину, позволяют поставить до шести створок и делают открывание удобнее, чем на двухполозной раме."
+  image="/images/service-sliding.jpg"
+  imageAlt="Трёхполозное остекление широкого балкона Provedal C960"
+  breadcrumbLabel="3-полозный Provedal C960"
+  highlights={highlights}
+  facts={facts}
+  faq={faq}
+  faqTitle="Частые вопросы о трёхполозном Provedal C960"
+  serviceName="Трёхполозное остекление Provedal C960"
+>
+  <Section variant="cream" padding="md">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+      <div class="md:col-span-7">
+        <p class="eyebrow">Обзор системы</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          Что такое Provedal C960
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-graphite">
+          Provedal Extra C960 — трёхполозная раздвижная система холодного остекления. Она продолжает
+          логику C640, но предлагает раму глубиной 90 мм и три направляющие вместо двух. Это даёт
+          больше свободы при расстановке створок и позволяет остеклить более широкий балкон или
+          лоджию без распашных дверей, которые занимают место.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-graphite">
+          Как и вся линейка Provedal, C960 — холодная система без терморазрыва. Она защищает от
+          осадков, ветра и пыли, но не удерживает тепло; для утеплённого балкона она не подходит.
+          В качестве заполнения по каталогу используется стекло 4–6 мм или однокамерный стеклопакет
+          до 16 мм. Створки двигаются по трём направляющим и в открытом положении занимают меньше
+          места вдоль рамы, чем двухполозная схема.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-graphite">
+          Система окрашивается порошковой краской: стандартный цвет — белый RAL 9016, доступна
+          окраска по RAL. Уплотнение — щёточное (фетровое), ролики регулируемые. Как и у C640,
+          у C960 есть ограничения по шумоизоляции и герметичности — это плата за холодный
+          раздвижной профиль и доступную стоимость.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <Button href="/contacts/#form" size="lg">Рассчитать C960</Button>
+          <Button href="/systems/provedal/2-polozny/" variant="secondary">Сравнить с 2-полозным →</Button>
+        </div>
+      </div>
+
+      <div class="md:col-span-5">
+        <div class="rounded-md border border-mist bg-paper p-6">
+          <p class="eyebrow">Коротко о системе</p>
+          <dl class="mt-4 divide-y divide-mist text-sm">
+            <div class="flex justify-between gap-4 py-2.5"><dt class="text-graphite-soft">Тип</dt><dd class="text-right font-medium text-anthracite">Холодная раздвижная</dd></div>
+            <div class="flex justify-between gap-4 py-2.5"><dt class="text-graphite-soft">Полозья</dt><dd class="text-right font-medium text-anthracite">3 направляющие</dd></div>
+            <div class="flex justify-between gap-4 py-2.5"><dt class="text-graphite-soft">Глубина рамы</dt><dd class="text-right font-medium text-anthracite">90 мм</dd></div>
+            <div class="flex justify-between gap-4 py-2.5"><dt class="text-graphite-soft">Глубина створки</dt><dd class="text-right font-medium text-anthracite">22 мм</dd></div>
+            <div class="flex justify-between gap-4 py-2.5"><dt class="text-graphite-soft">Створки</dt><dd class="text-right font-medium text-anthracite">до 6</dd></div>
+            <div class="flex justify-between gap-4 py-2.5"><dt class="text-graphite-soft">Заполнение</dt><dd class="text-right font-medium text-anthracite">стекло 4–6 мм / стеклопакет до 16 мм</dd></div>
+            <div class="flex justify-between gap-4 py-2.5"><dt class="text-graphite-soft">Уплотнение</dt><dd class="text-right font-medium text-anthracite">щёточное (фетровое)</dd></div>
+            <div class="flex justify-between gap-4 py-2.5"><dt class="text-graphite-soft">Цвет</dt><dd class="text-right font-medium text-anthracite">белый RAL 9016 / по RAL</dd></div>
+          </dl>
+          <p class="mt-4 text-[11px] leading-relaxed text-graphite-soft">
+            По каталогу Provedal C640 / C960 / P400 (ver. 2.0, 2022) и данным дилерских каталогов.
+            Размеры створок — по графику ветровой нагрузки после замера.
+          </p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Сравнение</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      C960 или C640: что выбрать
+    </h2>
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-graphite">
+      Обе системы холодные и используют одинаковое заполнение, но отличаются шириной рамы и
+      количеством направляющих. 3-полозный вариант выбирают, когда двухполозной рамы не хватает
+      для удобного открывания или ширины проёма.
+    </p>
+    <div class="mt-6 overflow-x-auto rounded-md border border-mist">
+      <table class="w-full min-w-[620px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Параметр</th>
+            <th class="px-4 py-3 font-semibold">C640 — 2 полозья</th>
+            <th class="px-4 py-3 font-semibold">C960 — 3 полозья</th>
+          </tr>
+        </thead>
+        <tbody>
+          {comparison.map((row) => (
+            <tr class="border-t border-mist align-top">
+              <td class="px-4 py-3 font-medium text-anthracite">{row.label}</td>
+              <td class="px-4 py-3">{row.c640}</td>
+              <td class="px-4 py-3">{row.c960}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Плюсы и ограничения</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+      Кому подходит 3-полозный Provedal
+    </h2>
+    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div class="rounded-md border border-mist bg-paper p-6">
+        <h3 class="text-xl font-semibold text-anthracite">Плюсы</h3>
+        <ul class="mt-4 space-y-3 text-sm text-graphite">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Для широких проёмов.</strong> Три направляющие позволяют остеклить более широкий балкон или лоджию.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">До 6 створок.</strong> Можно открывать больше секций и удобнее проветривать балкон.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Узкий профиль створки.</strong> Створка глубиной 22 мм сохраняет лёгкость конструкции и хороший световой проём.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Доступная цена.</strong> Холодный профиль дешевле тёплых систем и не требует усиления плиты.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Ремонтопригодность.</strong> Ролики, фетр и фурнитура заменяются по мере износа.</span></li>
+        </ul>
+      </div>
+      <div class="rounded-md border border-mist bg-paper p-6">
+        <h3 class="text-xl font-semibold text-anthracite">Ограничения</h3>
+        <ul class="mt-4 space-y-3 text-sm text-graphite">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Холодная система.</strong> Без терморазрыва: не утепляет балкон, возможен конденсат.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Шум и продувание.</strong> Ориентировочно до 12 дБ и щёточный уплотнитель — при сильном ветре возможны сквозняк и капли при косом дожде.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Зимняя эксплуатация.</strong> Возможно обледенение полозьев, створки требуют аккуратности и ухода.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Не для отапливаемых помещений.</strong> Для утеплённого балкона нужна тёплая система.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 rounded-md border border-mist bg-paper p-6">
+      <h3 class="text-lg font-semibold text-anthracite">Когда стоит посмотреть другие варианты</h3>
+      <ul class="mt-3 grid grid-cols-1 gap-2.5 text-sm text-graphite md:grid-cols-2">
+        <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Балкон узкий и нужен минимальный бюджет — хватит <a href="/systems/provedal/2-polozny/" class="text-bronze underline">2-полозного C640</a>.</span></li>
+        <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Проём очень широкий или нужна терраса — смотрите <a href="/systems/provedal/4-polozny/" class="text-bronze underline">4-полозное исполнение на базе Provedal</a>.</span></li>
+        <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Балкон утепляется или присоединяется — подберите тёплую систему <a href="/systems/alroks/" class="text-bronze underline">АЛРОКС</a>, <a href="/systems/krauss/" class="text-bronze underline">KRAUSS</a> или <a href="/systems/vidnal/" class="text-bronze underline">VIDNAL</a>.</span></li>
+        <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Нужны распашные створки или дверь — уточните при заявке, есть распашная Provedal P400.</span></li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
+      <div class="md:col-span-6">
+        <p class="eyebrow">Цена и заказ</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          Что влияет на стоимость C960
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-graphite">
+          После бесплатного замера готовим расчёт в течение 1 рабочего дня. Стоимость зависит от:
+        </p>
+        <ul class="mt-5 space-y-2.5 text-sm text-graphite">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Ширины и высоты проёма</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Количества створок и схемы открывания</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Заполнения: стекло 4–6 мм или стеклопакет до 16 мм</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Цвета: белый RAL 9016 или другой RAL</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Демонтажа, отливов, отделки и дополнительных аксессуаров</span></li>
+        </ul>
+        <div class="mt-6">
+          <Button href="/contacts/#form" size="lg">Получить расчёт C960</Button>
+        </div>
+      </div>
+      <div class="md:col-span-6">
+        <div class="rounded-md border border-mist bg-cream p-6">
+          <p class="eyebrow">Этапы работы</p>
+          <h3 class="mt-2 text-lg font-semibold text-anthracite">От заявки до готового балкона</h3>
+          <ol class="mt-4 space-y-4 text-sm text-graphite">
+            <li class="flex items-start gap-3"><span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-bronze text-xs font-semibold text-paper">1</span><span>Замер и консультация — бесплатно, по Москве и МО.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-bronze text-xs font-semibold text-paper">2</span><span>Подбор схемы и расчёт в течение 1 рабочего дня.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-bronze text-xs font-semibold text-paper">3</span><span>Изготовление конструкции на производстве.</span></li>
+            <li class="flex items-start gap-3"><span class="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-bronze text-xs font-semibold text-paper">4</span><span>Доставка, монтаж, регулировка и приёмка. Гарантия 5 лет.</span></li>
+          </ol>
+          <p class="mt-4 text-xs leading-relaxed text-graphite-soft">
+            Работаем с 2009 года, более 500 объектов в Москве и Московской области. Монтажники в штате.
+          </p>
+        </div>
+      </div>
+    </div>
+  </Section>
+</LandingLayout>

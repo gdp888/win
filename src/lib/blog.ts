@@ -107,7 +107,6 @@ export const blogArticles: BlogArticle[] = [
 
 export const upcomingArticles = [
   'Реалит (Realit) — тёплые и холодные системы',
-  'Provedal — холодное балконное остекление',
   'Алюмарк (Alumark) — московский рынок',
   'Schüco и Reynaers — премиальный импорт',
   'Сравнения: «Алютех или Краус», «Краус или Виднал», «Татпроф или СИАЛ»',
