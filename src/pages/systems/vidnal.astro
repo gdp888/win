@@ -1,0 +1,420 @@
+---
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import CTA from '../../components/CTA.astro';
+import { site } from '../../lib/site';
+
+const stats = [
+  { value: '1995', label: 'год начала работы бренда' },
+  { value: '20+', label: 'собственных профильных систем' },
+  { value: '5000+', label: 'объектов остеклено' },
+  { value: '1500 т', label: 'профиля на складе' },
+];
+
+const series = [
+  {
+    name: 'V60 W',
+    type: 'Тёплое окно и витраж',
+    depth: 'Рама 60 мм, створка 69 мм*',
+    glazing: '14–42 мм*',
+    features: 'Терморазрыв 26 мм*; фурнитура «Европаз»; R 0,5–0,7 м²·°C/Вт*, звукоизоляция 29 дБ*; ленточное остекление',
+  },
+  {
+    name: 'V68',
+    type: 'Тёплое окно с повышенной теплоизоляцией',
+    depth: 'Рама 68 мм, створка 77 мм*',
+    glazing: '14–42 мм*',
+    features: 'Официально Ro = 1,03 м²·°C/Вт; трёхконтурное уплотнение EPDM; «Европаз»; рекомендована для квартир, коттеджей и домов; звукоизоляция 40 дБ*',
+  },
+  {
+    name: 'V72 W',
+    type: 'Тёплое окно и дверь',
+    depth: 'Глубина 72 мм, створка 81 мм*',
+    glazing: '25–49 мм*',
+    features: 'Официально: терморазрыв 34 мм, сплав АД31 (6060), «Европаз», проёмы до 6,0 × 2,955 м, открывания «гармошка» и наклонно-сдвижное; R 1,03 / 0,83*, звук 40 дБ*',
+  },
+  {
+    name: 'V72 D',
+    type: 'Тёплая дверь',
+    depth: 'Глубина 72 мм, терморазрыв 26 мм',
+    glazing: '25–49 мм*',
+    features: 'Официально: порог 14 мм, съёмный порог, сплав АД31 (6060), проёмы до 6,0 × 2,955 м, вспененный полиэтилен в центральной камере',
+  },
+  {
+    name: 'V60 D',
+    type: 'Тёплая дверь',
+    depth: '60 мм*',
+    glazing: '14–38 мм*',
+    features: 'Терморазрыв 18–24 мм*; для входных групп с высокой частотой открывания; R 0,5–0,7*, звук 29 дБ*; класс воздухопроницаемости А*',
+  },
+  {
+    name: 'VP 02',
+    type: 'Холодная дверь',
+    depth: '40 мм',
+    glazing: '4–24 мм*',
+    features: 'Без терморазрыва; фурнитура «Европаз»; для тамбуров, входных групп и витражей; звукоизоляция 29 дБ*',
+  },
+  {
+    name: 'HS157',
+    type: 'Тёплая подъёмно-раздвижная дверь',
+    depth: 'Рама 157 мм (2 рельса) / 242 мм (3 рельса)',
+    glazing: '40–50 мм*',
+    features: 'Многокамерная конструкция с терморазрывом; для террас, лоджий, балконов и зимних садов',
+  },
+];
+
+const specialSeries = [
+  {
+    name: 'F50 SR',
+    text: 'Стоечно-ригельная фасадная система: видимая ширина 50 мм, заполнение 4–50 мм, R до 0,86 м²·°C/Вт, класс A1. Термовставки 13–43 мм*, сборка углов 0–90°, три уровня отвода конденсата, крепление ригеля под сэндвич-панель.',
+  },
+  {
+    name: 'F50+',
+    text: 'Фасадная система с повышенной теплоизоляцией: видимая ширина 50 мм, R 0,8–1,0 м²·°C/Вт. Для жилых, образовательных и лечебных учреждений; дополнительные вкладыши из вспененного материала и крепление прижимной планки без сверления.',
+  },
+  {
+    name: 'F50 RR',
+    text: 'Ригель-ригельная фасадная система шириной 50 мм для вертикальных фасадов высотой до 2 этажей и внутренних витражей. Сборка без фрезеровки и вырубки ригеля.',
+  },
+  {
+    name: 'F50 KR',
+    text: 'Система для светопрозрачных кровель, куполов, арок, пирамид и зимних садов. Поворотные профили и закладные элементы для сложных форм.',
+  },
+  {
+    name: 'F50 STR / F50 pSTR',
+    text: 'Структурное остекление без видимого прижимного профиля (F50 STR) и псевдоструктурное остекление с декоративными планками, выступающими на 3 мм (F50 pSTR). Возможна скрытая створка V100.',
+  },
+  {
+    name: 'F50 E15',
+    text: 'Противопожарные фасады с огнестойкостью EI 15, видимая ширина 50 мм; в огнестойких дверных группах заявлено более 100 000 циклов открывания.',
+  },
+  {
+    name: 'V100',
+    text: 'Верхнеподвесное окно наружного открывания: заполнение 32–38 мм, створка до 2500 × 2000 мм, «Европаз», механическое или электромеханическое открывание, интеграция в фасад F50.',
+  },
+  {
+    name: 'VP 01 / VP 03',
+    text: 'Холодные окна, балконы, лоджии и витражи без терморазрыва: глубина рамы 40 мм*, заполнение 6 / 22 / 24 мм*. Монтаж изнутри, возможность «градусника», ленточное остекление.',
+  },
+  {
+    name: 'VP 04',
+    text: 'Холодная раздвижная система для балконов, лоджий, перегородок, тамбуров и витражей: глубина рамы 40 мм*, заполнение до 24 мм*, плавное скольжение.',
+  },
+  {
+    name: 'VP 14',
+    text: 'Система внутренних перегородок: светопрозрачные (стекло 5 / 6 / 8 мм*) и гипсокартонные перегородки, поворотный профиль до 270°, уплотнители EPDM, совместимость с жалюзи.',
+  },
+];
+
+const selectionGuide = [
+  {
+    task: 'Квартира, частный дом, коттедж',
+    series: 'V68, V72 W, V60 W',
+    note: 'V68 — Ro 1,03 и трёхконтурное уплотнение EPDM; V72 W — большие проёмы до 6,0 × 2,955 м и нестандартные открывания; V60 W — базовое тёплое остекление.',
+  },
+  {
+    task: 'Балкон или лоджия',
+    series: 'VP 03, VP 04, V60 W / V68 / V72 W',
+    note: 'VP 03 и VP 04 — холодные системы для балконов; для тёплого остекления — V60 W, V68 или V72 W; для панорамного выхода — HS157.',
+  },
+  {
+    task: 'Входная группа и двери',
+    series: 'V72 D, V60 D, VP 02',
+    note: 'V72 D — тёплая дверь с порогом 14 мм и высокой частотой открывания; V60 D — тёплая дверь для входных групп; VP 02 — холодная дверь для тамбуров и неотапливаемых входов.',
+  },
+  {
+    task: 'Витрины, витражи и фасады',
+    series: 'V60 W / V68 / V72 W, F50 SR, F50 RR',
+    note: 'Оконные системы — для витрин и витражей; F50 SR — стоечно-ригельный фасад шириной 50 мм; F50 RR — ригель-ригельный вариант до 2 этажей и для внутренних витражей.',
+  },
+  {
+    task: 'Фасад коммерческого здания',
+    series: 'F50+, F50 STR / pSTR, F50 KR, F50 E15',
+    note: 'F50+ — повышенная теплоизоляция; F50 STR и pSTR — структурное и псевдоструктурное остекление; F50 KR — кровли и зимние сады; F50 E15 — противопожарный фасад EI 15.',
+  },
+  {
+    task: 'Перегородки и терраса',
+    series: 'VP 14, HS157',
+    note: 'VP 14 — внутренние светопрозрачные и гипсокартонные перегородки; HS157 — тёплая подъёмно-раздвижная система для террас и широких проёмов.',
+  },
+];
+
+const advantages = [
+  {
+    title: '30+ лет на рынке',
+    text: 'Производитель ООО «ВидналПрофиль» работает под брендом VIDNAL с 1995 года. Производственно-складской комплекс находится в Домодедово (Московская область, с. Растуново).',
+  },
+  {
+    title: '20+ собственных систем',
+    text: 'Линейка охватывает окна, двери, подъёмно-сдвижные конструкции, балконы, перегородки, стоечно-ригельные, структурные, модульные и противопожарные фасады.',
+  },
+  {
+    title: 'Склад и сроки комплектации',
+    text: 'На складе заявлено 1500 тонн профиля, срок комплектации — 24 часа, поставки — в 85+ регионов России. На сайте производителя указано более 5000 остеклённых объектов.',
+  },
+  {
+    title: 'Теплотехника и уплотнение',
+    text: 'В V68 заявлено Ro = 1,03 м²·°C/Вт и трёхконтурное уплотнение EPDM; в V72 W и V72 D используется вспененный полиэтилен в зоне термомоста, в V72 D — терморазрыв 26 мм и порог 14 мм.',
+  },
+  {
+    title: 'Фасадные решения для сложных задач',
+    text: 'F50 SR и F50 RR, повышенная теплоизоляция F50+, структурное и псевдоструктурное остекление F50 STR / pSTR, кровли и зимние сады F50 KR, противопожарный фасад F50 E15.',
+  },
+  {
+    title: 'Окраска и декор',
+    text: 'Порошковая окраска по RAL (глянцевые, матовые, муаровые, текстурные и металлизированные оттенки) и сублимация под дерево и камень. Стандарт Qualicoat, линия до 5000 м² профиля в сутки, длина хлыста до 7 м.',
+  },
+];
+
+const supportCards = [
+  {
+    title: 'Сертификаты и испытания',
+    text: 'Декларация соответствия 2025 года, сертификаты на оконные блоки V60 / V68 / V72, балконные блоки VP 04, противопожарные F50 E15, уплотнители EPDM и фурнитуру. Протоколы теплотехнических и фасадных испытаний опубликованы на vidnal.ru.',
+  },
+  {
+    title: 'Фурнитура и комплектующие',
+    text: 'Kin Long, Wala, STURM, Roto, CTH, «Гардиан», Dormakaba, WINDOORPRO, GEZE, FAPIM, Stublina, KNG. Для большинства серий — фурнитура «Европаз», совместимая с европейскими и российскими системами.',
+  },
+  {
+    title: 'Проектное ПО и BIM',
+    text: 'Расчёт конструкций в «ПрофСтрой 4.0» и «ПрофСтрой 5.0», LogiKal (Orgadata); BIM-модели Revit и Renga, чертежи DWG, узлы примыканий, технические каталоги и обучающие семинары.',
+  },
+  {
+    title: 'Срок службы и гарантия',
+    text: 'Производитель заявляет срок службы профильных систем до 50 лет. На изготовление и монтаж конструкций нашей компанией действует гарантия 5 лет; условия фиксируются в договоре.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Что такое VIDNAL (Виднал)?',
+    a: 'VIDNAL — российский бренд алюминиевых профильных систем ООО «ВидналПрофиль». Производственная площадка находится в Домодедово (Московская область, с. Растуново), бренд работает с 1995 года. В линейке более 20 собственных систем: окна, двери, подъёмно-сдвижные конструкции, балконы, перегородки и фасады.',
+  },
+  {
+    q: 'Какая серия VIDNAL лучше для тёплых окон?',
+    a: 'Для тёплого остекления предназначены V60 W, V68 и V72 W. V68 — система с повышенной теплоизоляцией и заявленным Ro = 1,03 м²·°C/Вт, рекомендованная для квартир, коттеджей и частных домов. V72 W — глубина 72 мм, терморазрыв 34 мм и возможность остекления проёмов до 6,0 × 2,955 м.',
+  },
+  {
+    q: 'Чем отличается V72 W от V72 D?',
+    a: 'V72 W — оконная и дверная система с терморазрывом 34 мм, заполнением 25–49 мм (по данным дилеров) и нестандартными вариантами открывания. V72 D — тёплая дверная система с терморазрывом 26 мм, порогом 14 мм, съёмным порогом и вспененным полиэтиленом в центральной камере.',
+  },
+  {
+    q: 'Какие системы VIDNAL подходят для холодного балкона?',
+    a: 'Для холодного остекления балконов и лоджий используются VP 03 (навесное остекление, монтаж изнутри, возможность «градусника») и VP 04 (раздвижная система с плавным скольжением). Обе — без терморазрыва; глубина рамы 40 мм и заполнение 6 / 22 / 24 или до 24 мм по данным дилеров.',
+  },
+  {
+    q: 'Какие фасадные системы есть у VIDNAL?',
+    a: 'Стоечно-ригельная F50 SR (видимая ширина 50 мм, R до 0,86, класс A1), ригель-ригельная F50 RR, фасад с повышенной теплоизоляцией F50+, структурное остекление F50 STR, псевдоструктурное F50 pSTR, кровли и зимние сады F50 KR и противопожарный фасад F50 E15 с огнестойкостью EI 15.',
+  },
+  {
+    q: 'Есть ли у VIDNAL подъёмно-раздвижная система?',
+    a: 'Да, HS157 — тёплая подъёмно-раздвижная дверная система с многокамерной конструкцией и терморазрывом. Глубина рамы — 157 мм для двухрельсового исполнения и 242 мм для трёхрельсового; применяется для террас, лоджий, балконов и зимних садов.',
+  },
+  {
+    q: 'Где производится профиль VIDNAL?',
+    a: 'Профильные системы VIDNAL производит ООО «ВидналПрофиль» на собственном производственно-складском комплексе в городе Домодедово, село Растуново (Московская область). На сайте производителя заявлены склад 1500 тонн профиля, комплектация за 24 часа и поставки в 85+ регионов.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Профильная система VIDNAL (Виднал)', item: `${site.url}/systems/vidnal/` },
+  ],
+};
+---
+
+<Base
+  path="/systems/vidnal/"
+  title="Профильная система VIDNAL (Виднал) — алюминиевые окна, двери и фасады"
+  description="Алюминиевая профильная система VIDNAL (Виднал) от ООО «ВидналПрофиль»: серии V60 W, V68, V72 W, V72 D, HS157, фасады F50 SR / RR / STR / KR / E15, балконы VP 03 / VP 04. Характеристики, подбор, преимущества. Москва и МО."
+  schema={[breadcrumbSchema, faqSchema]}
+>
+  <Section variant="paper" padding="lg">
+    <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+      <div class="md:col-span-7">
+        <p class="eyebrow">Профильные системы · VIDNAL</p>
+        <h1 class="mt-3 max-w-4xl text-4xl font-semibold tracking-tight md:text-5xl">
+          Профильная система VIDNAL (Виднал)
+        </h1>
+        <p class="mt-5 max-w-2xl text-graphite">
+          Российские алюминиевые профильные системы для окон, дверей, подъёмно-сдвижных конструкций,
+          балконов, перегородок и фасадов. Проектируем и монтируем конструкции из VIDNAL
+          в Москве и Московской области.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <Button href="/contacts/#form" size="lg">Рассчитать стоимость</Button>
+          <Button href="/services/" variant="secondary" size="lg">Все направления</Button>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <div class="overflow-hidden rounded-md border border-mist">
+          <img
+            src="/images/service-sliding.jpg"
+            alt="Алюминиевые раздвижные конструкции в профильной системе VIDNAL"
+            class="aspect-[4/5] w-full object-cover"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 grid grid-cols-2 gap-px border border-mist bg-mist md:grid-cols-4">
+      {stats.map((item) => (
+        <div class="bg-paper p-5">
+          <div class="text-2xl font-semibold text-anthracite md:text-3xl">{item.value}</div>
+          <div class="mt-1 text-xs uppercase tracking-widest text-graphite-soft">{item.label}</div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="eyebrow">О системе</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          Российский производитель из Домодедова
+        </h2>
+      </div>
+      <div class="space-y-4 text-sm leading-relaxed text-graphite md:col-span-7">
+        <p>
+          VIDNAL (Виднал, VIDNAL PROF) — бренд алюминиевых профильных систем для архитектурного
+          остекления. Производитель — ООО «ВидналПрофиль», производственно-складской комплекс
+          находится в Домодедово (Московская область, село Растуново). На сайте производителя
+          указано, что бренд работает с 1995 года — более 30 лет на рынке.
+        </p>
+        <p>
+          В актуальном каталоге — более 20 собственных систем: тёплые и холодные окна и двери,
+          подъёмно-сдвижная HS157, балконные системы VP 01–VP 04, перегородки VP 14,
+          стоечно-ригельные и структурные фасады F50, противопожарные решения.
+        </p>
+        <p>
+          На сайте заявлены склад 1500 тонн профиля, комплектация за 24 часа, поставки в 85+
+          регионов и более 5000 остеклённых объектов. Среди проектов в портфолио производителя —
+          Главный храм Вооружённых сил РФ (F50), ЖК на ул. Гарибальди, 18 и технополис «ЭРА» (F50).
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Линейка</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Серии и характеристики VIDNAL</h2>
+    <p class="mt-4 max-w-2xl text-sm text-graphite">
+      Параметры приведены по официальному сайту производителя vidnal.ru и данным дилеров.
+      Значения со звёздочкой (*) взяты из дилерских каталогов и уточняются в техническом
+      каталоге и протоколах испытаний при подборе системы.
+    </p>
+
+    <div class="mt-8 overflow-x-auto rounded-md border border-mist">
+      <table class="w-full min-w-[900px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Серия</th>
+            <th class="px-4 py-3 font-semibold">Тип</th>
+            <th class="px-4 py-3 font-semibold">Глубина</th>
+            <th class="px-4 py-3 font-semibold">Заполнение</th>
+            <th class="px-4 py-3 font-semibold">Особенности</th>
+          </tr>
+        </thead>
+        <tbody>
+          {series.map((row) => (
+            <tr class="border-t border-mist align-top">
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">{row.name}</td>
+              <td class="px-4 py-3 text-graphite">{row.type}</td>
+              <td class="px-4 py-3 text-graphite">{row.depth}</td>
+              <td class="px-4 py-3 text-graphite">{row.glazing}</td>
+              <td class="px-4 py-3 text-graphite">{row.features}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="mt-10 text-xl font-semibold tracking-tight">Фасады, балконы, перегородки и специальные решения</h3>
+    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {specialSeries.map((item) => (
+        <div class="rounded-md border border-mist bg-cream p-5">
+          <h4 class="text-base font-semibold text-anthracite">{item.name}</h4>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Подбор</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Какую серию VIDNAL выбрать</h2>
+    <div class="mt-8 grid grid-cols-1 gap-px bg-mist md:grid-cols-2 lg:grid-cols-3">
+      {selectionGuide.map((item) => (
+        <div class="bg-paper p-6">
+          <h3 class="text-base font-semibold text-anthracite">{item.task}</h3>
+          <p class="mt-1 text-sm font-medium text-bronze">{item.series}</p>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.note}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Преимущества</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Почему выбирают VIDNAL</h2>
+    <div class="mt-8 grid grid-cols-1 gap-px bg-mist md:grid-cols-2 lg:grid-cols-3">
+      {advantages.map((item) => (
+        <div class="bg-paper p-6">
+          <h3 class="text-base font-semibold text-anthracite">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <h2 class="text-2xl font-semibold tracking-tight">Комплектующие, документы и поддержка</h2>
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {supportCards.map((item) => (
+        <div class="rounded-md border border-mist bg-paper p-5">
+          <h3 class="text-base font-semibold text-anthracite">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Вопрос-ответ</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Частые вопросы о VIDNAL</h2>
+    <div class="mt-8 divide-y divide-mist border-y border-mist">
+      {faq.map((item) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-medium text-anthracite">
+            {item.q}
+            <span class="mt-0.5 text-bronze transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 max-w-3xl text-sm leading-relaxed text-graphite">{item.a}</p>
+        </details>
+      ))}
+    </div>
+    <p class="mt-6 max-w-3xl text-xs leading-relaxed text-graphite-soft">
+      Характеристики приведены по официальным материалам производителя и каталогам дилеров.
+      Теплотехнические показатели конкретной конструкции зависят от стеклопакета, фурнитуры и
+      монтажа — уточняем их на этапе расчёта и фиксируем в договоре.
+    </p>
+  </Section>
+
+  <CTA />
+</Base>
