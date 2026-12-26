@@ -75,7 +75,7 @@ npm run preview      # локальный просмотр собранного 
 - `/systems/alroks/65-vs-72/` — сравнение серий 65 и 72.
 - `/systems/krauss/` — обзор профильной системы KRAUSS (Краус): серии KRWD-45/64/71/71HI, KRLS-64, KRF-50, KRB-35 и другие, подбор по задаче, преимущества, FAQ.
 - `/systems/vidnal/` — обзор профильной системы VIDNAL (Виднал): серии V60 W, V68, V72 W/D, HS157, фасады F50 SR/RR/STR/pSTR/KR/E15, балконы VP 03/VP 04, перегородки VP 14, подбор по задаче, FAQ.
-- `/blog/` — блог о профильных системах и выборе окон: обзоры ALUTECH (`/blog/alutech/`) и ТАТПРОФ (`/blog/tatprof/`), статьи «Тёплый или холодный алюминий» (`/blog/teplyy-ili-holodnyy-alyuminiy/`), «Алюминиевые окна или пластиковые» (`/blog/alyuminievye-okna-ili-plastikovye/`) и «Остекление балкона алюминием» (`/blog/osteklenie-balkona-alyuminiem/`). Общий шаблон статьи — `src/components/ArticleLayout.astro`, список статей — `src/lib/blog.ts`.
+- `/blog/` — блог о профильных системах и выборе окон: обзоры ALUTECH (`/blog/alutech/`), ТАТПРОФ (`/blog/tatprof/`) и СИАЛ / ЛПЗ «Сегал» (`/blog/sial/`), сравнения «ALUTECH или ТАТПРОФ» (`/blog/alutech-ili-tatprof/`) и «Алюминиевые окна или пластиковые» (`/blog/alyuminievye-okna-ili-plastikovye/`), статьи «Тёплый или холодный алюминий» (`/blog/teplyy-ili-holodnyy-alyuminiy/`) и «Остекление балкона алюминием» (`/blog/osteklenie-balkona-alyuminiem/`). Общий шаблон статьи — `src/components/ArticleLayout.astro`, список статей — `src/lib/blog.ts`.
 - `/privacy/` — политика конфиденциальности.
 - `/consent/` — согласие на обработку персональных данных.
 - `404` — страница ошибки.

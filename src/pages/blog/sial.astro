@@ -1,0 +1,324 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+
+const faq = [
+  {
+    q: 'СИАЛ и ЛПЗ «Сегал» — это одно и то же?',
+    a: 'Не совсем. СИАЛ — торговая марка и группа компаний, под которой продвигаются алюминиевые профильные системы. Производит профиль ООО «ЛПЗ «Сегал» — завод в Красноярске, входящий в группу компаний «СИАЛ». Поэтому в описаниях систем пишут «СИАЛ», а в реквизитах производителя — ЛПЗ «Сегал».',
+  },
+  {
+    q: 'Где находится производство СИАЛ?',
+    a: 'Завод ЛПЗ «Сегал» находится в Красноярске (ул. Пограничников, 103, стр. 4). Аббревиатуру ЛПЗ иногда ошибочно расшифровывают как «Липецкий», но производство СИАЛ расположено в Красноярском крае. ГК «СИАЛ» также выпускает навесные фасады, литейную продукцию, транспортные профили и другие изделия.',
+  },
+  {
+    q: 'Какие тёплые оконные серии СИАЛ актуальны?',
+    a: 'В актуальном каталоге с терморазрывом заявлены линейки ST62 / ST68 / ST68U и СТ65 / СТ71 / СТ71У, а также новинки ST68D, СТ71С, СТ71ПС и СТ85. По официальным страницам у СТ65 и СТ71 монтажная ширина 65 и 71 мм, терморазрыв 28 и 34 мм; у ST62 и ST68 — ширина 62 и 68 мм при терморазрыве 28 и 34 мм и заполнении 24–50 мм (в ST62 — до 44 мм).',
+  },
+  {
+    q: 'Чем отличаются серии СТ65 и СТ71?',
+    a: 'Это тёплые системы для окон, створок, витражей, входных и балконных дверей. СТ65 — монтажная ширина 65 мм и терморазрыв 28 мм, СТ71 — ширина 71 мм и терморазрыв 34 мм. Более глубокая серия обычно даёт больше возможностей по теплоизоляции и заполнению, но итоговые характеристики зависят от стеклопакета и комплектации — запрашивайте расчёт и протоколы у переработчика.',
+  },
+  {
+    q: 'Какая система СИАЛ подходит для балкона?',
+    a: 'Для холодного балкона и лоджии в каталоге есть КП40 / СЛ40, КП45 / СЛ45 и СЛ60 / СЛ90. КП45 и СЛ45 — системы толщиной 45 мм: подходят для раздвижных и распашных створок, структурных створок и остекления балконов, включая непрерывное фасадное остекление. Для тёплого балкона нужны системы с терморазрывом — СТ65, СТ71 или ST68.',
+  },
+  {
+    q: 'Почему на сайте СИАЛ нет сопротивления теплопередаче и звукоизоляции?',
+    a: 'На открытых страницах производитель публикует конструктивные параметры — ширину профиля, размер терморазрыва, толщину заполнения, назначение системы, — но не приводит числовые значения R и звукоизоляции. Эти данные содержатся в PDF-каталогах, технических справочниках и протоколах испытаний. Дилерские таблицы могут расходиться с официальными, поэтому характеристики стоит запрашивать документами.',
+  },
+  {
+    q: 'Вы продаёте профиль СИАЛ?',
+    a: 'Нет. Мы работаем с профильными системами АЛРОКС, KRAUSS (Краус) и VIDNAL (Виднал). Обзор СИАЛ подготовлен, чтобы помочь разобраться в линейке и сравнить её с другими системами. Если вы рассматриваете СИАЛ, можем подобрать аналог под ваш объект, сравнить характеристики и подготовить расчёт.',
+  },
+];
+
+const toc = [
+  { href: '#about', label: '1. Кто производит СИАЛ' },
+  { href: '#catalog', label: '2. Каталог систем СИАЛ' },
+  { href: '#warm', label: '3. Тёплые окна и двери' },
+  { href: '#balcony', label: '4. Балконное остекление' },
+  { href: '#facades', label: '5. Фасады и специальные системы' },
+  { href: '#pros-cons', label: '6. Сильные и слабые стороны' },
+  { href: '#compare', label: '7. Сравнение с нашими системами' },
+  { href: '#faq', label: '8. Частые вопросы' },
+];
+
+const sources = [
+  { label: 'sial-group.ru — ГК «СИАЛ», о группе', url: 'https://sial-group.ru/gk-sial/o-gruppe' },
+  { label: 'sial-group.ru — Архитектурные светопрозрачные системы СИАЛ', url: 'https://sial-group.ru/product/arkhitekturnye-svetoprozrachnye-sistemy-sial/profili-sistem-sial' },
+  { label: 'sial-group.ru — Системы с терморазрывом', url: 'https://sial-group.ru/product/arkhitekturnye-svetoprozrachnye-sistemy-sial/sistemy-s-termorazryvom' },
+  { label: 'sial-group.ru — СИАЛ СТ65 / СТ71 / СТ71У', url: 'https://sial-group.ru/product/arkhitekturnye-svetoprozrachnye-sistemy-sial/sistemy-s-termorazryvom/98/SIAL-ST65-ST71-ST71U' },
+  { label: 'sial-group.ru — СИАЛ ST62 / ST68 / ST68U', url: 'https://sial-group.ru/product/arkhitekturnye-svetoprozrachnye-sistemy-sial/sistemy-s-termorazryvom/97/SIAL-ST62-ST68-ST68U' },
+  { label: 'sial-group.ru — СИАЛ СТ85', url: 'https://sial-group.ru/product/arkhitekturnye-svetoprozrachnye-sistemy-sial/sistemy-s-termorazryvom/117/SIAL-ST85' },
+  { label: 'sial-group.ru — Балконное остекление, СИАЛ КП45 / СЛ45', url: 'https://sial-group.ru/product/arkhitekturnye-svetoprozrachnye-sistemy-sial/balkonnoe-osteklenie/103/SIAL-KP45-SL45' },
+  { label: 'sial-group.ru — Фасадное остекление, СИАЛ СФ', url: 'https://sial-group.ru/product/arkhitekturnye-svetoprozrachnye-sistemy-sial/fasadnoe-osteklenie/90/SIAL-SF' },
+  { label: 'sial-group.ru — Фасадное остекление, СИАЛ КП50', url: 'https://sial-group.ru/product/arkhitekturnye-svetoprozrachnye-sistemy-sial/fasadnoe-osteklenie/91/SIAL-KP50' },
+  { label: 'sial-group.ru — Огнестойкая система КПТ78EI', url: 'https://sial-group.ru/product/arkhitekturnye-svetoprozrachnye-sistemy-sial/ognestoikie-okna-dveri/106/SIAL-KPT78EI' },
+  { label: 'sial-group.ru — Программное обеспечение', url: 'https://sial-group.ru/support/programmnoe-obespechenie' },
+  { label: 'sial-group.ru — Разрешительная документация', url: 'https://sial-group.ru/support/razreshitelnaya-dokumentatsiya' },
+  { label: 'aluminas.ru — профиль ЛПЗ «Сегал» в Алюминиевой ассоциации', url: 'https://www.aluminas.ru/association/the-registry/segal' },
+];
+---
+
+<ArticleLayout
+  path="/blog/sial/"
+  title="Алюминиевые профильные системы СИАЛ (ЛПЗ «Сегал»): обзор серий СТ, ST, КП, СЛ и СФ"
+  description="Обзор алюминиевых профильных систем СИАЛ (ЛПЗ «Сегал», Красноярск): тёплые окна СТ65 / СТ71 / СТ71У, ST62 / ST68 / ST68U, СТ85, балконы КП40 / СЛ40 и КП45 / СЛ45, фасады СФ, КП50, КП68, огнестойкая КПТ78EI. Что официально подтверждено и что уточнять у переработчика."
+  category="Обзор профильной системы"
+  dateISO="2026-12-26"
+  dateLabel="26 декабря 2026"
+  readingTime="9 мин"
+  image="/images/hero-facade.jpg"
+  imageAlt="Алюминиевые профильные системы СИАЛ в фасадном остеклении"
+  lead="СИАЛ — заметный российский бренд алюминиевых профильных систем, который производит красноярский завод ЛПЗ «Сегал». Разбираем актуальный каталог: тёплые окна и двери, балконные системы, фасады и огнестойкие решения. Мы не продаём СИАЛ — работаем с АЛРОКС, KRAUSS и VIDNAL, поэтому обзор независимый."
+  breadcrumbLabel="СИАЛ (ЛПЗ «Сегал»)"
+  toc={toc}
+  faq={faq}
+  faqTitle="8. Частые вопросы о СИАЛ"
+  sources={sources}
+  sourcesNote="Данные проверены 26.12.2026 по официальному сайту sial-group.ru и профилю ЛПЗ «Сегал» в Алюминиевой ассоциации. Числовые значения сопротивления теплопередаче и звукоизоляции на открытых страницах производителя не публикуются — их нужно запрашивать в PDF-каталогах, технических справочниках и протоколах испытаний. Дилерские данные и старые обозначения серий (например, КПТ60, КПТ74) могут не соответствовать актуальному каталогу."
+>
+  <section id="about">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">1. Кто производит СИАЛ</h2>
+    <p class="mt-4">
+      СИАЛ — торговая марка архитектурных светопрозрачных систем группы компаний «СИАЛ».
+      Профиль для них выпускает <strong class="font-medium text-anthracite">ООО «ЛПЗ «Сегал»</strong> —
+      завод в Красноярске (ул. Пограничников, 103, стр. 4). Аббревиатуру ЛПЗ иногда ошибочно
+      связывают с Липецком, но производство СИАЛ находится в Красноярском крае.
+    </p>
+    <p class="mt-3">
+      Группа «СИАЛ» — многопрофильное производство: помимо архитектурных систем она выпускает
+      навесные вентилируемые фасады, литейную продукцию, транспортные профили, солнечные конструкции
+      и профили по чертежам заказчика. По данным официального сайта, прессовое производство выпускает
+      более 35 000 тонн профилей в год, литейный цех — более 50 000 тонн заготовок, а парк включает
+      шесть автоматизированных прессовых комплексов усилием до 2 750 тонн. В Алюминиевой ассоциации
+      приводятся другие цифры — 32 000 тонн годовой мощности и 26 000 тонн фактического объёма;
+      расхождение может быть связано с периодом и методикой подсчёта.
+    </p>
+    <p class="mt-3">
+      Как и у других производителей профиля, СИАЛ поставляет экструзию переработчикам, а готовые
+      окна, двери и фасады собирают дилеры и производственные партнёры. Поэтому качество конкретной
+      конструкции зависит от переработчика, фурнитуры, стеклопакета, уплотнений и монтажа.
+      Юридическое лицо завода — ООО «ЛПЗ «Сегал» (ИНН 2458008580), зарегистрировано в 2000 году.
+    </p>
+  </section>
+
+  <section id="catalog">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">2. Каталог систем СИАЛ</h2>
+    <p class="mt-4">
+      Актуальный каталог на sial-group.ru делится на фасадное остекление, системы с терморазрывом,
+      балконное остекление, огнестойкие окна и двери, интерьерные перегородки и отдельную линейку
+      навесных вентилируемых фасадов. Основные серии — в таблице ниже.
+    </p>
+
+    <div class="mt-6 overflow-x-auto rounded-md border border-mist">
+      <table class="w-full min-w-[820px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Серия</th>
+            <th class="px-4 py-3 font-semibold">Тип</th>
+            <th class="px-4 py-3 font-semibold">Что известно официально</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">СТ65 / СТ71 / СТ71У</td>
+            <td class="px-4 py-3">Тёплые окна и двери</td>
+            <td class="px-4 py-3">Окна, створки, витражи, входные и балконные двери; монтажная ширина 65 и 71 мм, терморазрыв 28 и 34 мм</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ST62 / ST68 / ST68U</td>
+            <td class="px-4 py-3">Тёплые окна и двери</td>
+            <td class="px-4 py-3">Ширина 62 и 68 мм, терморазрыв 28 и 34 мм; заполнение 24–50 мм (в ST62 — до 44 мм)</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">СТ85</td>
+            <td class="px-4 py-3">Тёплые окна, створки, балконные двери</td>
+            <td class="px-4 py-3">Крупные конструкции и регионы с суровым климатом; числовые теплотехнические показатели на открытой странице не опубликованы</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">КП40 / СЛ40, КП45 / СЛ45, СЛ60 / СЛ90</td>
+            <td class="px-4 py-3">Холодные балконы и лоджии</td>
+            <td class="px-4 py-3">КП45 / СЛ45 — толщина конструкции 45 мм; раздвижные и распашные створки, структурная створка, радиус; СЛ45 — фасад с раздвижными створками (1–3 створки, 1–3 направляющих)</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">СФ</td>
+            <td class="px-4 py-3">Фасады, витражи, перегородки</td>
+            <td class="px-4 py-3">Два варианта — 50 и 80 мм: витражи, навесные фасады, зенитные фонари, зимние сады, крупноформатные стеклопакеты, лёгкие стеновые ограждения</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">КП50 / КП50К / КП50КП / КП50КС</td>
+            <td class="px-4 py-3">Фасадное остекление</td>
+            <td class="px-4 py-3">Вертикальные и наклонные витражи, навесные фасады, закруглённые пилоны выступом 42–200 мм, поворот на любой угол, арочный верх, радиус</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">КП68 / КП68Л</td>
+            <td class="px-4 py-3">Фасадное остекление</td>
+            <td class="px-4 py-3">Фасадные системы; КП68Л — новинка каталога, параметры уточняются в актуальном PDF-каталоге</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">КПТ86</td>
+            <td class="px-4 py-3">Тёплые фасадные створки</td>
+            <td class="px-4 py-3">Створки с открыванием наружу (верхнеподвесные), встраиваются в фасад или проём; структурные створки — герметик или лента 3М</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">КПТ78EI</td>
+            <td class="px-4 py-3">Огнестойкие окна и двери</td>
+            <td class="px-4 py-3">Двери, перегородки, глухие окна и небольшие витражи; максимальная огнестойкость по описанию — 60 минут</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-4">
+      В каталоге также заявлены новинки ST68D, СТ71С, СТ71ПС, СТ71Л и КП68Л — их подробные
+      характеристики смотрите в актуальных PDF-каталогах. Для интерьерных перегородок используются
+      системы СФ, КП40 и КП45. Старые дилерские обозначения КПТ60 и КПТ74 в актуальном каталоге
+      отсутствуют — если вам предлагают такую серию, уточняйте год каталога и статус системы.
+    </p>
+  </section>
+
+  <section id="warm">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">3. Тёплые окна и двери</h2>
+    <p class="mt-4">
+      В тёплой линейке СИАЛ две основные группы серий:
+    </p>
+    <ul class="mt-4 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ST62 / ST68 / ST68U</strong> — тёплые окна, створки, витражи, входные и балконные двери. Ширина профиля 62 и 68 мм, терморазрыв 28 и 34 мм, заполнение 24–50 мм (у ST62 — до 44 мм). ST68U — исполнение с усилением, уточняйте комплектацию у переработчика.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">СТ65 / СТ71 / СТ71У</strong> — более глубокая линейка: монтажная ширина 65 и 71 мм, терморазрыв 28 и 34 мм. Подходит для окон, створок, витражей, входных и балконных дверей.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">СТ85</strong> — флагманская тёплая система для крупных конструкций и сурового климата. Производитель заявляет высокий коэффициент сопротивления теплопередаче, но конкретных цифр на открытой странице не приводит.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ST68D, СТ71С, СТ71ПС</strong> — новые серии каталога; описание есть на сайте, детальные технические параметры — в PDF-каталогах.</span></li>
+    </ul>
+    <p class="mt-4">
+      Важно: на официальных страницах СИАЛ публикует ширину профиля, размер терморазрыва и толщину
+      заполнения, но не приводит значения сопротивления теплопередаче и звукоизоляции. Дилеры иногда
+      дают свои цифры — их стоит перепроверять по актуальным каталогам и протоколам испытаний.
+      Для сравнения с другими системами запрашивайте расчёт по конкретному стеклопакету и комплектации.
+    </p>
+  </section>
+
+  <section id="balcony">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">4. Балконное остекление</h2>
+    <p class="mt-4">
+      Для балконов и лоджий в каталоге СИАЛ предусмотрена отдельная группа холодных систем:
+    </p>
+    <ul class="mt-4 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">КП40 / СЛ40</strong> — базовая холодная система для балконного остекления и перегородок.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">КП45 / СЛ45</strong> — системы толщиной 45 мм: балконные рамы, непрерывное остекление балконов, раздвижные и распашные створки, структурная створка, радиус. СЛ45 — фасадное решение с раздвижными створками (1–3 створки, 1–3 направляющих).</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">СЛ60 / СЛ90</strong> — холодные балконные системы для более широких и высотных решений; конкретные ограничения по размерам уточняйте в каталоге.</span></li>
+    </ul>
+    <p class="mt-4">
+      Как и любые холодные системы, они защищают балкон от ветра, осадков и пыли, но не утепляют его.
+      Если балкон присоединяется к комнате или утепляется, нужна тёплая система с терморазрывом —
+      СТ65, СТ71 или ST68.
+    </p>
+  </section>
+
+  <section id="facades">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">5. Фасады и специальные системы</h2>
+    <ul class="mt-4 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">СФ</strong> — универсальная фасадная система в двух вариантах: 50 мм для витражей, навесных фасадов, зенитных фонарей и зимних садов; 80 мм — для крупноформатных и тяжёлых стеклопакетов, наклонных конструкций. Также используется для лёгких стеновых ограждений и перегородок.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">КП50 и модификации</strong> — фасадное остекление с широкими архитектурными возможностями: вертикальные и наклонные витражи, закруглённые пилоны выступом 42–200 мм, поворот на любой угол, арочный верх, радиусные элементы.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">КПТ86</strong> — тёплые фасадные створки с открыванием наружу, встраиваемые в фасад или проём; возможны структурные створки на герметике или ленте 3М.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">КПТ78EI</strong> — огнестойкие двери, перегородки, глухие окна и небольшие витражи с огнестойкостью до 60 минут.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Навесные вентилируемые фасады</strong> — отдельная линейка из семи систем НФС; в ней СИАЛ выступает не только как производитель светопрозрачных конструкций.</span></li>
+    </ul>
+    <p class="mt-4">
+      Для проектировщиков у СИАЛ есть каталоги PDF, технический справочник, CAD-данные и BIM-модели
+      (в том числе на BIMLIB). В перечне официального ПО — «ПрофСтрой 4.0», LogiKal, Autodesk Revit,
+      «Кадет-Вентфасад»; WinAl в официальном списке не указан. В разделе разрешительной документации
+      опубликованы сертификаты ГОСТ 22233-2025 (срок действия с 01.10.2025 по 30.09.2028), ГОСТ 8617-2025,
+      пожарные сертификаты и заключения по сейсмостойкости до 9 баллов MSK-64 для ряда систем.
+    </p>
+  </section>
+
+  <section id="pros-cons">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">6. Сильные и слабые стороны СИАЛ</h2>
+    <h3 class="mt-5 text-lg font-semibold text-anthracite">Сильные стороны</h3>
+    <ul class="mt-3 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Собственное литейное и прессовое производство полного цикла: по данным сайта — более 35 000 тонн профилей в год и шесть автоматизированных прессовых комплексов до 2 750 тонн.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Широкая линейка: тёплые и холодные окна и двери, балконное остекление, фасады, интерьерные перегородки, огнестойкие конструкции и навесные вентилируемые фасады.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Официально публикуются конструктивные параметры — ширина профиля, терморазрыв, толщина заполнения, назначение систем. Это удобно для предварительного подбора.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Большие архитектурные возможности в фасадах: поворот на любой угол, закруглённые пилоны 42–200 мм, арочный верх, радиусные элементы, варианты СФ 50 и 80 мм.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Актуальная разрешительная база: ГОСТ 22233-2025, пожарные сертификаты, заключения по сейсмостойкости до 9 баллов; BIM-модели, CAD, ПО «ПрофСтрой 4.0», LogiKal и Revit.</span></li>
+    </ul>
+    <h3 class="mt-6 text-lg font-semibold text-anthracite">На что обратить внимание</h3>
+    <ul class="mt-3 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Числовые значения сопротивления теплопередаче, звукоизоляции и гарантийные сроки на открытых страницах не публикуются. Их нужно запрашивать в PDF-каталогах, технических справочниках и протоколах испытаний.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>В открытом каталоге нет отдельной портальной серии для террас и широких подъёмно-сдвижных дверей — для таких задач уточняйте возможности у переработчика или рассматривайте другую систему.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Путаница между актуальными сериями СТ / ST / КП / СЛ / СФ и старыми дилерскими обозначениями КПТ60, КПТ74. В договоре должна быть зафиксирована конкретная серия и год каталога.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Завод находится в Красноярске: сроки и логистика в Москву и Московскую область зависят от дилера и переработчика — уточняйте заранее.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>СИАЛ — производитель профиля; готовое изделие и гарантию даёт переработчик. Сравнивайте не только бренд профиля, но и сборщика, фурнитуру, стеклопакет и монтажную бригаду.</span></li>
+    </ul>
+  </section>
+
+  <section id="compare">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">7. Сравнение с системами, с которыми работаем мы</h2>
+    <p class="mt-4">
+      Мы не продаём СИАЛ, но помогаем сравнить её с системами АЛРОКС, KRAUSS и VIDNAL.
+      Ниже — ориентиры по задачам; конкретную серию подбираем после замера и расчёта.
+    </p>
+    <div class="mt-6 overflow-x-auto rounded-md border border-mist">
+      <table class="w-full min-w-[820px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Задача</th>
+            <th class="px-4 py-3 font-semibold">СИАЛ</th>
+            <th class="px-4 py-3 font-semibold">АЛРОКС</th>
+            <th class="px-4 py-3 font-semibold">KRAUSS</th>
+            <th class="px-4 py-3 font-semibold">VIDNAL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Тёплые окна для дома</td>
+            <td class="px-4 py-3">СТ65 / СТ71 / ST68 / СТ85</td>
+            <td class="px-4 py-3"><a href="/systems/alroks/" class="text-bronze underline">АЛРОКС 65 / 72 / 83</a></td>
+            <td class="px-4 py-3"><a href="/systems/krauss/" class="text-bronze underline">KRWD-64 / 71 / 71HI</a></td>
+            <td class="px-4 py-3"><a href="/systems/vidnal/" class="text-bronze underline">V60 W / V68 / V72 W</a></td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Холодный балкон и лоджия</td>
+            <td class="px-4 py-3">КП40 / КП45 / СЛ45</td>
+            <td class="px-4 py-3">АЛРОКС 45 / 640</td>
+            <td class="px-4 py-3">KRB-35 / KRWD-45</td>
+            <td class="px-4 py-3">VP 03 / VP 04</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Входные двери</td>
+            <td class="px-4 py-3">СТ65 / СТ71 (тёплые), КП45 (холодные)</td>
+            <td class="px-4 py-3">АЛРОКС 65 / 72</td>
+            <td class="px-4 py-3">KRD-40 / KRD-77HI</td>
+            <td class="px-4 py-3">V60 D / V72 D</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Терраса и широкий проём</td>
+            <td class="px-4 py-3">отдельная портальная серия в открытом каталоге не заявлена</td>
+            <td class="px-4 py-3">АЛРОКС 157</td>
+            <td class="px-4 py-3">KRLS-64 / KRLS-160HI</td>
+            <td class="px-4 py-3">HS157</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Фасады и витражи</td>
+            <td class="px-4 py-3">СФ / КП50 / КП68 / КПТ86</td>
+            <td class="px-4 py-3">АЛРОКС 500 / 92</td>
+            <td class="px-4 py-3">KRF-40 / KRF-50 / KREF-92 / 96 SG</td>
+            <td class="px-4 py-3">F50 SR / RR / STR / KR / E15</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Офисные перегородки</td>
+            <td class="px-4 py-3">СФ / КП40 / КП45</td>
+            <td class="px-4 py-3">АЛРОКС 440 / 740</td>
+            <td class="px-4 py-3">KRWD-45 / 740</td>
+            <td class="px-4 py-3">VP 14</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4">
+      Хотите сравнить СИАЛ с нашими системами по конкретному объекту — оставьте заявку,
+      подготовим расчёт и предложим 2–3 варианта под задачу и бюджет. Также можно почитать
+      <a href="/blog/alutech-ili-tatprof/" class="text-bronze underline">сравнение ALUTECH и ТАТПРОФ</a>.
+    </p>
+  </section>
+</ArticleLayout>

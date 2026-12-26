@@ -1,0 +1,282 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+
+const faq = [
+  {
+    q: 'Что лучше — ALUTECH или ТАТПРОФ?',
+    a: 'Универсального победителя нет. ALUTECH сильнее в ширине линейки и количестве опубликованных характеристик: тёплые окна W62 / W72 / W77, порталы SL130 / SL160 / BF73, террасные и крупноформатные двери, фасады F50 / F60 и модульные EF65 / EF100. ТАТПРОФ сильнее в масштабе и доступности профиля в регионах, инженерной документации и решениях для холодного климата — ТПТ 95 и TWS 72 HI. Выбор зависит от задачи, переработчика, бюджета и сроков.',
+  },
+  {
+    q: 'Чем отличаются TWS 72 и ALT W72?',
+    a: 'Обе системы — тёплые оконные профили глубиной 72 мм. По официальной странице ТАТПРОФ, TWS 72 рассчитана на заполнение 30–56 мм, витражи в проём до 5 м, скрытые и вентиляционные створки, есть исполнение HI. По официальным данным ALUTECH, ALT W72 W — глубина 72 мм, заполнение до 58 мм, Uf 1,56 Вт/(м²·K), звукоизоляция до 47 дБ, класс по воде 1300 Па; есть скрытая створка W72 HS и алюмодеревянное исполнение W72 AW. Методики испытаний и комплектации могут различаться, поэтому сравнивайте конкретные протоколы и сметы.',
+  },
+  {
+    q: 'У кого больше вариантов порталов и больших дверей?',
+    a: 'У ALUTECH в открытом каталоге есть три портальные системы с опубликованными параметрами: ALT SL130, ALT SL160 и складная ALT BF73, а также крупноформатная дверь W72 HD и террасные W72 TD / TD OUT. У ТАТПРОФ заявлена термоизолированная подъёмно-сдвижная дверная система TSS 72, но размеры и весовые ограничения на официальной странице не опубликованы — их нужно запрашивать у переработчика.',
+  },
+  {
+    q: 'Есть ли у ALUTECH и ТАТПРОФ холодные системы?',
+    a: 'Да. У ALUTECH это холодные окна, двери и витражи ALT C43 и ALT C48, а также ALT 100, ALT 100P и раздвижная ALT VC65 для балконов и витражей. У ТАТПРОФ — холодные окна и витражи TWS 45, двери TDS 45 и балконная линейка «СОКОЛ» МП-640 (включая МП-640 2.0 и МП-640 ДВ).',
+  },
+  {
+    q: 'Какие фасады и огнестойкие решения есть у каждого производителя?',
+    a: 'У ALUTECH — светопрозрачные фасады ALT F50 и ALT F60 с разными вариантами исполнения (SG, SSG, TT, HC, RC, SA, FW, RW и другие), модульные ALT EF65 и ALT EF100, навесной фасад ALT150 и противопожарные системы ALT W72 FR и ALT FR76 с пределами EIW 30–60. У ТАТПРОФ — стоечно-ригельные TFS 50 и огнестойкая TFS 50FR, створки TWS 50 для TFS 50, фасады «СОКОЛ» МП-40 / МП-50, противопожарные двери и перегородки ТПТ-65, солнцезащитные ламели ТП-50400 и зенитные фонари ТПСК-60500.',
+  },
+  {
+    q: 'Кто из производителей российский?',
+    a: 'ТАТПРОФ — российское АО из Набережных Челнов (Татарстан). ALUTECH — производственно-сбытовой холдинг, основанный в 1996 году в Минске; у него есть производственные предприятия в Беларуси и России, включая завод «АлюминТехно» в Минске и комплекс полного цикла во Всеволожске (Ленинградская область). Для расчёта по Москве и МО в любом случае важны не только страна производства, но и конкретный переработчик, логистика и сроки.',
+  },
+  {
+    q: 'Вы продаёте ALUTECH или ТАТПРОФ?',
+    a: 'Нет. Мы работаем с профильными системами АЛРОКС, KRAUSS (Краус) и VIDNAL (Виднал). Этот материал подготовлен, чтобы помочь сравнить два популярных бренда. Если вы рассматриваете ALUTECH или ТАТПРОФ, можем подобрать аналог под ваш объект, сравнить характеристики и подготовить расчёт.',
+  },
+];
+
+const toc = [
+  { href: '#short', label: '1. Коротко: чем отличаются подходы' },
+  { href: '#producers', label: '2. Производители и масштаб' },
+  { href: '#windows', label: '3. Тёплые окна и двери' },
+  { href: '#portals', label: '4. Порталы и большие проёмы' },
+  { href: '#facades', label: '5. Холодные системы, фасады и спецрешения' },
+  { href: '#choose', label: '6. Что выбрать под задачу' },
+  { href: '#check', label: '7. Что проверить перед заказом' },
+  { href: '#faq', label: '8. Частые вопросы' },
+];
+
+const sources = [
+  { label: 'Обзор ALUTECH в нашем блоге', url: '/blog/alutech/' },
+  { label: 'Обзор ТАТПРОФ в нашем блоге', url: '/blog/tatprof/' },
+  { label: 'alutech-group.com — О компании', url: 'https://alutech-group.com/ru-ru/o-kompanii/' },
+  { label: 'alutech-group.com — Тёплые окна', url: 'https://alutech-group.com/ru-ru/arhitektor/teplye-okna/' },
+  { label: 'alutech-group.com — Порталы', url: 'https://alutech-group.com/ru-ru/arhitektor/portaly/' },
+  { label: 'alutech-group.com — Светопрозрачные фасады', url: 'https://alutech-group.com/ru-ru/arhitektor/svetoprozrachnye-fasady/' },
+  { label: 'tatprof.ru — О компании', url: 'https://tatprof.ru/about/' },
+  { label: 'tatprof.ru — раздел «Архитекторам»', url: 'https://tatprof.ru/architects' },
+  { label: 'tatprof.ru — оконная система TWS 72', url: 'https://tatprof.ru/products/arkhitekturnaya-sistema/tws-72' },
+  { label: 'tatprof.ru — дверная система TDS 45', url: 'https://tatprof.ru/products/arkhitekturnaya-sistema/tds-45/' },
+];
+---
+
+<ArticleLayout
+  path="/blog/alutech-ili-tatprof/"
+  title="ALUTECH или ТАТПРОФ: сравнение алюминиевых профильных систем"
+  description="Сравниваем ALUTECH и ТАТПРОФ: производство, тёплые окна W62 / W72 / W77 против TWS 65 / TWS 72 / ТПТ 95, двери, порталы, холодные системы и фасады. Таблица выбора по задачам и что проверить перед заказом."
+  category="Сравнение"
+  dateISO="2026-12-26"
+  dateLabel="26 декабря 2026"
+  readingTime="8 мин"
+  image="/images/service-windows.jpg"
+  imageAlt="Сравнение алюминиевых профильных систем ALUTECH и ТАТПРОФ"
+  lead="ALUTECH и ТАТПРОФ — два крупных игрока на рынке алюминиевых профильных систем. Первый делает ставку на широкую экосистему и подробно опубликованные характеристики, второй — на масштаб экструзионного производства и инженерную базу для проектировщиков. Сравниваем без «победителя вообще» — по задачам. Мы не продаём ни ту, ни другую систему: работаем с АЛРОКС, KRAUSS и VIDNAL."
+  breadcrumbLabel="ALUTECH или ТАТПРОФ"
+  toc={toc}
+  faq={faq}
+  faqTitle="8. Частые вопросы"
+  sources={sources}
+  sourcesNote="Данные проверены 26.12.2026 по официальным сайтам ALUTECH и ТАТПРОФ. У ALUTECH на открытых страницах опубликованы Uf, звукоизоляция и классы для многих серий; у ТАТПРОФ открытые страницы содержат меньше числовых характеристик — их нужно запрашивать в PDF-каталогах, АТР и протоколах испытаний. Методики испытаний у производителей могут различаться, поэтому сравнивайте не рекламные цифры, а документы по конкретной комплектации."
+>
+  <section id="short">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">1. Коротко: чем отличаются подходы</h2>
+    <p class="mt-4">
+      Если очень коротко: <strong class="font-medium text-anthracite">ALUTECH</strong> — это широкий
+      каталог «под ключ»: тёплые окна W62 / W72 / W77, три портальные системы, крупноформатные и
+      террасные двери, много вариантов фасадов, модульные фасады и навесной вентилируемый фасад.
+      <strong class="font-medium text-anthracite">ТАТПРОФ</strong> — это крупный экструзионный
+      производитель с акцентом на масштаб, доступность профиля у переработчиков, суровый климат
+      (ТПТ 95, TWS 72 HI) и техническую документацию для проектировщиков.
+    </p>
+    <p class="mt-3">
+      Обе компании работают через переработчиков: они продают профиль и системные решения, а готовые
+      окна и двери собирают дилеры. Поэтому сравнение брендов — это только половина решения;
+      вторая половина — конкретный переработчик, фурнитура, стеклопакет, монтаж и гарантия.
+    </p>
+  </section>
+
+  <section id="producers">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">2. Производители и масштаб</h2>
+    <div class="mt-6 overflow-x-auto rounded-md border border-mist">
+      <table class="w-full min-w-[760px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Параметр</th>
+            <th class="px-4 py-3 font-semibold">ALUTECH</th>
+            <th class="px-4 py-3 font-semibold">ТАТПРОФ</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Происхождение</td>
+            <td class="px-4 py-3">Холдинг основан в 1996 году в Минске; производство в Беларуси и России</td>
+            <td class="px-4 py-3">АО «ТАТПРОФ», Набережные Челны (Татарстан); история на сайте — с 1989 года, в реестре Алюминиевой ассоциации — с 1990-го</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Масштаб (по данным компаний)</td>
+            <td class="px-4 py-3">4 производственных предприятия, более 12 сбытовых компаний, более 4 000 сотрудников; завод «АлюминТехно» в Минске с 2004 года, комплекс полного цикла во Всеволожске с 2022 года</td>
+            <td class="px-4 py-3">5 000 тонн профиля в месяц, около 20% российского рынка, 50+ дилеров в России и СНГ; полный цикл: литьё, прессование, покраска, анодирование</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Сильные стороны</td>
+            <td class="px-4 py-3">Широкая линейка, много опубликованных характеристик, порталы, фасадные и противопожарные решения, испытательный центр, шоурум</td>
+            <td class="px-4 py-3">Доступность профиля в регионах, решения для холодного климата, каталоги и АТР, технический портал, Revit-библиотека, собственное ПО</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="windows">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">3. Тёплые окна и двери</h2>
+    <p class="mt-4">
+      У ALUTECH тёплые окна выстроены в три ступени по глубине и теплоизоляции:
+    </p>
+    <ul class="mt-4 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT W62 W</strong> — 62 мм, заполнение до 50 мм, Uf 2,90 Вт/(м²·K), звукоизоляция до 43 дБ, створка до 2500 × 1600 мм и весом до 150 кг. Базовая тёплая серия для коммерческих и производственных зданий.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT W72 W</strong> — 72 мм, до 58 мм, Uf 1,56, звукоизоляция до 47 дБ, вода 1300 Па. Есть скрытая створка W72 HS и алюмодеревянное исполнение W72 AW. Универсальная серия для квартир, домов и коммерции.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT W77 W</strong> — 77 мм, до 68 мм, Uf 1,17, звукоизоляция до 47 дБ. Максимум тепла в линейке; скрытая створка W77 HS — до 56 мм, Uf 1,32.</span></li>
+    </ul>
+    <p class="mt-4">
+      У ТАТПРОФ тёплые окна представлены системами:
+    </p>
+    <ul class="mt-4 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">TWS 65</strong> — для окон с повышенными требованиями к тепло- и звукоизоляции, коммерческой застройки и «французских балконов».</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">TWS 72 / TWS 72 HI</strong> — заполнение 30–56 мм, витражи в проём до 5 м, скрытые и вентиляционные створки, «Европаз V.01»; исполнение HI — с термовставкой из материала низкой теплопроводности.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ТПТ 95</strong> — окна и двери для регионов с крайне низкими температурами, заявлена максимальная степень теплоизоляции.</span></li>
+    </ul>
+    <p class="mt-4">
+      <strong class="font-medium text-anthracite">Двери.</strong> У ALUTECH это тёплые ALT W62 D и W72 D
+      (62 / 72 мм, заполнение до 40 / 54 мм, Uf 3,29 / 2,06), крупноформатная W72 HD (до 3000 × 1250 мм,
+      вес до 250 кг, заполнение до 56 мм) и террасные W72 TD / TD OUT. У ТАТПРОФ — тёплые дверные
+      системы TDS 65 и TDS 72 с монтажной глубиной 65 и 72 мм; для холодных входных групп есть TDS 45.
+    </p>
+    <p class="mt-4">
+      Ключевое отличие: ALUTECH публикует Uf и звукоизоляцию для окон, а ТАТПРОФ на открытых страницах
+      этих цифр не приводит — только конструктивные параметры. Это не значит, что системы ТАТПРОФ хуже;
+      просто для сравнения нужно поднимать каталоги, АТР и протоколы испытаний конкретной серии.
+    </p>
+  </section>
+
+  <section id="portals">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">4. Порталы и большие проёмы</h2>
+    <p class="mt-4">
+      Здесь у ALUTECH заметное преимущество по опубликованным возможностям:
+    </p>
+    <ul class="mt-4 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT SL130</strong> — раздвижная и подъёмно-раздвижная система: створка до 2700 × 2360 мм (раздвижная) или до 3400 × 3200 мм (подъёмно-раздвижная), вес до 270 или 420 кг, заполнение 24–42 мм.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT SL160</strong> — подъёмно-раздвижная система: створка до 3400 × 3250 мм, вес до 440 кг, заполнение 24–54 мм, Uf 1,45, звукоизоляция до 40 дБ.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT BF73</strong> — складная система до 14 створок, створка до 3000 × 1200 мм, вес до 120 кг, Uf 2,15, звукоизоляция до 37 дБ.</span></li>
+    </ul>
+    <p class="mt-4">
+      У ТАТПРОФ для больших проёмов заявлена термоизолированная подъёмно-сдвижная дверная система
+      <strong class="font-medium text-anthracite">TSS 72</strong>. Размеры створок, вес и другие
+      параметры на официальной странице не опубликованы — если проект требует панорамного портала,
+      запрашивайте технические данные у переработчика. Для террас и больших дверей также стоит
+      посмотреть складные и подъёмно-сдвижные решения у других производителей.
+    </p>
+  </section>
+
+  <section id="facades">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">5. Холодные системы, фасады и спецрешения</h2>
+    <p class="mt-4">
+      <strong class="font-medium text-anthracite">Холодные системы и балконы.</strong> У ALUTECH —
+      ALT C43 и ALT C48 (43 и 48 мм, заполнение до 26 и 28 мм), балконные и витражные ALT 100,
+      ALT 100P, раздвижная ALT VC65 (Uf ≥ 1,35, R₀ = 1,06, звукоизоляция до 48 дБ). У ТАТПРОФ —
+      холодные окна и витражи TWS 45, двери TDS 45 и балконная линейка «СОКОЛ» МП-640 с
+      модификациями МП-640 2.0 и МП-640 ДВ.
+    </p>
+    <p class="mt-3">
+      <strong class="font-medium text-anthracite">Фасады.</strong> ALUTECH предлагает светопрозрачные
+      ALT F50 и ALT F60 (видимая ширина 50 и 60 мм, Uf ≥ 0,6–1,8 и ≥ 0,65, варианты SG, SSG, TT, HC,
+      HL/VL, RC, SA, FW, RW, SKL50, огнестойкость EI60, сейсмостойкость до 9 баллов), модульные
+      ALT EF65 и ALT EF100, навесной вентилируемый фасад ALT150 (высота до 150 м, утепление до 300 мм),
+      а также противопожарные ALT W72 FR и ALT FR76 (EIW 30–60). У ТАТПРОФ — стоечно-ригельные
+      TFS 50 и огнестойкая TFS 50FR, оконные створки TWS 50 для встройки в TFS 50, фасады «СОКОЛ»
+      МП-40 и МП-50, противопожарные двери и перегородки ТПТ-65, солнцезащитные ламели ТП-50400 и
+      зенитные фонари ТПСК-60500.
+    </p>
+    <p class="mt-3">
+      <strong class="font-medium text-anthracite">Инженерная поддержка.</strong> У ALUTECH —
+      сертификация ISO 9001:2015 и ISO 14001:2015, испытания по EN 14351-1, обучение и шоурум;
+      по данным дилеров, используется ПО AluPRO (разработка ORGADATA). У ТАТПРОФ — каталоги и АТР,
+      технический портал kb.tatprof.ru, более 100 RFA-семейств Revit по данным раздела «Архитекторам»,
+      ПО TATPROF 3D, «ПрофСтрой 4», LogiKal и BIM-решения.
+    </p>
+  </section>
+
+  <section id="choose">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">6. Что выбрать под задачу</h2>
+    <div class="mt-6 overflow-x-auto rounded-md border border-mist">
+      <table class="w-full min-w-[720px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Задача</th>
+            <th class="px-4 py-3 font-semibold">Кому больше подходит</th>
+            <th class="px-4 py-3 font-semibold">Что смотреть</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Квартира или дом, стандартные окна</td>
+            <td class="px-4 py-3">Оба варианта; чаще решают цена, сроки и переработчик</td>
+            <td class="px-4 py-3">ALUTECH — W62 / W72 / W77; ТАТПРОФ — TWS 65 / TWS 72 / HI</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Панорамные окна и большие створки</td>
+            <td class="px-4 py-3">ALUTECH: больше опубликованных ограничений и вариантов</td>
+            <td class="px-4 py-3">ALT W72 / W77, W72 HD; у ТАТПРОФ — TWS 72 и запрос параметров у переработчика</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Терраса, портал, подъёмно-сдвижные двери</td>
+            <td class="px-4 py-3">ALUTECH: три портальные системы с параметрами</td>
+            <td class="px-4 py-3">ALT SL130 / SL160 / BF73; у ТАТПРОФ — TSS 72 с уточнением возможностей</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Суровый климат, холодные регионы</td>
+            <td class="px-4 py-3">ТАТПРОФ: ТПТ 95 и TWS 72 HI; у ALUTECH — W77 и SL160 / SL130</td>
+            <td class="px-4 py-3">ТПТ 95, TWS 72 HI, ALT W77 W; запросить теплотехнический расчёт</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Холодный балкон</td>
+            <td class="px-4 py-3">Оба варианта; важнее доступность системы и цена</td>
+            <td class="px-4 py-3">ALUTECH — C43 / C48 / 100 / 100P / VC65; ТАТПРОФ — TWS 45, МП-640</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Фасад коммерческого здания</td>
+            <td class="px-4 py-3">ALUTECH: шире выбор вариантов и модульных фасадов; ТАТПРОФ: сильная база для проектировщиков</td>
+            <td class="px-4 py-3">ALT F50 / F60 / EF65 / EF100 / ALT150; TFS 50 / TFS 50FR</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Противопожарные конструкции</td>
+            <td class="px-4 py-3">Зависит от проекта и требуемого предела огнестойкости</td>
+            <td class="px-4 py-3">ALUTECH — ALT W72 FR / ALT FR76; ТАТПРОФ — TFS 50FR / ТПТ-65</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4">
+      Если вам важнее «найти профиль поближе и подешевле» в регионе — чаще смотрят в сторону
+      ТАТПРОФ с его дилерской сетью. Если нужен максимально широкий выбор порталов, фасадных
+      вариантов и опубликованных характеристик — сильнее выглядит ALUTECH. В Москве и МО
+      доступность обеих систем зависит от конкретного переработчика, поэтому сравнивайте сметы
+      и сроки, а не только бренд.
+    </p>
+  </section>
+
+  <section id="check">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">7. Что проверить перед заказом</h2>
+    <ul class="mt-4 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Конкретная серия и год каталога.</strong> В договоре должны быть указаны профиль, фурнитура, стеклопакет, цвет и тип покрытия, уплотнения, усиление и монтаж. Для ТАТПРОФ отдельно проверяйте, актуальна ли предложенная серия.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Документы, а не таблицы с сайтов.</strong> Запрашивайте актуальный каталог, АТР и протоколы испытаний по теплу, звуку и огнестойкости. Особенно это важно для ТАТПРОФ, где числовые характеристики на открытых страницах почти не публикуются.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Переработчик.</strong> Сравнивайте не только профиль, но и компанию, которая собирает и монтирует окна: опыт, объекты, отзывы, гарантию и условия сервиса. У ALUTECH и ТАТПРОФ итоговое качество зависит от переработчика.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Комплектация под задачу.</strong> Для шумного проспекта важен стеклопакет и монтаж, для холодного климата — теплотехника и утепление примыканий, для большой створки — фурнитура и усиление. Не переплачивайте за серию, если задача решается более простой.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">Сроки и логистика.</strong> У ALUTECH производство находится в Беларуси и Ленинградской области, у ТАТПРОФ — в Набережных Челнах. Для объекта в Москве и МО уточняйте сроки изготовления и доставки у переработчика заранее.</span></li>
+    </ul>
+    <p class="mt-4">
+      Мы не продаём ALUTECH и ТАТПРОФ, но работаем с системами
+      <a href="/systems/alroks/" class="text-bronze underline">АЛРОКС</a>,
+      <a href="/systems/krauss/" class="text-bronze underline">KRAUSS</a> и
+      <a href="/systems/vidnal/" class="text-bronze underline">VIDNAL</a>. Если вы сравниваете
+      варианты и хотите понять, где можно сэкономить без потери качества, оставьте заявку —
+      подберём 2–3 решения под ваш объект и подготовим расчёт.
+    </p>
+  </section>
+</ArticleLayout>
