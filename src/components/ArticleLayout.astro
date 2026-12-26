@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from './Section.astro';
+import CTA from './CTA.astro';
+import { site } from '../lib/site';
+
+interface TocItem {
+  href: string;
+  label: string;
+}
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface SourceItem {
+  label: string;
+  url: string;
+  note?: string;
+}
+
+interface Props {
+  path: string;
+  title: string;
+  description: string;
+  category: string;
+  dateISO: string;
+  dateLabel: string;
+  readingTime: string;
+  image: string;
+  imageAlt: string;
+  lead: string;
+  breadcrumbLabel: string;
+  toc: TocItem[];
+  faq?: FaqItem[];
+  faqTitle?: string;
+  sources?: SourceItem[];
+  sourcesNote?: string;
+}
+
+const {
+  path,
+  title,
+  description,
+  category,
+  dateISO,
+  dateLabel,
+  readingTime,
+  image,
+  imageAlt,
+  lead,
+  breadcrumbLabel,
+  toc,
+  faq = [],
+  faqTitle = 'Частые вопросы',
+  sources = [],
+  sourcesNote,
+} = Astro.props;
+
+const pageUrl = new URL(path, site.url).href;
+const imageUrl = new URL(image, site.url).href;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Блог', item: `${site.url}/blog/` },
+    { '@type': 'ListItem', position: 3, name: breadcrumbLabel, item: pageUrl },
+  ],
+};
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  image: imageUrl,
+  datePublished: dateISO,
+  dateModified: dateISO,
+  inLanguage: 'ru',
+  author: { '@type': 'Organization', name: site.brand },
+  publisher: { '@type': 'Organization', name: site.brand },
+  mainEntityOfPage: pageUrl,
+};
+
+const schema: Record<string, unknown>[] = [breadcrumbSchema, articleSchema];
+
+if (faq.length > 0) {
+  schema.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  });
+}
+---
+
+<Base path={path} title={title} description={description} type="article" schema={schema}>
+  <Section variant="paper" padding="lg">
+    <nav class="text-xs text-graphite-soft" aria-label="Хлебные крошки">
+      <a href="/" class="hover:text-bronze">Главная</a>
+      <span class="mx-2" aria-hidden="true">/</span>
+      <a href="/blog/" class="hover:text-bronze">Блог</a>
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span class="text-graphite">{breadcrumbLabel}</span>
+    </nav>
+
+    <p class="eyebrow mt-8">Блог · {category}</p>
+    <h1 class="mt-3 max-w-4xl text-4xl font-semibold tracking-tight md:text-5xl">
+      {title}
+    </h1>
+    <p class="mt-5 max-w-3xl text-base leading-relaxed text-graphite">
+      {lead}
+    </p>
+
+    <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-graphite-soft">
+      <span>{site.brand}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={dateISO}>{dateLabel}</time>
+      <span aria-hidden="true">·</span>
+      <span>{readingTime} чтения</span>
+      <span aria-hidden="true">·</span>
+      <span>Данные проверены {dateLabel}</span>
+    </div>
+
+    <div class="mt-8 overflow-hidden rounded-md border border-mist">
+      <img
+        src={image}
+        alt={imageAlt}
+        class="aspect-[16/8] w-full object-cover"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+
+    {toc.length > 0 && (
+      <nav class="mt-10 max-w-[860px] rounded-md border border-mist bg-cream p-5" aria-label="Содержание статьи">
+        <p class="text-xs font-semibold uppercase tracking-widest text-graphite-soft">Содержание</p>
+        <ul class="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+          {toc.map((item) => (
+            <li>
+              <a href={item.href} class="text-graphite hover:text-bronze">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <article class="mt-12 max-w-[860px] space-y-12 text-sm leading-relaxed text-graphite">
+      <slot />
+    </article>
+
+    {faq.length > 0 && (
+      <section id="faq" class="mt-12 max-w-[860px]">
+        <h2 class="text-2xl font-semibold tracking-tight text-anthracite">{faqTitle}</h2>
+        <div class="mt-6 divide-y divide-mist border-y border-mist">
+          {faq.map((item) => (
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-medium text-anthracite">
+                {item.q}
+                <span class="mt-0.5 text-bronze transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-graphite">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {sources.length > 0 && (
+      <section id="sources" class="mt-12 max-w-[860px]">
+        <h2 class="text-lg font-semibold text-anthracite">Источники и дата проверки</h2>
+        {sourcesNote && (
+          <p class="mt-3 text-xs leading-relaxed text-graphite-soft">{sourcesNote}</p>
+        )}
+        <ul class="mt-3 space-y-1.5 text-xs break-words">
+          {sources.map((item) => (
+            <li>
+              <a
+                href={item.url}
+                class="text-bronze underline"
+                target={item.url.startsWith('http') ? '_blank' : undefined}
+                rel={item.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+              >
+                {item.label}
+              </a>
+              {item.note && <span class="text-graphite-soft"> — {item.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </Section>
+
+  <CTA />
+</Base>

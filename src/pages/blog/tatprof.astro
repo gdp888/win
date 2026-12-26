@@ -1,0 +1,334 @@
+---
+import ArticleLayout from '../../components/ArticleLayout.astro';
+
+const faq = [
+  {
+    q: 'ТАТПРОФ — что это за производитель?',
+    a: 'АО «ТАТПРОФ» — российский производитель алюминиевого профиля из Набережных Челнов (Татарстан). По данным официального сайта, компания работает более 35 лет, выпускает 5 000 тонн профиля в месяц, занимает около 20% российского рынка и развивает сеть из 50+ дилеров в России и СНГ. Производство полного цикла: литьё, прессование, покраска, анодирование и упаковка.',
+  },
+  {
+    q: 'Какие оконные серии ТАТПРОФ актуальны?',
+    a: 'В актуальном каталоге на официальном сайте представлены тёплые окна TWS 65, TWS 72 (исполнения «Стандарт» и HI), ТПТ 95, тёплые створки TWS 50 для витражей TFS 50 и холодные окна/витражи TWS 45. У дилеров и в документации встречаются старые обозначения — ТП-78 ЭФ, ТП-50300, ТПТ-95В, TDS 40 NI и другие; их наличие и актуальность стоит уточнять у переработчика.',
+  },
+  {
+    q: 'Чем отличаются TWS 65 и TWS 72?',
+    a: 'TWS 65 производитель позиционирует для окон с повышенными требованиями к тепло- и звукоизоляции, коммерческой застройки и «французских балконов». TWS 72 — более универсальная система: по официальной странице она рассчитана на заполнение толщиной 30–56 мм, витражи в проём до 5 м, скрытые и вентиляционные створки; есть исполнение HI (High Insulation) с вставкой из материала низкой теплопроводности.',
+  },
+  {
+    q: 'Что такое TWS 72 HI?',
+    a: 'HI (High Insulation) — исполнение тёплой оконной системы TWS 72 с термовставкой из материала низкой теплопроводности. По описанию производителя, оно предназначено для объектов с повышенными требованиями к теплоизоляции. Конкретные значения сопротивления теплопередаче и ширину термовставки на открытой странице производитель не публикует — запрашивайте каталог, АТР и протоколы испытаний.',
+  },
+  {
+    q: 'Какая серия ТАТПРОФ подходит для балкона?',
+    a: 'Для неотапливаемого балкона или лоджии обычно берут холодные системы: балконную линейку «СОКОЛ» МП-640 и её модификации (МП-640 2.0, МП-640 ДВ) либо холодные окна TWS 45. Если балкон утепляется, присоединяется к комнате или там планируется рабочее место, нужна тёплая система с терморазрывом — TWS 65 или TWS 72, а также утепление парапета и грамотная вентиляция.',
+  },
+  {
+    q: 'Почему в интернете разные цифры по глубине и терморазрыву ТАТПРОФ?',
+    a: 'На открытых страницах tatprof.ru числовые характеристики (глубина, ширина термовставки, сопротивление теплопередаче, звукоизоляция) почти не публикуются — они содержатся в PDF-каталогах, АТР и технической базе знаний. Дилеры нередко указывают цифры по-своему: например, для TWS 72 называют глубину 72/80 мм и термовставку 34 мм, но это неофициальные данные. Перед проектированием сверяйтесь с актуальной документацией производителя.',
+  },
+  {
+    q: 'Вы продаёте ТАТПРОФ?',
+    a: 'Нет. Мы работаем с профильными системами АЛРОКС, KRAUSS (Краус) и VIDNAL (Виднал). Обзор ТАТПРОФ подготовлен, чтобы помочь разобраться в линейке и сравнить её с другими системами. Если вы рассматриваете ТАТПРОФ, можем подобрать аналог под ваш объект, сравнить характеристики и подготовить расчёт.',
+  },
+];
+
+const toc = [
+  { href: '#about', label: '1. Коротко о производителе' },
+  { href: '#catalog', label: '2. Каталог систем ТАТПРОФ' },
+  { href: '#warm', label: '3. Тёплые окна и двери' },
+  { href: '#cold', label: '4. Холодные системы и балконы' },
+  { href: '#facades', label: '5. Фасады и специальные системы' },
+  { href: '#pros-cons', label: '6. Сильные и слабые стороны' },
+  { href: '#compare', label: '7. Сравнение с нашими системами' },
+  { href: '#faq', label: '8. Частые вопросы' },
+];
+
+const sources = [
+  { label: 'tatprof.ru — официальный сайт ТАТПРОФ', url: 'https://tatprof.ru/' },
+  { label: 'tatprof.ru — О компании', url: 'https://tatprof.ru/about/' },
+  { label: 'tatprof.ru — раздел «Архитекторам»: каталог систем и документация', url: 'https://tatprof.ru/architects' },
+  { label: 'tatprof.ru — оконная система TWS 72', url: 'https://tatprof.ru/products/arkhitekturnaya-sistema/tws-72' },
+  { label: 'tatprof.ru — оконная система TWS 65', url: 'https://tatprof.ru/products/arkhitekturnaya-sistema/tws-65/' },
+  { label: 'tatprof.ru — дверная система TDS 45', url: 'https://tatprof.ru/products/arkhitekturnaya-sistema/tds-45/' },
+  { label: 'tatprof.ru — программное обеспечение', url: 'https://tatprof.ru/software' },
+  { label: 'aluminas.ru — профиль компании в Алюминиевой ассоциации', url: 'https://www.aluminas.ru/association/the-registry/tatprof', note: 'упоминается 1990 год основания' },
+  { label: 'tat-pro.ru — ТП-78 ЭФ у дилера', url: 'https://tat-pro.ru/catalog/tp-78-ef', note: 'пример старой/дилерской серии' },
+];
+---
+
+<ArticleLayout
+  path="/blog/tatprof/"
+  title="Алюминиевые профильные системы ТАТПРОФ: обзор серий TWS, TDS, TFS и балконных систем"
+  description="Обзор алюминиевых профильных систем ТАТПРОФ (Набережные Челны): тёплые окна TWS 65 и TWS 72 / HI, ТПТ 95, двери TDS 45 / 65 / 72, порталы TSS 72, фасады TFS 50 и TFS 50FR, балконные системы МП-640. Что известно официально, что уточнять у дилера."
+  category="Обзор профильной системы"
+  dateISO="2026-12-26"
+  dateLabel="26 декабря 2026"
+  readingTime="9 мин"
+  image="/images/service-facades.jpg"
+  imageAlt="Алюминиевые профильные системы ТАТПРОФ в фасадном остеклении"
+  lead="ТАТПРОФ — один из крупнейших российских производителей алюминиевого профиля, знакомый заказчикам по оконным сериям TWS и балконным системам МП-640. Разбираем актуальный каталог, честно отделяем официальные данные от дилерских и показываем, с какими системами его сравнить. Мы не продаём ТАТПРОФ — работаем с АЛРОКС, KRAUSS и VIDNAL, поэтому обзор независимый."
+  breadcrumbLabel="ТАТПРОФ"
+  toc={toc}
+  faq={faq}
+  faqTitle="8. Частые вопросы о ТАТПРОФ"
+  sources={sources}
+  sourcesNote="Данные проверены 26.12.2026 по официальному сайту ТАТПРОФ и открытым страницам Алюминиевой ассоциации. Числовые теплотехнические и звуковые характеристики на открытых страницах производителя не публикуются — их нужно запрашивать в актуальных каталогах, АТР и протоколах испытаний. Дилерские цифры (например, глубина 72/80 мм и термовставка 34 мм для TWS 72) не являются официальными."
+>
+  <section id="about">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">1. Коротко о производителе</h2>
+    <p class="mt-4">
+      АО «ТАТПРОФ» — российский экструзионный производитель алюминиевого профиля из Набережных Челнов
+      (Республика Татарстан). На сайте компании история отсчитывается с 1989 года; в реестре Алюминиевой
+      ассоциации указан 1990 год — расхождение в один год не меняет сути: производитель работает более 35 лет.
+    </p>
+    <p class="mt-3">
+      По официальным данным ТАТПРОФ, компания выпускает 5 000 тонн алюминиевого профиля в месяц, занимает
+      около 20% российского рынка и развивает сеть из 50+ дилеров в России и СНГ. Производство замкнутого
+      цикла: литьё, прессование, покраска, анодирование, упаковка. Также на сайте заявлена собственная
+      архитектурная система и широкая техническая поддержка проектировщиков.
+    </p>
+    <p class="mt-3">
+      Важно понимать: ТАТПРОФ производит именно профиль, а готовые окна, двери и фасады из него собирают
+      переработчики и дилеры. Поэтому итоговое качество конструкции зависит не только от марки профиля,
+      но и от переработчика, фурнитуры, стеклопакета, герметизации и монтажа. При заказе фиксируйте
+      конкретную серию, комплектацию и гарантийные условия в договоре.
+    </p>
+  </section>
+
+  <section id="catalog">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">2. Каталог систем ТАТПРОФ</h2>
+    <p class="mt-4">
+      Актуальный каталог на официальном сайте построен вокруг оконных, дверных и фасадных линеек
+      TWS, TDS, TSS, TFS, специальных систем ТПТ и линейки «СОКОЛ» (МП). Ниже — основные серии,
+      которые встречаются в проектах; часть старых обозначений всё ещё ходит у дилеров и в документации.
+    </p>
+
+    <div class="mt-6 overflow-x-auto rounded-md border border-mist">
+      <table class="w-full min-w-[820px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Серия</th>
+            <th class="px-4 py-3 font-semibold">Тип</th>
+            <th class="px-4 py-3 font-semibold">Что известно официально</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">TWS 65</td>
+            <td class="px-4 py-3">Тёплое окно</td>
+            <td class="px-4 py-3">Для окон с повышенными требованиями к тепло- и звукоизоляции; коммерческая застройка; встраивание балконных ограждений («французский балкон»)</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">TWS 72 / TWS 72 HI</td>
+            <td class="px-4 py-3">Тёплое окно</td>
+            <td class="px-4 py-3">Заполнение 30–56 мм; исполнение HI с термовставкой из материала низкой теплопроводности; витражи в проём до 5 м; скрытые и вентиляционные створки; «Европаз V.01»</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ТПТ 95</td>
+            <td class="px-4 py-3">Тёплые окна и двери</td>
+            <td class="px-4 py-3">Для регионов с крайне низкими температурами; заявлена максимальная степень теплоизоляции</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">TWS 50</td>
+            <td class="px-4 py-3">Оконные створки для витражей</td>
+            <td class="px-4 py-3">Встраиваются в витражную систему TFS 50</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">TWS 45</td>
+            <td class="px-4 py-3">Холодные окна и витражи</td>
+            <td class="px-4 py-3">Без терморазрыва: окна, витражи, входные группы</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">TDS 45</td>
+            <td class="px-4 py-3">Холодные двери</td>
+            <td class="px-4 py-3">Монтажная глубина 45 мм, фальцлюфт 25 мм, заполнение 4–24 мм (в FAQ сайта — 4–28 мм); накладные и роликовые петли</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">TDS 65 / TDS 72</td>
+            <td class="px-4 py-3">Тёплые двери</td>
+            <td class="px-4 py-3">Дверные системы с монтажной глубиной 65 и 72 мм</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">TSS 72</td>
+            <td class="px-4 py-3">Подъёмно-сдвижные двери</td>
+            <td class="px-4 py-3">Термоизолированная портальная система</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">TFS 50 / TFS 50FR</td>
+            <td class="px-4 py-3">Стоечно-ригельные фасады</td>
+            <td class="px-4 py-3">TFS 50 — светопрозрачный фасад; TFS 50FR — исполнение с повышенными требованиями к огнестойкости</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ТПТ-65</td>
+            <td class="px-4 py-3">Противопожарные двери и перегородки</td>
+            <td class="px-4 py-3">Специальная система для противопожарных конструкций</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ТП-50400 / ТПСК-60500</td>
+            <td class="px-4 py-3">Солнцезащита и зенитные фонари</td>
+            <td class="px-4 py-3">Солнцезащитные ламели и зенитные фонари</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="mt-4">
+      Отдельная линейка — «СОКОЛ»: фасадные системы МП-40 и МП-50, офисные перегородки МП-500,
+      окна и двери с терморазрывом МП-65 и МП-65 ДВ, балконные системы МП-640, МП-640 2.0 и
+      МП-640 ДВ (в дилерских каталогах встречается название «МП-640 Provedal»).
+    </p>
+    <p class="mt-3">
+      Старые и дилерские обозначения — ТП-78 ЭФ, ТП-50300, ТПТ-95В, TDS 40 NI, TWS 45 NI, TWS 58,
+      TWS 60 и другие — в актуальном списке систем на странице «Архитекторам» отсутствуют. Часть из них
+      ещё встречается в BIM-библиотеке Revit и проектной документации. Если вам предлагают такую серию,
+      уточняйте у переработчика год каталога, статус серии и конкретные характеристики.
+    </p>
+  </section>
+
+  <section id="warm">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">3. Тёплые окна и двери</h2>
+    <p class="mt-4">
+      Основу тёплой линейки составляют три оконные системы и двери:
+    </p>
+    <ul class="mt-4 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">TWS 65</strong> — базовая тёплая система для коммерческой застройки и жилых объектов с повышенными требованиями к тепло- и звукоизоляции. Производитель отдельно отмечает возможность встраивания балконных ограждений — так называемый «французский балкон».</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">TWS 72 и TWS 72 HI</strong> — универсальная тёплая серия. Официально заявлено заполнение толщиной 30–56 мм, витражи в проём до 5 м, скрытые и вентиляционные створки, профиль створки с фурнитурным пазом от ПВХ-систем («Европаз V.01») и шарнирные закладные для нестандартных форм. Исполнение HI предполагает термовставку из материала низкой теплопроводности.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ТПТ 95</strong> — решение для регионов с крайне низкими температурами. Производитель позиционирует его как систему с максимальной теплоизоляцией для окон и дверей.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">TDS 65 и TDS 72</strong> — тёплые входные и тамбурные двери с монтажной глубиной 65 и 72 мм. Для холодных входных групп предназначена TDS 45.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">TSS 72</strong> — термоизолированная подъёмно-сдвижная дверная система для панорамных выходов на террасу, в сад и на балкон.</span></li>
+    </ul>
+    <p class="mt-4">
+      На открытых страницах производителя нет точных значений сопротивления теплопередаче,
+      звукоизоляции и ширины термовставки. Дилеры иногда приводят для TWS 72 глубину 72/80 мм и
+      термовставку 34 мм, но эти цифры не подтверждены официальной страницей. Для проекта запрашивайте
+      актуальный каталог, АТР (архитектурно-техническое решение) и протоколы испытаний конкретной серии.
+    </p>
+  </section>
+
+  <section id="cold">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">4. Холодные системы и балконы</h2>
+    <p class="mt-4">
+      Холодные системы ТАТПРОФ не имеют терморазрыва и рассчитаны на неотапливаемые помещения:
+      балконы, лоджии, террасы, тамбуры, технические и коммерческие объекты.
+    </p>
+    <ul class="mt-4 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">TWS 45</strong> — холодные окна, витражи и входные группы. Подходит, когда нужна защита от ветра, осадков и пыли, а не теплоизоляция.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">TDS 45</strong> — холодная дверная система: монтажная глубина 45 мм, фальцлюфт 25 мм, заполнение 4–24 мм по основному описанию (в FAQ на сайте указано 4–28 мм — это расхождение самого производителя).</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">МП-640 / МП-640 2.0 / МП-640 ДВ</strong> — балконное остекление линейки «СОКОЛ»: раздвижные и распашные решения для балконов и лоджий.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">МП-500</strong> — офисные перегородки; <strong class="font-medium text-anthracite">МП-65 и МП-65 ДВ</strong> — окна и двери с терморазрывом для проектов, где нужна бюджетная тёплая альтернатива.</span></li>
+    </ul>
+    <p class="mt-4">
+      Если балкон присоединяется к комнате, утепляется или используется круглый год, холодная система
+      не подойдёт: понадобится тёплый профиль с терморазрывом, многокамерный стеклопакет, утепление
+      парапета и продуманная вентиляция. Подробнее — в отдельной статье об остеклении балкона.
+    </p>
+  </section>
+
+  <section id="facades">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">5. Фасады и специальные системы</h2>
+    <p class="mt-4">
+      Для коммерческих объектов ТАТПРОФ предлагает:
+    </p>
+    <ul class="mt-4 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">TFS 50</strong> — классическая стоечно-ригельная фасадная система; в неё встраиваются оконные створки TWS 50.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">TFS 50FR</strong> — огнестойкое исполнение фасада с противопожарным поясом; на сайте упоминаются протоколы испытаний межэтажных поясов.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">МП-40 / МП-50</strong> — фасадные системы линейки «СОКОЛ»; <strong class="font-medium text-anthracite">МП-500</strong> — офисные перегородки.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ТПТ-65</strong> — противопожарные двери и перегородки; <strong class="font-medium text-anthracite">ТП-50400</strong> — солнцезащитные ламели; <strong class="font-medium text-anthracite">ТПСК-60500</strong> — зенитные фонари.</span></li>
+    </ul>
+    <p class="mt-4">
+      Инженерная поддержка — сильная сторона ТАТПРОФ: на сайте доступны каталоги PDF и АТР,
+      технический портал kb.tatprof.ru с библиотеками блоков, сертификатами и протоколами, а также
+      BIM-библиотека Revit (по данным раздела «Архитекторам» — более 100 RFA-семейств).
+      Для расчётов используются TATPROF 3D, «ПрофСтрой 4», LogiKal и BIM-решения.
+    </p>
+  </section>
+
+  <section id="pros-cons">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">6. Сильные и слабые стороны ТАТПРОФ</h2>
+    <h3 class="mt-5 text-lg font-semibold text-anthracite">Сильные стороны</h3>
+    <ul class="mt-3 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Собственное производство полного цикла и большой масштаб: по данным компании — 5 000 тонн профиля в месяц и около 20% рынка. Профиль широко представлен у переработчиков, его легче найти в регионах.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Широкая линейка: от холодных балконных систем и тёплых окон до порталов, стоечно-ригельных и огнестойких фасадов, противопожарных и специальных конструкций.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Есть решения для сурового климата — ТПТ 95 и исполнение TWS 72 HI; для коммерческих объектов — TFS 50FR с огнестойким исполнением.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Хорошая техническая база для проектировщиков: каталоги, АТР, kb.tatprof.ru, Revit-семейства, ПО TATPROF 3D и «ПрофСтрой».</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Профиль сертифицирован по ГОСТ 22233-2018 — в открытых источниках встречается сертификат № POCC RU.CT64.H01373 с широким перечнем серий, актуальность стоит сверять у производителя.</span></li>
+    </ul>
+    <h3 class="mt-6 text-lg font-semibold text-anthracite">На что обратить внимание</h3>
+    <ul class="mt-3 space-y-2.5">
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>На открытых страницах производителя мало числовых характеристик: глубина, ширина термовставки, сопротивление теплопередаче и звукоизоляция лежат в PDF-каталогах и АТР. Дилерские таблицы могут расходиться с официальными данными.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Путаница в обозначениях: актуальные TWS / TDS / TSS / TFS / ТПТ соседствуют со старыми ТПТ, МП, ТП и дилерскими индексами NI, ЭФ, В. В договоре должна быть зафиксирована конкретная серия и год каталога.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>ТАТПРОФ отвечает за профиль, а готовое изделие и гарантию даёт переработчик. Сравнивайте не только бренд профиля, но и переработчика, фурнитуру, стеклопакет и монтажную бригаду.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Публичных сроков гарантии на профиль на открытых страницах не найдено — уточняйте условия у производителя или дилера.</span></li>
+      <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Широкий каталог без грамотного подбора — риск переплатить за лишние характеристики или, наоборот, выбрать холодную TWS 45 там, где нужна тёплая TWS 65.</span></li>
+    </ul>
+  </section>
+
+  <section id="compare">
+    <h2 class="text-2xl font-semibold tracking-tight text-anthracite">7. Сравнение с системами, с которыми работаем мы</h2>
+    <p class="mt-4">
+      Мы не продаём ТАТПРОФ, но помогаем сравнить её с системами АЛРОКС, KRAUSS и VIDNAL.
+      Ниже — ориентиры по задачам; конкретную серию подбираем после замера и расчёта.
+    </p>
+    <div class="mt-6 overflow-x-auto rounded-md border border-mist">
+      <table class="w-full min-w-[820px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Задача</th>
+            <th class="px-4 py-3 font-semibold">ТАТПРОФ</th>
+            <th class="px-4 py-3 font-semibold">АЛРОКС</th>
+            <th class="px-4 py-3 font-semibold">KRAUSS</th>
+            <th class="px-4 py-3 font-semibold">VIDNAL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Тёплые окна для дома</td>
+            <td class="px-4 py-3">TWS 65 / TWS 72 / ТПТ 95</td>
+            <td class="px-4 py-3"><a href="/systems/alroks/" class="text-bronze underline">АЛРОКС 65 / 72 / 83</a></td>
+            <td class="px-4 py-3"><a href="/systems/krauss/" class="text-bronze underline">KRWD-64 / 71 / 71HI</a></td>
+            <td class="px-4 py-3"><a href="/systems/vidnal/" class="text-bronze underline">V60 W / V68 / V72 W</a></td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Холодный балкон и лоджия</td>
+            <td class="px-4 py-3">МП-640 / TWS 45</td>
+            <td class="px-4 py-3">АЛРОКС 45 / 640</td>
+            <td class="px-4 py-3">KRB-35 / KRWD-45</td>
+            <td class="px-4 py-3">VP 03 / VP 04</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Входные двери</td>
+            <td class="px-4 py-3">TDS 65 / TDS 72 / TDS 45</td>
+            <td class="px-4 py-3">АЛРОКС 65 / 72</td>
+            <td class="px-4 py-3">KRD-40 / KRD-77HI</td>
+            <td class="px-4 py-3">V60 D / V72 D</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Терраса и широкий проём</td>
+            <td class="px-4 py-3">TSS 72</td>
+            <td class="px-4 py-3">АЛРОКС 157</td>
+            <td class="px-4 py-3">KRLS-64 / KRLS-160HI</td>
+            <td class="px-4 py-3">HS157</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Фасады и витражи</td>
+            <td class="px-4 py-3">TFS 50 / TFS 50FR / TWS 50</td>
+            <td class="px-4 py-3">АЛРОКС 500 / 92</td>
+            <td class="px-4 py-3">KRF-40 / KRF-50 / KREF-92 / 96 SG</td>
+            <td class="px-4 py-3">F50 SR / RR / STR / KR / E15</td>
+          </tr>
+          <tr class="border-t border-mist align-top">
+            <td class="px-4 py-3 font-medium text-anthracite">Офисные перегородки</td>
+            <td class="px-4 py-3">МП-500</td>
+            <td class="px-4 py-3">АЛРОКС 440 / 740</td>
+            <td class="px-4 py-3">KRWD-45 / 740</td>
+            <td class="px-4 py-3">VP 14</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-4">
+      Хотите сравнить ТАТПРОФ с нашими системами по конкретному объекту — оставьте заявку,
+      подготовим расчёт и предложим 2–3 варианта под задачу и бюджет.
+    </p>
+  </section>
+</ArticleLayout>
