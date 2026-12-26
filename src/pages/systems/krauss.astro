@@ -1,0 +1,420 @@
+---
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import Button from '../../components/Button.astro';
+import CTA from '../../components/CTA.astro';
+import { site } from '../../lib/site';
+
+const stats = [
+  { value: '2006', label: 'год основания завода «Астэк-МТ»' },
+  { value: '40 000 т', label: 'алюминиевого профиля в год' },
+  { value: '2 500', label: 'матриц в год' },
+  { value: '1 200', label: 'сотрудников на производстве' },
+];
+
+const series = [
+  {
+    name: 'KRWD-45',
+    type: 'Холодная оконно-дверная',
+    depth: 'Рама 45 мм, створка 53 мм',
+    glazing: '1–28 мм',
+    features: 'Без терморазрыва; окна, двери, тамбуры, перегородки, витрины; фурнитура «под Европаз», окраска по RAL',
+  },
+  {
+    name: 'KRWD-64',
+    type: 'Тёплая оконно-дверная',
+    depth: 'Рама 64 мм, створка 72 мм',
+    glazing: '4–47 мм',
+    features: 'Две полиамидные термовставки; фурнитура «под Европаз»; окраска по RAL. По данным дилеров — R до 0,66 м²·°C/Вт',
+  },
+  {
+    name: 'KRWD-71',
+    type: 'Тёплая оконно-дверная',
+    depth: 'Рама 71 мм, створка 79 мм',
+    glazing: '11–54 мм с шагом 1 мм',
+    features: 'Две термовставки из армированного стекловолокном полиамида; видимая часть окна 26/32/38/44/50 мм, двери 45 мм. У дилеров — R до 0,76 м²·°C/Вт',
+  },
+  {
+    name: 'KRWD-71HI',
+    type: 'Тёплая повышенной теплоизоляции',
+    depth: 'Рама 71 мм, створка 79 мм',
+    glazing: 'По техкаталогу',
+    features: 'Вкладыши и термомосты; есть протокол испытаний. По данным дилеров — R до 1,01 м²·°C/Вт, воздух- и водопроницаемость класс Б, звукоизоляция класс А',
+  },
+  {
+    name: 'KRLS-64',
+    type: 'Тёплая подъёмно-сдвижная',
+    depth: 'Рама 140 мм (2 рельса) / 216 мм (3 рельса), створка 64 мм',
+    glazing: '4–47 мм',
+    features: 'Видимая часть 52,7 / 140,4 мм; фурнитура G-U, Fornax, Sigenia, Fapim, Giesse, Sobinco; окраска RAL, DECOR, анодирование',
+  },
+  {
+    name: 'KRF-50',
+    type: 'Стоечно-ригельная фасадная',
+    depth: 'Лицевая ширина 50 мм; стойки 47–227 мм, ригели 7–153 мм; монтажная глубина 47–147 мм',
+    glazing: '4–48 мм (по описанию производителя)',
+    features: 'Сплав 6063 Т6; стоечно-ригельная и ригель-ригельная схемы, угловые адаптеры; анодирование или окраска по RAL',
+  },
+  {
+    name: 'KRB-35',
+    type: 'Холодная балконная',
+    depth: 'Монтажная ширина 35 мм',
+    glazing: 'По техкаталогу',
+    features: 'Фурнитурный паз «Евро 4» под фурнитуру ROTO, FAPIM и других производителей; классическая или модульная сборка; окраска по RAL',
+  },
+  {
+    name: 'KRF-40',
+    type: 'Фасадная',
+    depth: 'По каталогу (дилеры указывают 40 мм)',
+    glazing: 'По каталогу',
+    features: 'Есть техкаталог и протокол испытаний; подробные параметры уточняются в каталоге производителя',
+  },
+];
+
+const specialSeries = [
+  {
+    name: 'KRD-40',
+    text: 'Холодная дверная система для дверей, тамбурных конструкций, перегородок и витрин. Технические характеристики — в каталоге производителя.',
+  },
+  {
+    name: 'KRD-77HI',
+    text: 'Тёплая дверная серия KRAUSS PREMIUM. Есть техкаталог и техплакат; числовые параметры уточняются в документации производителя.',
+  },
+  {
+    name: 'KRLS-160HI',
+    text: 'Флагманская подъёмно-сдвижная система KRAUSS PREMIUM, представленная в 2024 году, для широких проёмов и террас.',
+  },
+  {
+    name: 'KRWD-45 FS / 64 FS / 71 FS / 71HI FS',
+    text: 'Складывающиеся (складные) оконно-дверные системы на базе соответствующих серий KRWD. Для серии KRWD-71 FS есть техкаталог.',
+  },
+  {
+    name: 'KREF-92 / KREF-96 SG',
+    text: 'Модульные фасадные системы KRAUSS PREMIUM. Лабораторные испытания опубликованы 2 июня 2026 года; характеристики уточняются в техкаталоге.',
+  },
+  {
+    name: 'KRVF-01 / KRVF-02 / KRVF-03',
+    text: 'Системы навесных вентилируемых фасадов: KRVF-01 — металлические и металлокомпозитные кассеты, KRVF-02 — керамогранит на кляммерах, KRVF-03 применяется в портфеле объектов KRAUSS.',
+  },
+  {
+    name: 'KRR',
+    text: 'Серия перильных ограждений: решётчатые для балконов и фасадов, экранные для «французских» окон, решения для открытых площадок, террас и лестниц. Возможна светодиодная подсветка.',
+  },
+  {
+    name: 'C640 / P400',
+    text: 'Балконные системы, в том числе для комплексного витражного остекления. Подробности — в каталоге производителя.',
+  },
+];
+
+const selectionGuide = [
+  {
+    task: 'Тёплые окна в квартире или доме',
+    series: 'KRWD-64, KRWD-71, KRWD-71HI',
+    note: 'KRWD-64 — базовый вариант, KRWD-71 — с более широкой термовставкой и заполнением до 54 мм, KRWD-71HI — для повышенных требований по тепло- и звукоизоляции.',
+  },
+  {
+    task: 'Холодный балкон или лоджия',
+    series: 'KRB-35, KRWD-45',
+    note: 'KRB-35 — балконная система шириной 35 мм с пазом «Евро 4»; KRWD-45 подойдёт для окон, дверей, тамбуров и перегородок.',
+  },
+  {
+    task: 'Входная группа и двери',
+    series: 'KRD-40, KRWD-64, KRWD-71, KRD-77HI',
+    note: 'KRD-40 — холодная дверная система; KRWD-64 и KRWD-71 — тёплые двери и входные группы; KRD-77HI — тёплая дверная серия KRAUSS PREMIUM.',
+  },
+  {
+    task: 'Витрины, витражи и фасады',
+    series: 'KRF-40, KRF-50, KREF-92 / 96 SG',
+    note: 'KRF-50 — стоечно-ригельная и ригель-ригельная система с лицевой шириной 50 мм; KREF-92 и KREF-96 SG — модульные фасадные решения.',
+  },
+  {
+    task: 'Терраса и широкий проём',
+    series: 'KRLS-64, KRLS-160HI, KRWD-FS',
+    note: 'KRLS-64 — подъёмно-сдвижная система с рамой 140 или 216 мм; KRLS-160HI — премиальная новинка; KRWD-FS — складывающиеся двери и окна.',
+  },
+  {
+    task: 'Вентфасад и ограждения',
+    series: 'KRVF-01 / 02 / 03, KRR',
+    note: 'KRVF — навесные вентилируемые фасады под кассеты и керамогранит; KRR — перильные и экранные ограждения для балконов, террас и лестниц.',
+  },
+];
+
+const advantages = [
+  {
+    title: 'Российское производство полного цикла',
+    text: 'Завод ГК «Астэк-МТ» в Крымске (Краснодарский край) основан в 2006 году. Экструзия, окраска и упаковка — на одной площадке: 6 прессов, 40 000 т профиля в год, 2 500 матриц, окраска до 13 000 т в год.',
+  },
+  {
+    title: 'Собственные системы и фурнитура',
+    text: 'KRAUSS разрабатывает не только профильные системы, но и собственную фурнитуру ESSE. Для тёплых серий используются две полиамидные термовставки из армированного стекловолокном полиамида.',
+  },
+  {
+    title: 'Широкая линейка под разные задачи',
+    text: 'Холодные и тёплые окна и двери, складывающиеся и подъёмно-сдвижные системы, стоечно-ригельные и модульные фасады, вентфасады, балконные системы и ограждения.',
+  },
+  {
+    title: 'Отделка под проект',
+    text: 'Порошковая окраска по RAL, ламинация DECOR, анодирование. В тёплых сериях — фурнитура «под Европаз», в балконной KRB-35 — паз «Евро 4» под ROTO, FAPIM и другие.',
+  },
+  {
+    title: 'Документы и испытания',
+    text: 'Сертификаты ГОСТ 22233-2025, ГОСТ 8617-2025, ГОСТ 21488-2025, ГОСТ 18482-2018, ISO 9001. Протоколы испытаний по KRWD-71HI, KRWD-71, KRWD-64, KRWD-45, KRLS-64, KRF-40, KRF-50, заключения по огнестойкости EI-60 и сейсмостойкости.',
+  },
+  {
+    title: 'Проектная поддержка',
+    text: 'Расчёт конструкций в «Профстрой 5» и LogiKal, технические каталоги, московский проектно-архитектурный департамент и дилерская сеть по России и Беларуси.',
+  },
+];
+
+const supportCards = [
+  {
+    title: 'KRAUSS PREMIUM',
+    text: 'В 2024 году производитель представил премиальную линейку: KRWD-71HI, KRD-77HI, KRLS-160HI, KREF-92, KRVF-01, KRVF-02 и KRVF-03 — решения для требовательных частных и коммерческих объектов.',
+  },
+  {
+    title: 'Сертификаты и протоколы',
+    text: 'На сайте производителя asteck-mt.ru опубликованы сертификаты ГОСТ, протоколы теплотехнических, акустических испытаний, заключения по огнестойкости EI-60 и сейсмостойкости, испытания KREF-92 / KREF-96 SG.',
+  },
+  {
+    title: 'Гарантия и сервис',
+    text: 'Производитель заявляет расширенные гарантийные условия на отдельные виды продукции; конкретные сроки и условия фиксируются в договоре. На работы нашей компании действует гарантия 5 лет.',
+  },
+  {
+    title: 'Награды и репутация',
+    text: 'С 2019 года KRAUSS — победитель конкурса «Сделано на Кубани», с 2020 года — лауреат программы «100 лучших товаров России». Продукция применяется на крупных жилых и коммерческих объектах.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Что такое KRAUSS (Краус)?',
+    a: 'KRAUSS — российский бренд алюминиевых профильных систем завода ГК «Астэк-МТ» в городе Крымске (Краснодарский край). Завод основан в 2006 году, группа работает с 2002 года. Производство полного цикла: экструзия, окраска, упаковка; мощность — 40 000 тонн алюминиевого профиля в год.',
+  },
+  {
+    q: 'Чем отличается KRWD-64 от KRWD-71?',
+    a: 'Обе серии тёплые, оконно-дверные, с двумя полиамидными термовставками. KRWD-64 имеет глубину рамы 64 мм и створки 72 мм, заполнение 4–47 мм. KRWD-71 — рама 71 мм и створка 79 мм, заполнение 11–54 мм с шагом 1 мм; по данным дилеров, приведённое сопротивление теплопередаче составляет до 0,66 и до 0,76 м²·°C/Вт соответственно.',
+  },
+  {
+    q: 'Какие серии KRAUSS подходят для тёплых окон?',
+    a: 'Для тёплого остекления предназначены KRWD-64, KRWD-71 и KRWD-71HI. KRWD-64 — базовое решение, KRWD-71 — с более широкой термовставкой и большим заполнением, KRWD-71HI — серия повышенной теплоизоляции для холодных регионов и высоких требований к энергоэффективности.',
+  },
+  {
+    q: 'Что выбрать для холодного балкона или лоджии?',
+    a: 'Для холодного остекления балконов и лоджий подойдут балконная система KRB-35 шириной 35 мм с фурнитурным пазом «Евро 4» и холодная оконно-дверная серия KRWD-45 глубиной 45 мм. Для тёплого балкона можно рассмотреть KRWD-64 или KRWD-71.',
+  },
+  {
+    q: 'Какие фасадные системы есть у KRAUSS?',
+    a: 'Стоечно-ригельные системы KRF-40 и KRF-50 (лицевая ширина 50 мм, стоечно-ригельная и ригель-ригельная схемы), модульные фасады KREF-92 и KREF-96 SG, а также навесные вентилируемые фасады KRVF-01, KRVF-02 и KRVF-03.',
+  },
+  {
+    q: 'Есть ли у KRAUSS подъёмно-сдвижные системы?',
+    a: 'Да. KRLS-64 — тёплая подъёмно-сдвижная система со створкой 64 мм, рамой 140 мм (2 рельса) или 216 мм (3 рельса) и заполнением 4–47 мм. В 2024 году представлена премиальная KRLS-160HI.',
+  },
+  {
+    q: 'Где производится профиль KRAUSS?',
+    a: 'Профильные системы KRAUSS выпускает завод ГК «Астэк-МТ» в городе Крымске Краснодарского края. Производственный комплекс включает 6 экструзионных прессов, мощность — 40 000 тонн профиля в год, 2 500 матриц в год, окраска — до 13 000 тонн в год.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Профильная система KRAUSS (Краус)', item: `${site.url}/systems/krauss/` },
+  ],
+};
+---
+
+<Base
+  path="/systems/krauss/"
+  title="Профильная система KRAUSS (Краус) — алюминиевые окна, двери и фасады"
+  description="Алюминиевая профильная система KRAUSS (Краус) от завода ГК «Астэк-МТ»: серии KRWD-45, KRWD-64, KRWD-71, KRWD-71HI, KRLS-64, KRF-50, KRB-35 и другие. Характеристики, подбор серии, преимущества. Москва и МО."
+  schema={[breadcrumbSchema, faqSchema]}
+>
+  <Section variant="paper" padding="lg">
+    <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-12">
+      <div class="md:col-span-7">
+        <p class="eyebrow">Профильные системы · KRAUSS</p>
+        <h1 class="mt-3 max-w-4xl text-4xl font-semibold tracking-tight md:text-5xl">
+          Профильная система KRAUSS (Краус)
+        </h1>
+        <p class="mt-5 max-w-2xl text-graphite">
+          Российские алюминиевые профильные системы для окон, дверей, раздвижных конструкций,
+          фасадов, балконов и перегородок. Проектируем и монтируем конструкции из KRAUSS
+          в Москве и Московской области.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <Button href="/contacts/#form" size="lg">Рассчитать стоимость</Button>
+          <Button href="/services/" variant="secondary" size="lg">Все направления</Button>
+        </div>
+      </div>
+      <div class="md:col-span-5">
+        <div class="overflow-hidden rounded-md border border-mist">
+          <img
+            src="/images/service-windows.jpg"
+            alt="Алюминиевые окна и двери в профильной системе KRAUSS"
+            class="aspect-[4/5] w-full object-cover"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 grid grid-cols-2 gap-px border border-mist bg-mist md:grid-cols-4">
+      {stats.map((item) => (
+        <div class="bg-paper p-5">
+          <div class="text-2xl font-semibold text-anthracite md:text-3xl">{item.value}</div>
+          <div class="mt-1 text-xs uppercase tracking-widest text-graphite-soft">{item.label}</div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="eyebrow">О системе</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          Российский завод полного цикла из Крымска
+        </h2>
+      </div>
+      <div class="space-y-4 text-sm leading-relaxed text-graphite md:col-span-7">
+        <p>
+          KRAUSS — бренд алюминиевых архитектурных профильных систем ГК «Астэк-МТ». Завод
+          расположен в городе Крымске Краснодарского края, основан в 2006 году; группа компаний
+          ведёт историю с 2002 года.
+        </p>
+        <p>
+          Производство полного цикла: собственное литьё, экструзия, порошковая окраска и
+          упаковка. Шесть экструзионных прессов выпускают 40 000 тонн алюминиевого профиля в год,
+          осваивается 2 500 матриц в год, мощности окраски — до 13 000 тонн. На предприятии
+          работают 1 200 сотрудников.
+        </p>
+        <p>
+          KRAUSS разрабатывает собственные профильные системы и фурнитуру ESSE. Линейка закрывает
+          почти все задачи остекления: от холодных балконных систем и тёплых окон до
+          подъёмно-сдвижных дверей, стоечно-ригельных и модульных фасадов, вентилируемых фасадов
+          и ограждений. В 2024 году вышла премиальная линейка KRAUSS PREMIUM.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Линейка</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Серии и характеристики KRAUSS</h2>
+    <p class="mt-4 max-w-2xl text-sm text-graphite">
+      Параметры приведены по официальному сайту производителя asteck-mt.ru. Теплотехнические
+      значения, отмеченные как «по данным дилеров», уточняются в протоколах испытаний и
+      техническом каталоге при подборе системы.
+    </p>
+
+    <div class="mt-8 overflow-x-auto rounded-md border border-mist">
+      <table class="w-full min-w-[900px] border-collapse text-left text-sm">
+        <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Серия</th>
+            <th class="px-4 py-3 font-semibold">Тип</th>
+            <th class="px-4 py-3 font-semibold">Глубина</th>
+            <th class="px-4 py-3 font-semibold">Заполнение</th>
+            <th class="px-4 py-3 font-semibold">Особенности</th>
+          </tr>
+        </thead>
+        <tbody>
+          {series.map((row) => (
+            <tr class="border-t border-mist align-top">
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">{row.name}</td>
+              <td class="px-4 py-3 text-graphite">{row.type}</td>
+              <td class="px-4 py-3 text-graphite">{row.depth}</td>
+              <td class="px-4 py-3 text-graphite">{row.glazing}</td>
+              <td class="px-4 py-3 text-graphite">{row.features}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="mt-10 text-xl font-semibold tracking-tight">Специальные и фасадные решения</h3>
+    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {specialSeries.map((item) => (
+        <div class="rounded-md border border-mist bg-cream p-5">
+          <h4 class="text-base font-semibold text-anthracite">{item.name}</h4>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <p class="eyebrow">Подбор</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Какую серию KRAUSS выбрать</h2>
+    <div class="mt-8 grid grid-cols-1 gap-px bg-mist md:grid-cols-2 lg:grid-cols-3">
+      {selectionGuide.map((item) => (
+        <div class="bg-paper p-6">
+          <h3 class="text-base font-semibold text-anthracite">{item.task}</h3>
+          <p class="mt-1 text-sm font-medium text-bronze">{item.series}</p>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.note}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Преимущества</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Почему выбирают KRAUSS</h2>
+    <div class="mt-8 grid grid-cols-1 gap-px bg-mist md:grid-cols-2 lg:grid-cols-3">
+      {advantages.map((item) => (
+        <div class="bg-paper p-6">
+          <h3 class="text-base font-semibold text-anthracite">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="cream" padding="md">
+    <h2 class="text-2xl font-semibold tracking-tight">Комплектующие, документы и поддержка</h2>
+    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {supportCards.map((item) => (
+        <div class="rounded-md border border-mist bg-paper p-5">
+          <h3 class="text-base font-semibold text-anthracite">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-graphite">{item.text}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section variant="paper" padding="md">
+    <p class="eyebrow">Вопрос-ответ</p>
+    <h2 class="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">Частые вопросы о KRAUSS</h2>
+    <div class="mt-8 divide-y divide-mist border-y border-mist">
+      {faq.map((item) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-medium text-anthracite">
+            {item.q}
+            <span class="mt-0.5 text-bronze transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 max-w-3xl text-sm leading-relaxed text-graphite">{item.a}</p>
+        </details>
+      ))}
+    </div>
+    <p class="mt-6 max-w-3xl text-xs leading-relaxed text-graphite-soft">
+      Характеристики приведены по официальным материалам производителя и каталогам дилеров.
+      Теплотехнические показатели конкретной конструкции зависят от стеклопакета, фурнитуры и
+      монтажа — уточняем их на этапе расчёта и фиксируем в договоре.
+    </p>
+  </Section>
+
+  <CTA />
+</Base>
