@@ -21,7 +21,7 @@ const isActive = (href: string) => {
     </a>
 
     <!-- Десктоп-навигация -->
-    <nav class="hidden items-center gap-7 md:flex" aria-label="Основная навигация">
+    <nav class="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Основная навигация">
       {nav.map((item) => (
         <a
           href={item.href}
@@ -57,7 +57,7 @@ const isActive = (href: string) => {
       <!-- Мобильное меню — пока заглушка-кнопка -->
       <button
         type="button"
-        class="grid h-9 w-9 place-items-center rounded-md border border-mist text-anthracite md:hidden"
+        class="grid h-9 w-9 place-items-center rounded-md border border-mist text-anthracite lg:hidden"
         aria-label="Меню"
         aria-expanded="false"
         data-mobile-toggle
@@ -70,7 +70,7 @@ const isActive = (href: string) => {
   </div>
 
   <!-- Мобильное меню — раскрывается через <details> для no-JS -->
-  <details class="md:hidden" data-mobile-menu>
+  <details class="lg:hidden" data-mobile-menu>
     <summary class="sr-only">Открыть меню</summary>
     <nav class="container-page flex flex-col gap-1 border-t border-mist py-4" aria-label="Мобильная навигация">
       {nav.map((item) => (

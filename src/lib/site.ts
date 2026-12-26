@@ -44,6 +44,7 @@ export type Site = typeof site;
 export const nav = [
   { href: '/', label: 'Главная' },
   { href: '/services/', label: 'Услуги' },
+  { href: '/blog/', label: 'Блог' },
   { href: '/about/', label: 'О компании' },
   { href: '/contacts/', label: 'Контакты' },
 ] as const;

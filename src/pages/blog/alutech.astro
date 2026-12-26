@@ -1,0 +1,420 @@
+---
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import CTA from '../../components/CTA.astro';
+import { site } from '../../lib/site';
+
+const faq = [
+  {
+    q: 'ALUTECH (Алютех) — что это за производитель?',
+    a: 'ALUTECH — производственно-сбытовой холдинг, основанный в 1996 году в Минске. По официальному сайту, группа объединяет 4 производственных предприятия и более 12 сбытовых компаний в Беларуси и России, штат — более 4000 сотрудников. ALUTECH выпускает алюминиевые профильные системы, роллетные и воротные системы; алюминиевые профили производятся на заводе «АлюминТехно» в Минске с 2004 года, а в 2022 году во Всеволожске (Ленинградская область) открыт комплекс полного цикла по производству готовых изделий из алюминиевых систем.',
+  },
+  {
+    q: 'Чем отличаются ALT W62, ALT W72 и ALT W77?',
+    a: 'Это три ступени тёплых оконных систем. ALT W62 W — базовая серия глубиной 62 мм с заполнением до 50 мм, Uf 2,90 Вт/(м²·K) и звукоизоляцией до 43 дБ. ALT W72 W — глубина 72 мм, заполнение до 58 мм, Uf 1,56 Вт/(м²·K), звукоизоляция до 47 дБ. ALT W77 W — серия с повышенной теплоизоляцией: глубина 77 мм, заполнение до 68 мм, Uf 1,17 Вт/(м²·K), звукоизоляция до 47 дБ.',
+  },
+  {
+    q: 'Какие холодные системы есть у ALUTECH?',
+    a: 'Холодные окна, двери и витражи без термоизоляции — ALT C43 и ALT C48 (глубина 43 и 48 мм, заполнение до 26 и 28 мм). Для витражей и балконного остекления предназначены ALT 100, ALT 100P и раздвижная ALT VC65. Они подходят для неотапливаемых помещений, балконов, лоджий, тамбуров и витражей.',
+  },
+  {
+    q: 'Есть ли у ALUTECH подъёмно-раздвижные и складные системы?',
+    a: 'Да, в разделе порталов представлены раздвижная и подъёмно-раздвижная ALT SL130 (створка до 2700 × 2360 мм для раздвижной и до 3400 × 3200 мм для подъёмно-раздвижной, вес до 270 и 420 кг), подъёмно-раздвижная ALT SL160 (до 3400 × 3250 мм, вес створки до 440 кг) и складная ALT BF73 (до 14 створок, створка до 3000 × 1200 мм).',
+  },
+  {
+    q: 'Какая ширина терморазрыва у профилей ALUTECH?',
+    a: 'На официальных страницах ALUTECH ширина полиамидной термовставки в миллиметрах не публикуется — системы описаны как термоизолированные, с терморазрывом. Дилерские сайты указывают для ALT W62, W72 и F50 значения около 24–34 мм, но это неофициальные данные: перед проектированием уточняйте ширину термовставки и теплотехнические характеристики в актуальном техническом каталоге ALUTECH и протоколах испытаний.',
+  },
+  {
+    q: 'Вы продаёте ALUTECH?',
+    a: 'Нет. Наша компания работает с профильными системами АЛРОКС, KRAUSS (Краус) и VIDNAL (Виднал). Обзор ALUTECH мы подготовили, чтобы помочь сравнить популярные системы и выбрать подходящую под задачу. Если вы рассматриваете ALUTECH, можем сравнить её с нашими системами по характеристикам, цене и срокам и предложить подходящий вариант.',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Алюминиевые профильные системы ALUTECH (Алютех): обзор серий и как выбрать',
+  description: 'Обзор алюминиевых профильных систем ALUTECH: тёплые окна ALT W62, W72, W77, двери, порталы ALT SL130 / SL160 / BF73, фасады ALT F50 и F60, холодные ALT C43 / C48. Характеристики и советы по выбору.',
+  datePublished: '2026-12-26',
+  dateModified: '2026-12-26',
+  inLanguage: 'ru',
+  author: { '@type': 'Organization', name: site.brand },
+  publisher: { '@type': 'Organization', name: site.brand },
+  mainEntityOfPage: `${site.url}/blog/alutech/`,
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Главная', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Блог', item: `${site.url}/blog/` },
+    { '@type': 'ListItem', position: 3, name: 'ALUTECH (Алютех)', item: `${site.url}/blog/alutech/` },
+  ],
+};
+---
+
+<Base
+  path="/blog/alutech/"
+  title="Алюминиевые профильные системы ALUTECH (Алютех): обзор серий и как выбрать"
+  description="Обзор алюминиевых профильных систем ALUTECH (Алютех): тёплые окна ALT W62, W72, W77, двери, порталы ALT SL130 / SL160 / BF73, фасады ALT F50 и F60, холодные ALT C43 / C48. Характеристики, советы по выбору, FAQ."
+  type="article"
+  schema={[breadcrumbSchema, articleSchema, faqSchema]}
+>
+  <Section variant="paper" padding="lg">
+    <nav class="text-xs text-graphite-soft" aria-label="Хлебные крошки">
+      <a href="/" class="hover:text-bronze">Главная</a>
+      <span class="mx-2" aria-hidden="true">/</span>
+      <a href="/blog/" class="hover:text-bronze">Блог</a>
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span class="text-graphite">ALUTECH</span>
+    </nav>
+
+    <p class="eyebrow mt-8">Блог · Обзор профильной системы</p>
+    <h1 class="mt-3 max-w-4xl text-4xl font-semibold tracking-tight md:text-5xl">
+      Алюминиевые профильные системы ALUTECH (Алютех): обзор серий и как выбрать
+    </h1>
+    <p class="mt-5 max-w-3xl text-base leading-relaxed text-graphite">
+      ALUTECH — один из крупнейших производителей алюминиевых профильных систем в СНГ.
+      Разбираем актуальную линейку 2026 года: тёплые окна ALT W62, W72 и W77, двери,
+      порталы, светопрозрачные фасады и холодные системы. Мы не продаём ALUTECH — работаем
+      с АЛРОКС, KRAUSS и VIDNAL, поэтому обзор независимый.
+    </p>
+
+    <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-graphite-soft">
+      <span>{site.brand}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime="2026-12-26">26 декабря 2026</time>
+      <span aria-hidden="true">·</span>
+      <span>9 мин чтения</span>
+      <span aria-hidden="true">·</span>
+      <span>Данные проверены 26.12.2026</span>
+    </div>
+
+    <div class="mt-8 overflow-hidden rounded-md border border-mist">
+      <img
+        src="/images/service-windows.jpg"
+        alt="Алюминиевые окна в профильной системе ALUTECH"
+        class="aspect-[16/8] w-full object-cover"
+        loading="eager"
+        decoding="async"
+      />
+    </div>
+
+    <nav class="mt-10 max-w-[860px] rounded-md border border-mist bg-cream p-5" aria-label="Содержание статьи">
+      <p class="text-xs font-semibold uppercase tracking-widest text-graphite-soft">Содержание</p>
+      <ul class="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+        <li><a href="#about" class="text-graphite hover:text-bronze">1. Коротко о производителе</a></li>
+        <li><a href="#series" class="text-graphite hover:text-bronze">2. Линейка систем и характеристики</a></li>
+        <li><a href="#warm" class="text-graphite hover:text-bronze">3. Тёплые окна и двери</a></li>
+        <li><a href="#cold" class="text-graphite hover:text-bronze">4. Холодные системы и балконы</a></li>
+        <li><a href="#facades" class="text-graphite hover:text-bronze">5. Фасады и коммерческие решения</a></li>
+        <li><a href="#pros-cons" class="text-graphite hover:text-bronze">6. Сильные и слабые стороны</a></li>
+        <li><a href="#compare" class="text-graphite hover:text-bronze">7. Сравнение с нашими системами</a></li>
+        <li><a href="#faq" class="text-graphite hover:text-bronze">8. Частые вопросы</a></li>
+      </ul>
+    </nav>
+
+    <article class="mt-12 max-w-[860px] space-y-12 text-sm leading-relaxed text-graphite">
+      <section id="about">
+        <h2 class="text-2xl font-semibold tracking-tight text-anthracite">1. Коротко о производителе</h2>
+        <p class="mt-4">
+          Группа компаний «АЛЮТЕХ» основана в 1996 году в Минске. По данным официального сайта,
+          холдинг объединяет 4 производственных предприятия и более 12 сбытовых компаний
+          в Беларуси и России, а штат насчитывает более 4000 сотрудников. Помимо алюминиевых
+          профильных систем, ALUTECH выпускает роллетные и воротные системы, автоматику.
+        </p>
+        <p class="mt-3">
+          Алюминиевые экструдированные профили производит завод «АлюминТехно» в Минске — он
+          основан в 2004 году. В 2022 году во Всеволожске (Ленинградская область) открыт
+          комплекс полного цикла по производству готовых изделий из алюминиевых профильных
+          систем, включая алюмодеревянные окна. В Москве работает флагманский шоу-рум площадью
+          800 м². В 2025 году отпрессована 500-тысячная тонна алюминиевого профиля.
+        </p>
+        <p class="mt-3">
+          Системы ALUTECH сертифицированы по ISO 9001:2015 и ISO 14001:2015; производитель
+          публикует результаты испытаний по EN 14351-1, протоколы по теплотехнике, огнестойкости
+          EI60 и сейсмостойкости до 9 баллов.
+        </p>
+      </section>
+
+      <section id="series">
+        <h2 class="text-2xl font-semibold tracking-tight text-anthracite">2. Линейка систем и характеристики</h2>
+        <p class="mt-4">
+          Каталог ALUTECH широкий: окна и двери с термоизоляцией и без, порталы, светопрозрачные
+          и модульные фасады, витражи, интерьерные перегородки, навесные вентилируемые фасады
+          и противопожарные системы. Ниже — основные серии, которые чаще всего встречаются
+          в проектах.
+        </p>
+
+        <div class="mt-6 overflow-x-auto rounded-md border border-mist">
+          <table class="w-full min-w-[900px] border-collapse text-left text-sm">
+            <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Серия</th>
+                <th class="px-4 py-3 font-semibold">Тип</th>
+                <th class="px-4 py-3 font-semibold">Глубина / ширина</th>
+                <th class="px-4 py-3 font-semibold">Заполнение</th>
+                <th class="px-4 py-3 font-semibold">Что важно знать</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-mist align-top">
+                <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ALT W62 W</td>
+                <td class="px-4 py-3">Тёплое окно</td>
+                <td class="px-4 py-3">62 мм</td>
+                <td class="px-4 py-3">до 50 мм</td>
+                <td class="px-4 py-3">Uf = 2,90 Вт/(м²·K), звукоизоляция до 43 дБ, створка до 2500 × 1600 мм, вес до 150 кг, класс А по воздуху и ветру</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ALT W72 W</td>
+                <td class="px-4 py-3">Тёплое окно</td>
+                <td class="px-4 py-3">72 мм</td>
+                <td class="px-4 py-3">до 58 мм</td>
+                <td class="px-4 py-3">Uf = 1,56 Вт/(м²·K), звук до 47 дБ, вода 1300 Па; есть скрытая створка W72 HS и алюмодеревянное исполнение W72 AW</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ALT W77 W</td>
+                <td class="px-4 py-3">Тёплое окно с повышенной теплоизоляцией</td>
+                <td class="px-4 py-3">77 мм</td>
+                <td class="px-4 py-3">до 68 мм</td>
+                <td class="px-4 py-3">Uf = 1,17 Вт/(м²·K), звук до 47 дБ, вода 1300 Па; скрытая створка W77 HS — до 56 мм, Uf = 1,32</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ALT W62 D / W72 D</td>
+                <td class="px-4 py-3">Тёплые двери</td>
+                <td class="px-4 py-3">62 / 72 мм</td>
+                <td class="px-4 py-3">до 40 / 54 мм</td>
+                <td class="px-4 py-3">Uf = 3,29 / 2,06; крупноформатная W72 HD — 3000 × 1250 мм, 250 кг, до 56 мм; террасные W72 TD и W72 TD OUT</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ALT SL130 / SL160</td>
+                <td class="px-4 py-3">Раздвижные и подъёмно-раздвижные порталы</td>
+                <td class="px-4 py-3">Створка до 3400 × 3250 мм</td>
+                <td class="px-4 py-3">24–42 / 24–54 мм</td>
+                <td class="px-4 py-3">SL130: створка до 270 кг (раздвижная) или 420 кг (подъёмно-раздвижная); SL160: до 440 кг, Uf = 1,45, звук до 40 дБ</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ALT BF73</td>
+                <td class="px-4 py-3">Складная система</td>
+                <td class="px-4 py-3">Створка до 3000 × 1200 мм</td>
+                <td class="px-4 py-3">28–44 мм</td>
+                <td class="px-4 py-3">До 14 створок, вес створки до 120 кг, Uf = 2,15, звук до 37 дБ</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ALT F50 / F60</td>
+                <td class="px-4 py-3">Светопрозрачные фасады</td>
+                <td class="px-4 py-3">Видимая ширина 50 / 60 мм</td>
+                <td class="px-4 py-3">до 74–80 мм</td>
+                <td class="px-4 py-3">Uf ≥ 0,6–1,8 / ≥ 0,65; варианты SG, SSG, TT, HC, HL/VL, RC, SA, FW, RW, SKL50; EI60, сейсмостойкость до 9 баллов</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ALT C43 / C48</td>
+                <td class="px-4 py-3">Холодные окна, двери, витражи</td>
+                <td class="px-4 py-3">43 / 48 мм</td>
+                <td class="px-4 py-3">до 26 / 28 мм</td>
+                <td class="px-4 py-3">Без термоизоляции; класс А по воде, воздуху и ветру; створки поворотные, поворотно-откидные, в C43 — раздвижные</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="whitespace-nowrap px-4 py-3 font-medium text-anthracite">ALT 100 / 100P / VC65</td>
+                <td class="px-4 py-3">Витражи и балконное остекление</td>
+                <td class="px-4 py-3">—</td>
+                <td class="px-4 py-3">4–28 мм</td>
+                <td class="px-4 py-3">ALT 100P — комплексное остекление; ALT 100 — балконы и лоджии; ALT VC65 — раздвижная система, Uf ≥ 1,35, R₀ = 1,06, звук до 48 дБ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="mt-4 text-sm">
+          Дополнительно в каталоге есть интерьерные перегородки ALT110 и ALT111, модульные фасады
+          ALT EF65 и ALT EF100 (модуль до 3600 × 2700 мм), навесной вентилируемый фасад ALT150
+          (высота применения до 150 м, утепление до 300 мм), противопожарные двери и перегородки
+          ALT W72 FR и ALT FR76, вентиляционные решётки ALT VR48 / VR40 / VR26.
+        </p>
+      </section>
+
+      <section id="warm">
+        <h2 class="text-2xl font-semibold tracking-tight text-anthracite">3. Тёплые окна и двери: что выбрать</h2>
+        <p class="mt-4">
+          Тёплые системы ALUTECH делятся на три уровня по теплоизоляции:
+        </p>
+        <ul class="mt-4 space-y-2.5">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT W62</strong> — базовая серия для отапливаемых помещений. Подходит для офисов, коммерческих и производственных зданий, когда не нужны рекордные показатели по теплу, но важно соотношение цены и качества.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT W72</strong> — самая универсальная тёплая серия: глубина 72 мм, заполнение до 58 мм, Uf 1,56, звукоизоляция до 47 дБ. Подходит для квартир, частных домов и коммерческих объектов с высокими требованиями к энергоэффективности. Есть скрытая створка W72 HS, алюмодеревянное окно W72 AW и двери W72 D / HD / TD.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT W77</strong> — максимум тепла в линейке: глубина 77 мм, заполнение до 68 мм, Uf 1,17. Для больших панорамных проёмов, частных домов и объектов с повышенными требованиями к теплу и шуму.</span></li>
+        </ul>
+        <p class="mt-4">
+          Для входных групп подойдут ALT W62 D, ALT W72 D и крупноформатная ALT W72 HD
+          (до 3000 × 1250 мм, вес до 250 кг). Для выхода на террасу — террасные двери
+          ALT W72 TD и ALT W72 TD OUT. Для больших проёмов и террас — порталы ALT SL130,
+          ALT SL160 и складная ALT BF73.
+        </p>
+      </section>
+
+      <section id="cold">
+        <h2 class="text-2xl font-semibold tracking-tight text-anthracite">4. Холодные системы и балконы</h2>
+        <p class="mt-4">
+          Холодные системы ALUTECH не имеют термоизоляции и рассчитаны на неотапливаемые
+          помещения: балконы, лоджии, веранды, тамбуры, беседки, производственные здания.
+          В линейке — окна, двери и витражи ALT C43 (глубина 43 мм, заполнение до 26 мм)
+          и ALT C48 (48 мм, до 28 мм). Для балконов и лоджий используются ALT 100,
+          комплексное остекление ALT 100P и раздвижная ALT VC65.
+        </p>
+      </section>
+
+      <section id="facades">
+        <h2 class="text-2xl font-semibold tracking-tight text-anthracite">5. Фасады и коммерческие решения</h2>
+        <p class="mt-4">
+          Для коммерческих зданий ALUTECH предлагает несколько групп фасадных систем:
+        </p>
+        <ul class="mt-4 space-y-2.5">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT F50 и ALT F60</strong> — светопрозрачные фасады с видимой шириной 50 и 60 мм. Варианты: классический стоечно-ригельный, TT, структурный SG, псевдоструктурный SSG, «тепло-холод» HC, с горизонтальной/вертикальной линией HL/VL, взломостойкий RC, структурные углы SA, интегрированные окна FW, крышные окна RW.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT EF65 и ALT EF100</strong> — элементные (модульные) фасады: модули собираются в цеху и монтируются на здание, что ускоряет работы на объекте.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT150</strong> — навесной вентилируемый фасад с пятью вариантами крепления облицовки и толщиной утепления до 300 мм.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT110 / ALT111</strong> — офисные и интерьерные перегородки с алюминиевыми, деревянными, цельностеклянными и раздвижными дверями.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span><strong class="font-medium text-anthracite">ALT W72 FR / ALT FR76</strong> — противопожарные двери и перегородки с пределами огнестойкости EIW 30–60.</span></li>
+        </ul>
+      </section>
+
+      <section id="pros-cons">
+        <h2 class="text-2xl font-semibold tracking-tight text-anthracite">6. Сильные и слабые стороны ALUTECH</h2>
+        <h3 class="mt-5 text-lg font-semibold text-anthracite">Сильные стороны</h3>
+        <ul class="mt-3 space-y-2.5">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Крупный холдинг с производством полного цикла в Беларуси и России, собственным испытательным центром и системой менеджмента качества ISO 9001:2015.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Очень широкая линейка: от базовых тёплых окон до крупноформатных порталов, модульных фасадов и противопожарных систем.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Есть нестандартные решения: скрытые створки HS, алюмодеревянные окна W72 AW, двери HD и TD, структурные и псевдоструктурные фасады, «тепло-холод» HC.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Подтверждённые испытания: EN 14351-1, протоколы по теплотехнике, EI60, сейсмостойкость до 9 баллов.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Проектная поддержка: технические каталоги, ПО AluPRO (по данным дилеров — разработка ORGADATA), обучение и шоурумы.</span></li>
+        </ul>
+        <h3 class="mt-6 text-lg font-semibold text-anthracite">На что обратить внимание</h3>
+        <ul class="mt-3 space-y-2.5">
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Ширина полиамидной термовставки на официальных страницах не публикуется. Дилеры называют для W62 / W72 / F50 значения 24–34 мм — это неофициальные данные, их нужно сверять с техкаталогом и протоколами.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>«Камерность» алюминиевого профиля ALUTECH официально не указывается — сравнивать её с камерностью ПВХ-профиля напрямую нельзя.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Гарантийные условия на алюминиевые окна, двери и порталы зависят от поставщика и договора — уточняйте срок и условия у официального дилера.</span></li>
+          <li class="flex items-start gap-3"><span class="mt-1.5 h-1 w-1 flex-none rounded-full bg-bronze"></span><span>Большое количество серий и модификаций: без подбора легко переплатить за не нужные в вашем проекте характеристики или получить несовместимую комплектацию.</span></li>
+        </ul>
+      </section>
+
+      <section id="compare">
+        <h2 class="text-2xl font-semibold tracking-tight text-anthracite">7. Сравнение с системами, с которыми работаем мы</h2>
+        <p class="mt-4">
+          Мы не продаём ALUTECH, но помогаем сравнить её с системами АЛРОКС, KRAUSS и VIDNAL.
+          Вот ориентиры по задачам — конкретную серию подбираем после замера и расчёта.
+        </p>
+        <div class="mt-6 overflow-x-auto rounded-md border border-mist">
+          <table class="w-full min-w-[820px] border-collapse text-left text-sm">
+            <thead class="bg-cream text-xs uppercase tracking-wider text-graphite-soft">
+              <tr>
+                <th class="px-4 py-3 font-semibold">Задача</th>
+                <th class="px-4 py-3 font-semibold">ALUTECH</th>
+                <th class="px-4 py-3 font-semibold">АЛРОКС</th>
+                <th class="px-4 py-3 font-semibold">KRAUSS</th>
+                <th class="px-4 py-3 font-semibold">VIDNAL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t border-mist align-top">
+                <td class="px-4 py-3 font-medium text-anthracite">Тёплые окна для дома</td>
+                <td class="px-4 py-3">ALT W62 / W72 / W77</td>
+                <td class="px-4 py-3"><a href="/systems/alroks/" class="text-bronze underline">АЛРОКС 65 / 72 / 83</a></td>
+                <td class="px-4 py-3"><a href="/systems/krauss/" class="text-bronze underline">KRWD-64 / 71 / 71HI</a></td>
+                <td class="px-4 py-3"><a href="/systems/vidnal/" class="text-bronze underline">V60 W / V68 / V72 W</a></td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="px-4 py-3 font-medium text-anthracite">Холодный балкон и лоджия</td>
+                <td class="px-4 py-3">ALT 100 / 100P / VC65</td>
+                <td class="px-4 py-3">АЛРОКС 45 / 640</td>
+                <td class="px-4 py-3">KRB-35 / KRWD-45</td>
+                <td class="px-4 py-3">VP 03 / VP 04</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="px-4 py-3 font-medium text-anthracite">Входные двери</td>
+                <td class="px-4 py-3">ALT W62 D / W72 D / W72 HD</td>
+                <td class="px-4 py-3">АЛРОКС 65 / 72</td>
+                <td class="px-4 py-3">KRD-40 / KRD-77HI</td>
+                <td class="px-4 py-3">V60 D / V72 D</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="px-4 py-3 font-medium text-anthracite">Терраса и широкий проём</td>
+                <td class="px-4 py-3">ALT SL130 / SL160 / BF73</td>
+                <td class="px-4 py-3">АЛРОКС 157</td>
+                <td class="px-4 py-3">KRLS-64 / KRLS-160HI</td>
+                <td class="px-4 py-3">HS157</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="px-4 py-3 font-medium text-anthracite">Фасады и витражи</td>
+                <td class="px-4 py-3">ALT F50 / F60 / EF65 / EF100 / ALT150</td>
+                <td class="px-4 py-3">АЛРОКС 500 / 92</td>
+                <td class="px-4 py-3">KRF-40 / KRF-50 / KREF-92 / 96 SG</td>
+                <td class="px-4 py-3">F50 SR / RR / STR / KR / E15</td>
+              </tr>
+              <tr class="border-t border-mist align-top">
+                <td class="px-4 py-3 font-medium text-anthracite">Офисные перегородки</td>
+                <td class="px-4 py-3">ALT110 / ALT111</td>
+                <td class="px-4 py-3">АЛРОКС 440 / 740</td>
+                <td class="px-4 py-3">KRWD-45 / 740</td>
+                <td class="px-4 py-3">VP 14</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4">
+          Хотите сравнить ALUTECH с нашими системами по конкретному объекту — оставьте заявку,
+          подготовим расчёт и предложим 2–3 варианта под бюджет.
+        </p>
+      </section>
+
+      <section id="faq">
+        <h2 class="text-2xl font-semibold tracking-tight text-anthracite">8. Частые вопросы об ALUTECH</h2>
+        <div class="mt-6 divide-y divide-mist border-y border-mist">
+          {faq.map((item) => (
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-start justify-between gap-4 text-base font-medium text-anthracite">
+                {item.q}
+                <span class="mt-0.5 text-bronze transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 text-sm leading-relaxed text-graphite">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section id="sources">
+        <h2 class="text-lg font-semibold text-anthracite">Источники и дата проверки</h2>
+        <p class="mt-3 text-xs leading-relaxed text-graphite-soft">
+          Данные проверены 26.12.2026 по официальному сайту ALUTECH. Характеристики и состав
+          линейки могут меняться — перед проектированием сверяйтесь с актуальными каталогами
+          производителя и протоколами испытаний.
+        </p>
+        <ul class="mt-3 space-y-1.5 text-xs break-words">
+          <li><a href="https://alutech-group.com/ru-ru/o-kompanii/" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — О компании</a></li>
+          <li><a href="https://alutech-group.com/ru-ru/o-kompanii/istoriya" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — История</a></li>
+          <li><a href="https://alutech-group.com/ru-ru/arhitektor/alyuminievye-konstrukcii/" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — Алюминиевые конструкции</a></li>
+          <li><a href="https://alutech-group.com/ru-ru/arhitektor/teplye-okna/" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — Окна с термоизоляцией</a></li>
+          <li><a href="https://alutech-group.com/ru-ru/arhitektor/teplye-dveri/" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — Двери с термоизоляцией</a></li>
+          <li><a href="https://alutech-group.com/ru-ru/arhitektor/portaly/" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — Порталы</a></li>
+          <li><a href="https://alutech-group.com/ru-ru/arhitektor/svetoprozrachnye-fasady/" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — Светопрозрачные фасады</a></li>
+          <li><a href="https://alutech-group.com/ru-ru/arhitektor/vitrazhi/" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — Витражи</a></li>
+          <li><a href="https://alutech-group.com/ru-ru/arhitektor/holodnye-okna/" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — Холодные окна</a></li>
+          <li><a href="https://alutech-group.com/ru-ru/arhitektor/interernye-resheniya/" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — Интерьерные решения</a></li>
+          <li><a href="https://alutech-group.com/ru-ru/arhitektor/navesnye-ventiliruemye-fasady/" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — Навесные вентилируемые фасады</a></li>
+          <li><a href="https://alutech-group.com/ru-ru/arhitektor/elementnye-fasady/" class="text-bronze underline" target="_blank" rel="noopener noreferrer">alutech-group.com — Элементные фасады</a></li>
+        </ul>
+      </section>
+    </article>
+  </Section>
+
+  <CTA />
+</Base>
