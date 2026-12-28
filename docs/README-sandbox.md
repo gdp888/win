@@ -112,6 +112,8 @@ npm run preview      # локальный просмотр собранного 
 - **Google Search Console:** HTML-файл подтверждения лежит в `public/google889ea3032c37a6d6.html`.
   - Проверено 26.12.2026: `https://okna888.com/google889ea3032c37a6d6.html` доступен и содержит `google-site-verification: google889ea3032c37a6d6.html`.
 - `canonical`, Open Graph и микроразметка (LocalBusiness, FAQPage, BreadcrumbList) уже используются на страницах.
+- Шрифты Inter подключены локально через `@fontsource-variable/inter` (без Google Fonts); файлы шрифтов собираются в `dist/_astro`.
+- Добавлен `public/llms.txt` — краткое описание сайта, услуг, профильных систем, блога и контактов для ИИ-агентов; доступен по `/llms.txt`.
 
 ### Google Search Console — первые данные сканирования (24.12.2026)
 

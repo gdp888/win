@@ -31,8 +31,8 @@
   --color-warning: #b45309;
 
   /* Типографика */
-  --font-sans: "Inter", "InterVariable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Inter", "InterVariable", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter Variable", "Inter", "InterVariable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter Variable", "Inter", "InterVariable", system-ui, -apple-system, sans-serif;
 
   /* Радиусы */
   --radius-xs: 2px;
